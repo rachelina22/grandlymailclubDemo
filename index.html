@@ -366,6 +366,51 @@ body.hc .quick a{border-top-color:#000}
 .inp:user-invalid{border-color:var(--redtx)}
 .inp::placeholder{color:#6B7190}
 body.hc .inp:focus-visible{box-shadow:0 0 0 4px #000}
+
+/* ===== Rediseño de la portada: escala tipográfica y composiciones editoriales ===== */
+.sec{padding-block:clamp(4.5rem,10vw,8.5rem)}
+.h-l{font-size:clamp(2.6rem,5.4vw,4.6rem);line-height:1}
+.prose h2.h-l{font-size:clamp(2.6rem,5.4vw,4.6rem);line-height:1;margin-top:0}
+.hero{padding-block:clamp(3rem,7vw,6rem) clamp(2rem,5vw,4rem)}
+.hero .art{max-width:640px}
+.lead{font-size:clamp(1.25rem,1.6vw,1.45rem)}
+.sec-yel{background:var(--yel);color:var(--navy)}
+body.hc .sec-yel{background:#fff;border-block:3px solid #000}
+.sec-navy .box{color:var(--ink)}
+.sec-navy .prose p{color:#DCE3F8}
+
+/* La idea: declaración a ancho completo */
+.statement .eyebrow{margin-bottom:1.6rem}
+.statement h2{font-size:clamp(3.2rem,9vw,7.2rem);line-height:.95;letter-spacing:-.02em;max-width:12ch;text-wrap:balance}
+.statement h2 em{font-style:italic;color:var(--blue)}
+.st-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:1.4rem clamp(2rem,6vw,5rem);margin-block:clamp(2rem,4vw,3.2rem) 2rem;max-width:62rem}
+.statement .ph{margin-top:clamp(3rem,6vw,5rem);min-height:0;aspect-ratio:21/8;width:100%}
+@media (max-width:700px){.statement .ph{aspect-ratio:4/3}}
+
+/* Entre generaciones: titular a la izquierda, lista grande a la derecha */
+.gen-split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(2rem,6vw,6rem);align-items:start}
+.gen-split .sec-head{position:sticky;top:calc(var(--hh,60px) + 2rem);margin:0}
+.gen-split .steps{gap:0}
+.gen-split .steps li{grid-template-columns:4rem 1fr;gap:.4rem 1rem;padding:1.5rem 0;border-top:2px solid var(--navy)}
+.gen-split .steps li:last-child{border-bottom:2px solid var(--navy)}
+.gen-split .steps li::before{font-size:3.4rem}
+.gen-split .steps a{font-family:var(--f-display);font-size:clamp(1.7rem,2.6vw,2.3rem);line-height:1.05;text-decoration-thickness:2px;text-underline-offset:.15em;text-decoration-color:transparent;color:var(--navy);transition:text-decoration-color 200ms var(--ease-out)}
+.gen-split .steps li{transition:background-color 200ms var(--ease-out)}
+@media (hover:hover) and (pointer:fine){.gen-split .steps li:hover a{text-decoration-color:var(--red)}}
+@media (max-width:900px){.gen-split{grid-template-columns:1fr}.gen-split .sec-head{position:static}}
+body.hc .gen-split .steps li{border-color:#000}
+
+/* Lista de espera: banda amarilla centrada */
+.listband .grid2{grid-template-columns:1fr;justify-items:center;text-align:center;gap:2.4rem}
+.listband .prose{align-items:center;max-width:46rem}
+.listband .display{font-size:clamp(2.8rem,7vw,5.6rem)}
+.listband .eyebrow{color:var(--navy)}
+.listband .btn-p{background:var(--navy);border-color:var(--navy)}
+@media (hover:hover) and (pointer:fine){.listband .btn-p:hover{background:var(--paper);color:var(--navy)}}
+body.hc .listband .btn-p{background:#000;color:#fff}
+
+/* Cómo funciona: pasos más grandes */
+.steps li::before{font-size:2.8rem}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="lg" viewBox="0 0 44 40"><path d="M2 40V18a9 9 0 0 1 18 0v22z" fill="#1D3FAE"/><path d="M13 40V12a10 10 0 0 1 20 0v28z" fill="#E5392B" opacity=".96"/><path d="M26 40V20a8 8 0 0 1 16 0v20z" fill="#F7C531"/></symbol>
@@ -435,15 +480,15 @@ body.hc .inp:focus-visible{box-shadow:0 0 0 4px #000}
   <a href="#regalar"><small>Regalar</small><b>Escribir a un nieto</b><span>→</span></a>
  </nav>
 
- <div class="sec sec-paper"><div class="wrap grid2">
-  <div class="ph" role="img" aria-label="Espacio para fotografía: abuela y nieto leyendo juntos junto a una ventana">Foto real · una abuela y su nieto leyendo juntos junto a la ventana, luz natural (pendiente de sesión de fotos)</div>
-  <div class="prose">
-   <p class="eyebrow">La idea</p>
-   <h2 class="display h-l">Los abuelos, en primera página.</h2>
-   <p>No hacemos una revista «para entretener a los mayores». Hacemos una revista con ellos al frente: sus historias, sus aficiones, sus ganas de aprender y de enseñar.</p>
-   <p>Y como los jóvenes también tienen mucho que contar, cada número incluye propuestas para que abuelos, hijos y nietos hagan algo juntos, en la mesa de la cocina o por videollamada.</p>
-   <a class="btn" href="#historia">Leer nuestra historia</a>
+ <div class="sec sec-paper statement"><div class="wrap">
+  <p class="eyebrow">La idea</p>
+  <h2 class="display">Los abuelos, en <em>primera página.</em></h2>
+  <div class="st-cols">
+   <p class="lead">No hacemos una revista «para entretener a los mayores». Hacemos una revista con ellos al frente: sus historias, sus aficiones, sus ganas de aprender y de enseñar.</p>
+   <p class="lead">Y como los jóvenes también tienen mucho que contar, cada número incluye propuestas para que abuelos, hijos y nietos hagan algo juntos, en la mesa de la cocina o por videollamada.</p>
   </div>
+  <p><a class="btn" href="#historia">Leer nuestra historia</a></p>
+  <div class="ph" role="img" aria-label="Espacio para fotografía: abuela y nieto leyendo juntos junto a una ventana">Foto real · una abuela y su nieto leyendo juntos junto a la ventana, luz natural (pendiente de sesión de fotos)</div>
  </div></div>
 
  <section class="story" id="story" aria-label="El viaje de una carta"><div class="stick"><div class="wrap grid2">
@@ -458,20 +503,20 @@ body.hc .inp:focus-visible{box-shadow:0 0 0 4px #000}
   <div class="stage2" aria-hidden="true"><div class="env2" id="env2"><div><i></i><i></i><i></i></div><div class="st2" id="st2"><div><svg viewBox="0 0 44 40" style="width:80%"><use href="#lg"/></svg></div></div><svg class="pm2" id="pm2" viewBox="0 0 120 120"><use href="#pm"/></svg></div><div class="road"></div></div>
  </div></div></section>
  
- <div class="sec"><div class="wrap grid2">
+ <div class="sec sec-navy"><div class="wrap grid2">
   <div class="prose">
    <p class="eyebrow">La revista</p>
    <h2 class="display h-l">Ocho secciones, un número al mes.</h2>
    <p>Historias reales, noticias explicadas con calma, pasatiempos, recetas de casa y una carta con reto final. Hay una edición de muestra que puedes hojear ahora mismo.</p>
-   <a class="btn btn-p" href="#revista">Hojear la revista</a>
+   <a class="btn btn-y" href="#revista">Hojear la revista</a>
   </div>
   <div class="box" aria-label="Contenido de la revista"><p class="eyebrow" style="margin-bottom:.8rem">En este número de muestra</p>
    <ol class="steps" style="gap:.5rem;font-family:var(--f-display);font-size:1.6rem;line-height:1.2;color:var(--navy)" id="homeToc"></ol></div>
  </div></div>
 
- <div class="sec sec-sky"><div class="wrap">
+ <div class="sec sec-sky"><div class="wrap gen-split">
   <div class="sec-head"><p class="eyebrow">Entre generaciones</p><h2 class="display h-l">Cinco maneras de pasar un rato juntos.</h2><p class="lead">Cada una tiene sus instrucciones y una actividad que se puede hacer hoy, con lo que hay en casa.</p></div>
-  <ol class="steps" id="homeGen" style="max-width:48rem"></ol>
+  <ol class="steps" id="homeGen"></ol>
  </div></div>
 
  <div class="sec"><div class="wrap grid2">
@@ -502,7 +547,7 @@ body.hc .inp:focus-visible{box-shadow:0 0 0 4px #000}
    <ul class="cols"><li><b>Enero</b>Propósitos con calma</li><li><b>Febrero</b>Cartas de amor</li><li><b>Marzo</b>Primavera en la cocina</li><li><b>Abril</b>Libros y refranes</li><li><b>Mayo</b>Fiestas y pueblos</li><li><b>Junio</b>Viajes de ayer y de hoy</li><li><b>Julio</b>Juegos de toda la vida</li><li><b>Agosto</b>Veranos de la infancia</li><li><b>Septiembre</b>Vuelta al cole de los nietos</li><li><b>Octubre</b>Otoño y castañas</li><li><b>Noviembre</b>Historias de familia</li><li><b>Diciembre</b>La mesa de Navidad</li></ul></div>
  </div></div>
 
- <div class="sec sec-blue"><div class="wrap grid2"><div class="prose" style="color:#fff"><p class="eyebrow">Lista de espera</p><h2 class="display h-l">Sé de las primeras personas en saberlo.</h2><p>GRANDLY todavía no está a la venta. Si quieres que te avisemos cuando abra, apúntate. Solo te pedimos un nombre y un correo.</p></div><div><a class="btn btn-y" href="#lista">Apuntarme a la lista</a></div></div></div>
+ <div class="sec sec-yel listband"><div class="wrap grid2"><div class="prose"><p class="eyebrow">Lista de espera</p><h2 class="display h-l">Sé de las primeras personas en saberlo.</h2><p>GRANDLY todavía no está a la venta. Si quieres que te avisemos cuando abra, apúntate. Solo te pedimos un nombre y un correo.</p></div><div><a class="btn btn-p" href="#lista">Apuntarme a la lista</a></div></div></div>
 
  <div class="sec sec-pink"><div class="wrap grid2"><div class="prose"><p class="eyebrow">Regala GRANDLY</p>
    <h2 class="display h-l">Un regalo que llega todos los meses.</h2>
