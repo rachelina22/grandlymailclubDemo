@@ -199,6 +199,39 @@ body.hc .big,body.hc .box,body.hc .st-list li{border-width:3px}
 .big{padding-right:3.4rem}
 .tabs{flex-wrap:nowrap;width:100%;max-width:22rem}.tabs button{flex:1;padding:0 .8rem;font-size:.9rem}
 @media(max-width:900px){.side{box-shadow:none}.side.open{box-shadow:24px 0 60px rgba(0,0,0,.35)}}
+
+/* inicio: espacio privado editorial */
+.welcome .h1{font-size:clamp(2.8rem,6vw,5rem)}
+.member{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1rem;margin-top:1.1rem;font-size:1.05rem}
+.member a{color:var(--blue);font-weight:600;margin-left:auto;text-underline-offset:3px}
+.seal{display:inline-grid;place-items:center;width:2.6rem;height:2.6rem;border-radius:50%;background:var(--paper);border:1.5px solid var(--navy)}
+.state{font-family:var(--fu);font-weight:700;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;background:#DCEFD9;color:#17421A;padding:.15rem .6rem;border-radius:99px}
+.feature{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:2rem;align-items:center;background:var(--navy);color:var(--cream);border-radius:18px;padding:clamp(1.6rem,4vw,3rem);position:relative;overflow:hidden}
+.feature .eyebrow{color:var(--yel)}.feature .disp{color:var(--cream);font-size:clamp(2.2rem,4.4vw,3.4rem);margin:.5rem 0 .8rem}.feature .muted{color:#C9D3F3;margin-bottom:1.4rem;max-width:30em}
+.feature .btn-p{background:var(--yel);border-color:var(--yel);color:var(--navy)}
+.env{position:relative;aspect-ratio:1.5/1;background:repeating-linear-gradient(-45deg,#E5392B 0 10px,#FFFDF7 10px 20px,#1D3FAE 20px 30px,#FFFDF7 30px 40px);padding:3%;transform:rotate(-3deg);box-shadow:0 24px 40px -20px rgba(0,0,0,.6);transition:transform .35s var(--ease-out)}
+.env-in{background:var(--paper);height:100%;padding:12% 10%}.env-in i{display:block;height:3px;background:var(--line);margin-bottom:8%;width:62%}.env-in i:nth-child(2){width:48%}.env-in i:nth-child(3){width:55%}
+.env-st{position:absolute;right:8%;top:10%;width:16%;background:var(--paper);padding:4px;border:3px dotted var(--cream)}
+@media (hover:hover) and (pointer:fine){.feature:hover .env{transform:rotate(-1deg) translateY(-4px)}}
+.quick-list{list-style:none;margin-top:.4rem;border-top:1.5px solid var(--navy)}
+.quick-list a{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;flex-wrap:wrap;padding:1.05rem .2rem;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink);transition:padding .2s var(--ease-out),background-color .2s var(--ease-out)}
+.quick-list b{font-family:var(--fd);font-weight:400;font-size:1.6rem;color:var(--navy)}.quick-list span{color:var(--grey)}
+@media (hover:hover) and (pointer:fine){.quick-list a:hover{padding-left:1rem;background:rgba(187,211,245,.35)}}
+.quick-list a:active{transform:scale(.99)}
+.twocol{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:2.4rem}
+.news{list-style:none;display:flex;flex-direction:column;margin-top:.6rem}.news li{display:flex;flex-direction:column;gap:.25rem;align-items:flex-start;padding:1rem 0;border-top:1px dashed var(--line)}.news b{font-size:1.15rem;color:var(--navy)}
+.pull{margin:.6rem 0 0;padding:1.4rem 0 0 1.4rem;border-left:4px solid var(--red)}.pull .disp{font-size:clamp(1.9rem,3.2vw,2.5rem)}.pull footer{margin-top:.8rem}.pull a{color:var(--blue);font-weight:600}
+.important{border-top:1.5px solid var(--navy);padding-top:1rem;color:var(--grey);font-size:1rem}.important b{color:var(--navy)}
+/* membresía */
+.card-m{background:var(--navy);color:var(--cream);border-radius:18px;padding:1.6rem 1.8rem 1.8rem;max-width:30rem;aspect-ratio:1.6/1;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 24px 40px -24px rgba(16,31,92,.7);position:relative;overflow:hidden}
+.card-m::after{content:"";position:absolute;inset:auto 0 0 0;height:8px;background:repeating-linear-gradient(-45deg,#E5392B 0 14px,#FFFDF7 14px 28px,#1D3FAE 28px 42px,#FFFDF7 42px 56px)}
+.card-m .cm-top{display:flex;align-items:center;gap:.8rem}.card-m .eyebrow{color:var(--yel)}.card-m .state{margin-left:auto}
+.card-m .disp{color:var(--cream);font-size:clamp(2rem,4vw,2.8rem)}.cm-plan{font-family:var(--fu);letter-spacing:.14em;text-transform:uppercase;font-size:.85rem;color:#C9D3F3;margin-bottom:.4rem}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:0 2rem;margin:0}.facts div{padding:1rem 0;border-top:1px solid var(--line)}
+.facts dt{font-family:var(--fu);font-weight:600;font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;color:var(--blue)}.facts dd{margin:.25rem 0 0;font-family:var(--fd);font-size:1.7rem;color:var(--navy);line-height:1.15}.facts dd .muted{font-family:var(--fb);font-size:.95rem}
+.incl{list-style:none;margin-top:.6rem}.incl li{padding:.7rem 0 .7rem 1.8rem;border-top:1px dashed var(--line);position:relative}.incl li::before{content:"";position:absolute;left:.2rem;top:1.15rem;width:.7rem;height:.7rem;border-radius:50%;background:var(--yel);border:1.5px solid var(--navy)}
+@media(max-width:760px){.feature{grid-template-columns:1fr}.env{max-width:16rem}.member a{margin-left:0}}
+@media (prefers-reduced-motion:reduce){.env,.quick-list a{transition:none!important}}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="lg" viewBox="0 0 44 40"><path d="M2 40V18a9 9 0 0 1 18 0v22z" fill="#1D3FAE"/><path d="M13 40V12a10 10 0 0 1 20 0v28z" fill="#E5392B"/><path d="M26 40V20a8 8 0 0 1 16 0v20z" fill="#F7C531"/></symbol><symbol id="pm" viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="#101F5C" stroke-width="3"/><circle cx="60" cy="60" r="34" fill="none" stroke="#101F5C" stroke-width="2"/><path id="pmp" d="M60 60m-43 0a43 43 0 1 1 86 0a43 43 0 1 1-86 0" fill="none"/><text font-family="Jost,sans-serif" font-size="11" font-weight="700" letter-spacing="3" fill="#101F5C"><textPath href="#pmp">GRANDLY · CORREO · ESPAÑA ·</textPath></text><text x="60" y="64" text-anchor="middle" font-family="Jost,sans-serif" font-size="12" font-weight="700" fill="#101F5C">CLUB</text></symbol></defs></svg>
 <a class="skip" href="#view">Saltar al contenido</a>
@@ -234,7 +267,7 @@ var API={
  register:function(name,email,pw,code){var us=API.users(),pl=INV[code.trim().toUpperCase()];
   if(!pl)return Promise.resolve({err:'El código de invitación no es válido.'});
   if(us.some(function(x){return x.email===email.toLowerCase()}))return Promise.resolve({err:'Ya existe una cuenta con ese correo.'});
-  var salt=uid();return sha(salt+pw).then(function(h){var u={id:uid(),name:name,email:email.toLowerCase(),salt:salt,hash:h,plan:pl};us.push(u);API.saveUsers(us);return{u:u}})},
+  var salt=uid();return sha(salt+pw).then(function(h){var u={id:uid(),name:name,email:email.toLowerCase(),salt:salt,hash:h,plan:pl,since:new Date().toISOString()};us.push(u);API.saveUsers(us);return{u:u}})},
  reset:function(email,pw){var us=API.users(),u=us.filter(function(x){return x.email===email.toLowerCase()})[0];if(!u)return Promise.resolve(false);
   var salt=uid();return sha(salt+pw).then(function(h){u.salt=salt;u.hash=h;API.saveUsers(us);return true})}
 };
@@ -281,7 +314,7 @@ function viewReset(){var f=$('#accf');f.innerHTML='<form id="fr" novalidate styl
   API.reset($('#e').value.trim(),$('#p').value).then(function(ok){if(!ok){e.textContent='No encontramos esa cuenta.';e.hidden=false}else{toast('Contraseña cambiada. Ya puedes entrar.');viewAccess('in')}})}}
 
 /* ---------- datos de contenido ---------- */
-var NAV=[['espacio','Mi espacio'],['revista','Mi revista'],['buzon','Mi buzón GRANDLY'],['generaciones','Entre generaciones'],['juegos','Juegos y retos'],['familia','Mi familia'],['album','Mi álbum de recuerdos'],['suscripciones','Mis suscripciones'],['perfil','Mi perfil'],['ayuda','Ayuda y contacto']];
+var NAV=[['espacio','Mi espacio'],['revista','Mi revista'],['buzon','Mi buzón GRANDLY'],['generaciones','Entre generaciones'],['juegos','Juegos y retos'],['familia','Mi familia'],['album','Mi álbum de recuerdos'],['suscripciones','Mi membresía'],['perfil','Mi perfil'],['ayuda','Ayuda y contacto']];
 var MAG=[['Historias GRANDLY','La carta de los jueves (relato de muestra)','Remedios escribía cada jueves a su hermana, que vivía a cuatrocientos kilómetros. Empezaba siempre igual: «Aquí todo bien, y ahora te cuento». Cuando su nieta le preguntó por qué no usaba el móvil, señaló el buzón de la calle: «Esto tarda tres días, y en tres días me da tiempo a echarte de menos».'],
 ['El mundo hoy','Explicado con calma: el código QR','Es un cuadrado de puntos que guarda una dirección de internet. Apunta con la cámara y espera el aviso con la dirección. No te fíes si está pegado sobre otro o llega en un mensaje que no esperabas: un banco nunca te pide claves por mensaje.'],
 ['Mentes activas','Reto: la palabra escondida','Con las letras de la palabra CORREOS, ¿cuántas palabras de tres letras o más puedes formar? Apúntalas en una hoja y compáralas con las de un nieto.'],
@@ -304,11 +337,20 @@ var QZ=[['¿Qué planeta está más cerca del Sol?',['Venus','Mercurio','Marte']
 var V={};
 function head(eyebrow,t,lead){return '<header><p class="eyebrow">'+eyebrow+'</p><h1 class="disp h1" tabindex="-1" style="margin:.5rem 0 .8rem">'+t+'</h1>'+(lead?'<p class="muted" style="max-width:36em">'+lead+'</p>':'')+'</header>'}
 function persist(d){API.saveData(me.id,d)}
-V.espacio=function(el,d){var unread=LET.filter(function(l){return !d.read[l.id]}).length;
- el.innerHTML=head('Noviembre · tu espacio','Hola, '+esc(me.name)+'.','Esto es lo nuevo de este mes.')+
- '<div class="grid"><a class="big" href="#buzon"><span class="tag" style="align-self:flex-start">'+(unread?unread+' sin leer':'Al día')+'</span><b>Tu carta de noviembre</b><span class="muted">Ábrela con calma.</span></a><a class="big" href="#revista"><span class="tag" style="align-self:flex-start">Nueva</span><b>La revista del mes</b><span class="muted">Ocho secciones para leer a tu ritmo.</span></a><a class="big" href="#juegos"><span class="tag" style="align-self:flex-start">Reto</span><b>Reto de la semana</b><span class="muted">Cinco pequeños retos.</span></a></div>'
- +'<section class="story" id="story" aria-label="El viaje de tu carta"><div class="stick"><div><div><p class="eyebrow">El viaje de tu carta</p><h2 class="disp h2" style="margin-top:.5rem">Así vive una carta en el club.</h2><ol class="st-list" id="stl" aria-live="polite"><li class="active"><b>1 · Llega a tu buzón</b>Cada mes te espera una carta nueva en «Mi buzón GRANDLY».</li><li><b>2 · La abres con calma</b>Sin prisas: una historia, una curiosidad y un reto.</li><li><b>3 · La compartes</b>Con quien tú quieras de «Mi familia».</li><li><b>4 · La guardas</b>Y si te gusta, la conviertes en un recuerdo de tu álbum.</li></ol><div class="st-bar" aria-hidden="true"><i id="stb"></i></div></div><div class="stage2" aria-hidden="true"><div class="env2" id="env2"><div><i></i><i></i><i></i></div><div class="st2" id="st2"><div><svg viewBox="0 0 44 40" style="width:80%"><use href="#lg"/></svg></div></div><svg class="pm2" id="pm2" viewBox="0 0 120 120"><use href="#pm"/></svg></div><div class="road"></div></div></div></div></section>'
- +'<div class="box"><p class="eyebrow">Para hacer en familia</p><h2 class="disp h2" style="margin:.4rem 0 .6rem">Historias que nos unen</h2><p>¿Cómo era la calle donde creciste? Contéstalo en voz alta a quien tengas cerca.</p><p style="margin-top:1rem"><a class="btn btn-sm" href="#generaciones">Ver más ideas</a></p></div>'}
+V.espacio=function(el,d){var unread=LET.filter(function(l){return !d.read[l.id]}).length,pl=PLANS[me.plan],done=RETOS.filter(function(x,i){return d.retos&&d.retos[i]}).length;
+ var hr=new Date().getHours(),sal=hr<7?'Buenas noches':hr<14?'Buenos días':hr<21?'Buenas tardes':'Buenas noches';
+ el.innerHTML='<header class="welcome"><p class="eyebrow">Noviembre · tu espacio privado</p><h1 class="disp h1" tabindex="-1">'+sal+', '+esc(me.name)+'.</h1>'+
+ '<p class="member"><span class="seal" aria-hidden="true"><svg width="22" height="20"><use href="#lg"/></svg></span><span><b>Socio/a de GRANDLY Club</b> · '+pl.n+' · <span class="state">Activa</span></span><a href="#suscripciones">Ver mi membresía →</a></p></header>'+
+ '<section class="feature" aria-labelledby="ft"><div><p class="eyebrow">'+(unread?unread+(unread>1?' cartas sin leer':' carta sin leer'):'Estás al día')+'</p><h2 class="disp h2" id="ft">Tu carta de noviembre</h2><p class="muted">Noviembre llega con mantas y castañas. Este mes te proponemos escribir a mano a alguien que quieras.</p><p><a class="btn btn-p" href="#buzon">Abrir mi buzón</a></p></div>'+
+ '<div class="env" aria-hidden="true"><div class="env-in"><i></i><i></i><i></i></div><svg class="env-st" viewBox="0 0 44 40"><use href="#lg"/></svg></div></section>'+
+ '<section aria-labelledby="qa"><h2 class="eyebrow" id="qa">Accesos rápidos</h2><ul class="quick-list">'+
+ '<li><a href="#revista"><b>La revista del mes</b><span>Ocho secciones para leer a tu ritmo</span></a></li>'+
+ '<li><a href="#juegos"><b>Retos de la semana</b><span>'+done+' de '+RETOS.length+' hechos</span></a></li>'+
+ '<li><a href="#familia"><b>Mi familia</b><span>'+d.family.length+(d.family.length===1?' persona':' personas')+'</span></a></li>'+
+ '<li><a href="#album"><b>Mi álbum de recuerdos</b><span>'+d.album.length+(d.album.length===1?' recuerdo guardado':' recuerdos guardados')+'</span></a></li></ul></section>'+
+ '<div class="twocol"><section aria-labelledby="nv"><h2 class="eyebrow" id="nv">Novedades del club</h2><ul class="news"><li><span class="tag">Nuevo</span><b>La revista de noviembre ya está disponible</b><span class="muted">Natillas de la abuela, el código QR explicado con calma y más.</span></li><li><span class="tag">Entre generaciones</span><b>Cinco experiencias para compartir</b><span class="muted">Elige una tarjeta y contéstala en voz alta con quien tengas cerca.</span></li></ul></section>'+
+ '<section aria-labelledby="dc"><h2 class="eyebrow" id="dc">Para hacer en familia</h2><blockquote class="pull"><p class="disp">¿Cómo era la calle donde creciste?</p><footer><a href="#generaciones">Ver más ideas →</a></footer></blockquote></section></div>'+
+ '<aside class="important" aria-label="Información importante"><b>Importante.</b> Esta es una demostración: las cuentas viven en este navegador y no hay pagos ni envíos reales todavía.</aside>'}
 V.revista=function(el,d){var ok=me.plan!=='fisica';el.innerHTML=head('Edición de noviembre','Mi revista',ok?'Elige una sección.':'')+
  (ok?'<div class="grid" id="ml">'+MAG.map(function(m,i){return '<button class="big" data-i="'+i+'" style="text-align:left;cursor:pointer;font:inherit"><span class="tag" style="align-self:flex-start">'+(i+1)+'</span><b>'+m[0]+'</b><span class="muted">'+m[1]+'</span></button>'}).join('')+'</div><article class="box" id="ma" hidden aria-live="polite"></article>'
  :'<div class="box"><p>Tu modalidad es <b>Revista física</b>: la recibes en papel cada mes. La lectura digital no está incluida en ella.</p><p style="margin-top:1rem"><a class="btn btn-p btn-sm" href="#suscripciones">Ver mi suscripción</a></p></div>');
@@ -342,7 +384,12 @@ V.album=function(el,d){el.innerHTML=head('Memoria','Mi álbum de recuerdos','Gua
  $('#fa').onsubmit=function(e){e.preventDefault();var t=$('#at').value.trim();if(!t){toast('Ponle un título');return}
   function save(img){d.album.push({id:uid(),title:t,text:$('#ax').value.trim(),date:new Date().toISOString().slice(0,10),img:img||''});try{persist(d);$('#at').value='';$('#ax').value='';$('#ai').value='';draw();toast('Recuerdo guardado')}catch(x){d.album.pop();toast('No cabe: prueba con una foto más pequeña')}}
   var f=$('#ai').files[0];if(!f)return save('');var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var c=document.createElement('canvas'),s=Math.min(1,480/im.width);c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);save(c.toDataURL('image/jpeg',.7))};im.onerror=function(){toast('No se pudo leer la foto');save('')};im.src=r.result};r.readAsDataURL(f)}}
-V.suscripciones=function(el){var p=PLANS[me.plan];el.innerHTML=head('Tu plan','Mis suscripciones')+'<div class="box"><p class="eyebrow">Suscripción activa (demo)</p><h2 class="disp h2" style="margin:.4rem 0 .8rem">'+p.n+'</h2><ul style="padding-left:1.2rem;display:flex;flex-direction:column;gap:.3rem">'+p.inc.map(function(i){return '<li>'+i+'</li>'}).join('')+'</ul><p style="margin-top:1rem"><b>Precio:</b> por definir.</p></div><div class="box"><p class="eyebrow">Cambiar de modalidad o regalar</p><p>Disponible próximamente. En esta fase no hay pagos ni precios definitivos.</p></div>'}
+V.suscripciones=function(el){var p=PLANS[me.plan],alta=me.since?new Date(me.since).toLocaleDateString('es-ES',{day:'numeric',month:'long',year:'numeric'}):null,paper=me.plan!=='digital';
+ el.innerHTML=head('Tu pertenencia al club','Mi membresía','Tu modalidad, su estado y lo que incluye.')+
+ '<section class="card-m" aria-label="Tarjeta de socio"><div class="cm-top"><span class="seal"><svg width="26" height="24" aria-hidden="true"><use href="#lg"/></svg></span><span class="eyebrow">GRANDLY Club</span><span class="state">Activa</span></div><h2 class="disp">'+esc(me.name)+'</h2><p class="cm-plan">'+p.n+'</p></section>'+
+ '<dl class="facts"><div><dt>Tipo de membresía</dt><dd>'+p.n+'</dd></div><div><dt>Estado</dt><dd>Activa <span class="muted">(demo)</span></dd></div><div><dt>Fecha de alta</dt><dd>'+(alta||'Sin fecha registrada <span class="muted">(cuenta de demostración)</span>')+'</dd></div><div><dt>Precio</dt><dd>Por definir</dd></div></dl>'+
+ '<section><h2 class="eyebrow">Qué incluye</h2><ul class="incl">'+p.inc.map(function(i){return '<li>'+i+'</li>'}).join('')+'</ul>'+(paper?'<p class="note" style="margin-top:1rem">El envío de la revista en papel está en construcción: todavía no se realizan envíos reales.</p>':'')+'</section>'+
+ '<section class="box"><p class="eyebrow">Cambiar de modalidad o regalar</p><p style="margin-top:.4rem">Disponible próximamente. En esta fase no hay pagos ni precios definitivos.</p></section>'}
 V.perfil=function(el,d){el.innerHTML=head('Tus datos','Mi perfil')+'<form class="box" id="pf" style="display:flex;flex-direction:column;gap:1rem"><div class="field"><label for="pn">Nombre</label><input class="inp" id="pn" maxlength="40" value="'+esc(me.name)+'"></div><div class="field"><label for="pe">Correo (no se puede cambiar en la demo)</label><input class="inp" id="pe" readonly value="'+esc(me.email)+'"></div><fieldset style="border:0;padding:0;margin:0"><legend class="lbl">Privacidad y consentimiento</legend><label class="chk"><input type="checkbox" id="c1"'+(d.consent.priv?' checked':'')+'><span>Acepto la política de privacidad.</span></label><label class="chk"><input type="checkbox" id="c2"'+(d.consent.news?' checked':'')+'><span>Quiero recibir novedades del club (opcional).</span></label></fieldset><button class="btn btn-p" style="align-self:flex-start">Guardar cambios</button></form>'+
  '<div class="box"><p class="eyebrow">Tamaño de letra</p><div class="row" style="margin-top:.6rem"><button class="btn btn-sm" data-s="-1">A−</button><button class="btn btn-sm" data-s="0">A</button><button class="btn btn-sm" data-s="1">A+</button></div></div><div class="row"><button class="btn" id="lo">Cerrar sesión</button><button class="btn btn-d" id="del">Borrar mis datos de la demo</button></div>';
  $('#pf').onsubmit=function(e){e.preventDefault();var n=$('#pn').value.trim();if(!n){toast('El nombre no puede estar vacío');return}var us=API.users();us.forEach(function(u){if(u.id===me.id)u.name=n});API.saveUsers(us);me.name=n;d.consent={priv:$('#c1').checked,news:$('#c2').checked};persist(d);nav();toast('Cambios guardados')};
@@ -378,7 +425,7 @@ function fx(v){return;if(ob)ob.disconnect();if(rmq.matches||!('IntersectionObser
 var shown=false;
 function route(){me=getSession();var r=(location.hash||'#').slice(1);
  if(!me){shown=false;if(r!=='acceso'){history.replaceState(null,'','#acceso')}viewAccess('in');window.scrollTo(0,0);return}
- if(r==='acceso'||!V[r]){r='espacio';history.replaceState(null,'','#espacio')}
+ if(r==='membresia')r='suscripciones';if(r==='acceso'||!V[r]){r='espacio';history.replaceState(null,'','#espacio')}
  if(!shown||!$('#view')){shell();shown=true}
  cur=r;var d=API.data(me.id),v=$('#view');v.onclick=null;v.className='view';void v.offsetWidth;V[r](v,d);if(r!=='espacio'){var bk=document.createElement('a');bk.className='btn btn-sm back';bk.href='#espacio';bk.textContent='← Volver a Mi espacio';v.insertBefore(bk,v.firstChild)}fx(v);nav();$('#side').classList.remove('open');$('#mb').setAttribute('aria-expanded',false);
  document.title='GRANDLY Club · '+NAV.filter(function(x){return x[0]===r})[0][1];window.scrollTo(0,0);var h=$('h1',v);if(h)h.focus({preventScroll:true})}
