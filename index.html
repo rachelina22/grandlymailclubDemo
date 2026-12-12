@@ -138,9 +138,7 @@ body.hc .link-card{border-width:3px}
 .stamp{position:absolute;background:#FFFDF7;padding:6px;border:4px dotted var(--cream);outline:1px solid #CFD6E8;box-shadow:0 6px 14px rgba(16,31,92,.2)}
 .stamp div{background:var(--sky);display:flex;align-items:flex-end;justify-content:center}
 .postmark{position:absolute;opacity:.85}
-.ph{position:relative;display:flex;align-items:flex-end;min-height:260px;padding:1rem;border:2px dashed var(--navy);background:repeating-linear-gradient(135deg,var(--cream) 0 18px,#EFE6D2 18px 36px);color:var(--grey);font-family:var(--f-ui);font-size:.9rem;letter-spacing:.06em}
-body.hc .ph{background:#fff}
-
+body.hc 
 /* ficha de página interior */
 .page-head{padding-block:clamp(2.5rem,5vw,4rem) 1rem}
 .page-head h1{margin:.8rem 0 1rem}
@@ -384,9 +382,6 @@ body.hc .sec-yel{background:#fff;border-block:3px solid #000}
 .statement h2{font-size:clamp(3.2rem,9vw,7.2rem);line-height:.95;letter-spacing:-.02em;max-width:12ch;text-wrap:balance}
 .statement h2 em{font-style:italic;color:var(--blue)}
 .st-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:1.4rem clamp(2rem,6vw,5rem);margin-block:clamp(2rem,4vw,3.2rem) 2rem;max-width:62rem}
-.statement .ph{margin-top:clamp(3rem,6vw,5rem);min-height:0;aspect-ratio:21/8;width:100%}
-@media (max-width:700px){.statement .ph{aspect-ratio:4/3}}
-
 /* Entre generaciones: titular a la izquierda, lista grande a la derecha */
 .gen-split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(2rem,6vw,6rem);align-items:start}
 .gen-split .sec-head{position:sticky;top:calc(var(--hh,60px) + 2rem);margin:0}
@@ -446,6 +441,23 @@ footer{position:relative;padding-top:4.5rem}
 footer::before{content:"";position:absolute;left:0;right:0;top:0;height:8px;background:repeating-linear-gradient(-45deg,#E5392B 0 14px,#FFFDF7 14px 28px,#1D3FAE 28px 42px,#FFFDF7 42px 56px)}
 body.hc footer::before{display:none}
 footer .foot-grid>div:first-child p{font-size:clamp(2rem,3.2vw,2.8rem)!important;line-height:1.05!important;max-width:12ch}
+
+/* ===== Lavado de cara: ilustraciones propias en lugar de huecos para fotos ===== */
+.xword{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;width:min(100%,360px);margin:0 auto;transform:rotate(2deg)}
+.xword i{aspect-ratio:1}
+.xword .t{display:flex;align-items:center;justify-content:center;background:var(--paper);border:2px solid var(--navy);font-family:var(--f-display);font-style:normal;font-size:clamp(1.8rem,4.6vw,2.8rem);color:var(--navy);box-shadow:0 10px 18px -10px rgba(16,31,92,.45)}
+.xword .x{background:var(--yel)}
+.arches{display:flex;align-items:flex-end;justify-content:center;aspect-ratio:4/5;max-width:420px;width:100%;margin:0 auto;padding:12% 14% 0;background:var(--sky);border-radius:999px 999px 0 0;border:2px solid var(--navy);border-bottom:0}
+.arches svg{width:100%;height:auto}
+body.hc .xword .t,body.hc .arches{border-color:#000;background:#fff}
+
+/* cabecera de las páginas interiores */
+.page-head{padding-block:clamp(3rem,6vw,5rem) 1.4rem}
+.page-head h1{font-size:clamp(3.2rem,8vw,6rem);line-height:.98}
+.page-head .lead{margin-top:.4rem}
+.page-head::after{content:"";display:block;width:96px;height:8px;margin-top:2rem;background:repeating-linear-gradient(-45deg,#E5392B 0 8px,#FFFDF7 8px 16px,#1D3FAE 16px 24px,#FFFDF7 24px 32px)}
+body.hc .page-head::after{background:#000}
+.box,.mag-page,.link-card{border-radius:4px}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="lg" viewBox="0 0 44 40"><path d="M2 40V18a9 9 0 0 1 18 0v22z" fill="#1D3FAE"/><path d="M13 40V12a10 10 0 0 1 20 0v28z" fill="#E5392B" opacity=".96"/><path d="M26 40V20a8 8 0 0 1 16 0v20z" fill="#F7C531"/></symbol>
@@ -523,7 +535,6 @@ footer .foot-grid>div:first-child p{font-size:clamp(2rem,3.2vw,2.8rem)!important
    <p class="lead">Y como los jóvenes también tienen mucho que contar, cada número incluye propuestas para que abuelos, hijos y nietos hagan algo juntos, en la mesa de la cocina o por videollamada.</p>
   </div>
   <p><a class="btn" href="#historia">Leer nuestra historia</a></p>
-  <div class="ph" role="img" aria-label="Espacio para fotografía: abuela y nieto leyendo juntos junto a una ventana">Foto real · una abuela y su nieto leyendo juntos junto a la ventana, luz natural (pendiente de sesión de fotos)</div>
  </div></div>
 
  <section class="story" id="story" aria-label="El viaje de una carta"><div class="stick"><div class="wrap grid2">
@@ -561,7 +572,7 @@ footer .foot-grid>div:first-child p{font-size:clamp(2rem,3.2vw,2.8rem)!important
    <p>Crucigrama, sopa de letras, sudoku, memoria, adivinanzas, cultura general y retos de la semana. Letra grande, botones grandes y mensajes amables, falles o aciertes.</p>
    <a class="btn btn-p" href="#juegos">Jugar ahora</a>
   </div>
-  <div class="ph" role="img" aria-label="Espacio para fotografía: manos de una persona mayor rellenando un crucigrama">Foto real · manos rellenando un crucigrama con bolígrafo, luz natural (pendiente)</div>
+  <div class="xword" aria-hidden="true"><i></i><i></i><i></i><i class="t">C</i><i></i><i></i><i></i><i></i><i class="t">A</i><i></i><i class="t">S</i><i class="t">O</i><i class="t">B</i><i class="t x">R</i><i class="t">E</i><i></i><i></i><i></i><i class="t">T</i><i></i><i></i><i></i><i></i><i class="t">A</i><i></i></div>
  </div></div>
 
  <div class="sec sec-blue"><div class="wrap grid2">
@@ -600,7 +611,7 @@ footer .foot-grid>div:first-child p{font-size:clamp(2rem,3.2vw,2.8rem)!important
   <nav aria-label="Índice de la revista"><ul class="toc" id="toc"></ul></nav>
   <div><article class="mag-page" id="magpage" aria-live="polite"></article>
    <div class="mag-nav"><button class="btn" id="mprev">← Anterior</button><span class="cnt" id="mcnt"></span><button class="btn btn-p" id="mnext">Siguiente →</button></div>
-   <p class="muted" style="margin-top:1rem;font-size:1rem">Contenido de muestra escrito para el prototipo. Las fotografías son espacios reservados.</p></div>
+   <p class="muted" style="margin-top:1rem;font-size:1rem">Contenido de muestra escrito para el prototipo.</p></div>
  </div></div>
 </section>
 
@@ -669,7 +680,7 @@ footer .foot-grid>div:first-child p{font-size:clamp(2rem,3.2vw,2.8rem)!important
    <h2>Qué queremos conseguir</h2>
    <p>Un club al que dé gusto pertenecer: una revista cada mes, una web amable, pasatiempos bien hechos y actividades para compartir con hijos y nietos. Ahora mismo estamos en fase de creación: probando la idea, hablando con familias y afinando el producto antes de lanzarlo.</p>
   </div>
-  <div class="ph" role="img" aria-label="Espacio para fotografía: tres generaciones de una familia en la mesa">Foto real · tres generaciones en una misma mesa, sin posar (pendiente)</div>
+  <div class="arches" aria-hidden="true"><svg viewBox="0 0 44 40"><use href="#lg"/></svg></div>
  </div>
  <div class="sec sec-sky"><div class="wrap grid2" style="align-items:start">
   <div><p class="eyebrow">Tres ideas que no negociamos</p><h2 class="display h-l" style="margin-top:.8rem">Protagonistas, puentes y precio justo.</h2></div>
@@ -858,8 +869,8 @@ $('#cArea').innerHTML+=AREAS.map(function(a){return '<option>'+a[0]+'</option>'}
 var mi=0;
 function chk(items,key,done){return '<ul class="checks" data-k="'+key+'">'+items.map(function(t,i){return '<li><label><input type="checkbox" data-i="'+i+'"> '+t+'</label></li>'}).join('')+'</ul><div class="prog" aria-hidden="true"><div></div></div><p class="msg" role="status" data-done="'+done+'"></p>'}
 var MP=[
- function(){return '<p class="kick">GRANDLY · Número de muestra · Noviembre</p><h2 style="font-size:clamp(2.6rem,7vw,5rem)">Una carta. Mil historias.</h2><p class="mag-body" style="font-family:var(--f-display);font-size:1.7rem;font-style:italic">Las generaciones nos unen.</p><div class="ph" role="img" aria-label="Espacio para la fotografía de portada">Foto de portada · retrato natural de una abuela con una carta en la mano (pendiente)</div><p class="muted">Pulsa «Siguiente» o elige una sección en el índice.</p>'},
- function(){return '<p class="kick">1 · Historias GRANDLY</p><h2>La carta de los jueves</h2><p class="muted">Relato de muestra, ficticio.</p><div class="mag-body"><p class="dropcap">Remedios escribía cada jueves a su hermana, que vivía a cuatrocientos kilómetros. No tenía correo electrónico ni quería tenerlo. Tenía papel de rayas, un bolígrafo azul y la costumbre de empezar siempre igual: «Aquí todo bien, y ahora te cuento».</p><p>Cuando su nieta Inés le preguntó por qué no usaba el móvil, Remedios señaló el buzón de la calle. «Porque esto tarda tres días —dijo—. Y en tres días me da tiempo a echarte de menos, y tú a mí. Un mensaje llega y ya está.»</p><p>Aquel verano Inés escribió su primera carta. No dijo nada de lo que había hecho; contó cómo olía el mar de su pueblo. Su abuela la guardó dentro del misal, junto a las otras.</p></div><div class="ph" role="img" aria-label="Espacio para fotografía: una carta escrita a mano">Foto · carta manuscrita sobre una mesa de madera (pendiente)</div>'},
+ function(){return '<p class="kick">GRANDLY · Número de muestra · Noviembre</p><h2 style="font-size:clamp(2.6rem,7vw,5rem)">Una carta. Mil historias.</h2><p class="mag-body" style="font-family:var(--f-display);font-size:1.7rem;font-style:italic">Las generaciones nos unen.</p><div class="arches" aria-hidden="true"><svg viewBox="0 0 44 40"><use href="#lg"/></svg></div><p class="muted">Pulsa «Siguiente» o elige una sección en el índice.</p>'},
+ function(){return '<p class="kick">1 · Historias GRANDLY</p><h2>La carta de los jueves</h2><p class="muted">Relato de muestra, ficticio.</p><div class="mag-body"><p class="dropcap">Remedios escribía cada jueves a su hermana, que vivía a cuatrocientos kilómetros. No tenía correo electrónico ni quería tenerlo. Tenía papel de rayas, un bolígrafo azul y la costumbre de empezar siempre igual: «Aquí todo bien, y ahora te cuento».</p><p>Cuando su nieta Inés le preguntó por qué no usaba el móvil, Remedios señaló el buzón de la calle. «Porque esto tarda tres días —dijo—. Y en tres días me da tiempo a echarte de menos, y tú a mí. Un mensaje llega y ya está.»</p><p>Aquel verano Inés escribió su primera carta. No dijo nada de lo que había hecho; contó cómo olía el mar de su pueblo. Su abuela la guardó dentro del misal, junto a las otras.</p></div>'},
  function(){return '<p class="kick">2 · El mundo hoy</p><h2>Explicado con calma: el código QR</h2><div class="mag-body"><p>Es un cuadrado de puntos que guarda una dirección de internet. Al apuntarlo con la cámara del móvil, el teléfono te ofrece abrirla. No hay que pulsar nada más.</p><p><strong>Cómo se usa:</strong> abre la cámara, apunta al cuadrado sin acercarte demasiado y espera a que aparezca el aviso con la dirección.</p><p><strong>Cuándo no fiarse:</strong> si el cuadrado está pegado encima de otro, en una pegatina suelta o en un mensaje que no esperabas. Lee siempre la dirección antes de entrar y no escribas contraseñas ni datos del banco.</p></div><div class="note">Regla de oro: un banco nunca te pide la clave por mensaje ni te manda un QR para «verificar tu cuenta».</div>'},
  function(){return '<p class="kick">3 · Mentes activas</p><h2>Palabras desordenadas</h2><div class="mag-body"><p>Cada palabra tiene las letras revueltas. Todas tienen que ver con el correo.</p></div><div id="ana" style="display:flex;flex-direction:column;gap:1rem;max-width:28rem"></div><p class="msg" id="anaMsg" role="status"></p>'},
  function(){return '<p class="kick">4 · Descubre</p><h2>Tres curiosidades de la carta</h2><div class="mag-body"><p><strong>El sello más antiguo.</strong> El primer sello adhesivo del mundo, el Penny Black, se emitió en el Reino Unido en 1840. Hasta entonces pagaba quien recibía la carta.</p><p><strong>Los primeros sellos de España.</strong> Aparecieron en 1850. Antes, el precio dependía de la distancia.</p><p><strong>Para qué sirve el matasellos.</strong> Marca el sello para que no pueda usarse otra vez y, de paso, deja constancia del lugar y la fecha de envío.</p></div>'},
