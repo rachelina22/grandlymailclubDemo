@@ -501,6 +501,36 @@ body.hc .side-card{background:#fff;border:3px solid #000}
 .checks2 li{display:flex;gap:.8rem;align-items:center;font-weight:600}
 .checks2 li::before{content:"";flex:none;width:1.5rem;height:1.5rem;border-radius:50%;background:var(--blue) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M6 12.5l4 4 8-9' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/></svg>") center/80% no-repeat}
 @media (max-width:900px){.form-grid{grid-template-columns:1fr}.side-card{position:static}}
+
+/* ===== Formularios como carta: papel, marco de correo aéreo, sello y campos subrayados ===== */
+.letter-form{position:relative;gap:1.6rem;padding:clamp(2rem,4.5vw,3.4rem) clamp(1.4rem,4.5vw,3.4rem) clamp(1.8rem,4vw,3rem);border:12px solid transparent;border-radius:0;
+ background:linear-gradient(#FBF5E6,#FBF5E6) padding-box,repeating-linear-gradient(-45deg,#E5392B 0 12px,#FFFDF7 12px 24px,#1D3FAE 24px 36px,#FFFDF7 36px 48px) border-box;
+ box-shadow:0 34px 56px -32px rgba(16,31,92,.5)}
+.letter-form::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.55;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.035' numOctaves='4' seed='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .45 0 0 0 0 .4 0 0 0 0 .28 0 0 0 .14 0'/></filter><rect width='300' height='300' filter='url(%23n)'/></svg>")}
+.letter-form>*{position:relative}
+body.hc .letter-form{border:3px solid #000;background:#fff;box-shadow:none}
+body.hc .letter-form::before,body.hc .fstamp{display:none}
+.fstamp{position:absolute;top:clamp(1rem,2.4vw,1.8rem);right:clamp(1rem,2.4vw,1.8rem);width:clamp(74px,9vw,104px);aspect-ratio:3/4;background:#FFFDF7;padding:6px;border:4px dotted #F8F1E2;outline:1px solid #CFD6E8;box-shadow:0 8px 16px -8px rgba(16,31,92,.35);transform:rotate(3deg);display:flex;align-items:flex-end;justify-content:center;background-image:linear-gradient(var(--sky),var(--sky));background-clip:content-box;z-index:2}
+.fstamp .sp{width:78%;height:auto;display:block}
+.fstamp .pmk2{position:absolute;width:150%;left:-72%;top:-14%;opacity:.8;transform:rotate(-8deg)}
+.salute{font-family:var(--f-display);font-style:italic;font-size:clamp(2rem,4vw,2.9rem);line-height:1.05;color:var(--navy);margin:0;padding-right:clamp(80px,11vw,120px)}
+.letter-form .note{background:none;border-radius:0;padding:0;margin-top:-.6rem;font-weight:400;font-size:1.1rem;color:var(--grey);max-width:30rem}
+.letter-form .field label{font-size:.8rem;text-transform:uppercase;letter-spacing:.16em;color:var(--blue);font-weight:600}
+.letter-form .req{text-transform:none;letter-spacing:.02em;font-size:.82rem}
+.letter-form .inp{border:0;border-bottom:2px solid var(--navy);border-radius:6px 6px 0 0;background-color:rgba(255,253,247,.75);font-family:var(--f-body);font-size:1.25rem;min-height:3.7rem;padding:.7rem 1rem}
+.letter-form textarea.inp{min-height:9rem;line-height:1.7;background-image:repeating-linear-gradient(transparent 0 calc(1.7em - 1px),rgba(16,31,92,.16) calc(1.7em - 1px) 1.7em);background-attachment:local}
+@media (hover:hover) and (pointer:fine){.letter-form .inp:hover:not(:focus-visible):not([aria-invalid="true"]){border-bottom-color:var(--blue);background-color:#fff}}
+.letter-form .inp:focus-visible{background-color:#fff;border-bottom-color:var(--blue);box-shadow:0 5px 0 -2px var(--blue)}
+.letter-form .inp[aria-invalid="true"]{border-bottom-color:var(--redtx);background-color:#FFF1EE}
+.letter-form .inp[aria-invalid="true"]:focus-visible{box-shadow:0 5px 0 -2px var(--redtx)}
+.letter-form .field label.consent{text-transform:none;letter-spacing:0;color:var(--ink);font-size:1.05rem}
+.letter-form .consent{border:2px dashed rgba(16,31,92,.35);background:rgba(255,253,247,.6)}
+.letter-form .consent:has(input:checked){border-style:solid;border-color:var(--blue);background:#F1F5FF}
+.letter-form .btn-send{gap:.7rem;min-height:3.8rem;padding-inline:2.2rem}
+.btn.busy .ico{display:none}
+.letter-form .ok{background:#fff;box-shadow:0 14px 28px -20px rgba(16,31,92,.4)}
+.letter-form .ok.sent{border-style:solid}
+@media (max-width:520px){.fstamp{width:68px}.salute{padding-right:80px;font-size:2rem}}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="lg" viewBox="0 0 44 40"><path d="M2 40V18a9 9 0 0 1 18 0v22z" fill="#1D3FAE"/><path d="M13 40V12a10 10 0 0 1 20 0v28z" fill="#E5392B" opacity=".96"/><path d="M26 40V20a8 8 0 0 1 16 0v20z" fill="#F7C531"/></symbol>
@@ -778,14 +808,16 @@ body.hc .side-card{background:#fff;border:3px solid #000}
 <section class="page" id="p-contacto" data-title="Contacto" hidden>
  <div class="wrap page-head"><p class="eyebrow">Hablemos</p><h1 class="display h-xl" tabindex="-1">Contacto</h1><p class="lead">Para dudas, ideas o para escribirnos una carta: <strong>grandly@outlook.es</strong></p></div>
  <div class="wrap form-grid">
-  <form class="box fcard" id="fcon" novalidate>
+  <form class="box fcard letter-form" id="fcon" novalidate>
+   <div class="fstamp" aria-hidden="true"><svg class="sp" viewBox="0 0 44 40"><use href="#lg"/></svg><svg class="pmk2" viewBox="0 0 120 120"><use href="#pm"/></svg></div>
+   <p class="salute">Querido equipo de GRANDLY,</p>
    <p class="note">Rellena el formulario y tu mensaje llegará directamente a nuestro equipo.</p>
    <div class="field"><label for="kNom">Tu nombre <span class="req">obligatorio</span></label><input class="inp" id="kNom" autocomplete="name" maxlength="60" aria-describedby="kNom-e"><p class="fe" id="kNom-e"></p></div>
    <div class="field"><label for="kMail">Tu correo <span class="req">obligatorio</span></label><input class="inp" id="kMail" type="email" inputmode="email" autocomplete="email" maxlength="100" aria-describedby="kMail-e"><p class="fe" id="kMail-e"></p></div>
    <div class="field"><label for="kTxt">Mensaje <span class="req">obligatorio</span></label><textarea class="inp" id="kTxt" maxlength="2000" aria-describedby="kTxt-h kTxt-e"></textarea><p class="hint" id="kTxt-h">Cuéntanos con calma. Mínimo 10 caracteres.</p><p class="fe" id="kTxt-e"></p></div>
    <div class="hp" aria-hidden="true"><label>No rellenar este campo <input id="kWeb" tabindex="-1" autocomplete="off"></label></div>
    <p class="err-t" id="kErr" role="alert"></p>
-   <button class="btn btn-p btn-send" type="submit"><span class="lbl">Enviar mensaje</span><span class="spin" aria-hidden="true"></span></button>
+   <button class="btn btn-p btn-send" type="submit"><svg class="ico" width="22" height="18" viewBox="0 0 22 18" aria-hidden="true"><path d="M1 3a2 2 0 012-2h16a2 2 0 012 2v12a2 2 0 01-2 2H3a2 2 0 01-2-2V3zm1.5.6L11 10l8.5-6.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span class="lbl">Enviar mensaje</span><span class="spin" aria-hidden="true"></span></button>
    <div id="kOk" role="status"></div></form>
   <aside class="side-card" aria-label="Otras formas de escribirnos">
    <p class="eyebrow">También por correo</p>
@@ -820,7 +852,10 @@ body.hc .side-card{background:#fff;border:3px solid #000}
 <section class="page" id="p-lista" data-title="Lista de espera" hidden>
  <div class="wrap page-head"><p class="eyebrow">Todavía no está a la venta</p><h1 class="display h-xl" tabindex="-1">Lista de espera</h1><p class="lead">Apúntate y te avisaremos cuando GRANDLY abra. Sin compromiso y sin pagar nada.</p></div>
  <div class="wrap grid2" style="padding-bottom:5rem;align-items:start">
-  <form class="box fcard" id="fwl" novalidate>
+  <form class="box fcard letter-form" id="fwl" novalidate>
+   <div class="fstamp" aria-hidden="true"><svg class="sp" viewBox="0 0 44 40"><use href="#lg"/></svg><svg class="pmk2" viewBox="0 0 120 120"><use href="#pm"/></svg></div>
+   <p class="salute">Querido GRANDLY,</p>
+   <p class="note">Quiero ser de las primeras personas en saber cuándo abrís.</p>
    <div class="field"><label for="wNom">Tu nombre <span class="req">obligatorio</span></label><input class="inp" id="wNom" autocomplete="name" maxlength="60" aria-describedby="wNom-e"><p class="fe" id="wNom-e"></p></div>
    <div class="field"><label for="wMail">Tu correo electrónico <span class="req">obligatorio</span></label><input class="inp" id="wMail" type="email" inputmode="email" autocomplete="email" maxlength="100" aria-describedby="wMail-e"><p class="fe" id="wMail-e"></p></div>
    <div class="row2">
@@ -829,7 +864,7 @@ body.hc .side-card{background:#fff;border:3px solid #000}
    </div>
    <div class="field"><label class="consent"><input type="checkbox" id="wOk" aria-describedby="wOk-e"><span>Acepto que GRANDLY use mi nombre y mi correo solo para avisarme del lanzamiento. Puedo pedir que me borren escribiendo a grandly@outlook.es.</span></label><p class="fe" id="wOk-e"></p></div>
    <p class="err-t" id="wErr" role="alert"></p>
-   <button class="btn btn-p btn-send" type="submit" style="align-self:flex-start"><span class="lbl">Apuntarme</span><span class="spin" aria-hidden="true"></span></button>
+   <button class="btn btn-p btn-send" type="submit" style="align-self:flex-start"><svg class="ico" width="22" height="18" viewBox="0 0 22 18" aria-hidden="true"><path d="M1 3a2 2 0 012-2h16a2 2 0 012 2v12a2 2 0 01-2 2H3a2 2 0 01-2-2V3zm1.5.6L11 10l8.5-6.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span class="lbl">Apuntarme</span><span class="spin" aria-hidden="true"></span></button>
    <div id="wOut" role="status"></div>
   </form>
   <div class="prose"><h2>Qué pasará con tus datos</h2><ul class="checks2"><li>Solo pedimos nombre y correo</li><li>Sin pagar nada y sin compromiso</li><li>Puedes pedir que te borren cuando quieras</li></ul><p>Solo guardamos lo que escribes aquí: nombre, correo y tus preferencias. No hay publicidad ni se comparten con nadie. La política de privacidad completa está pendiente de redactar antes del lanzamiento.</p><p class="note">Si esta página no puede guardar tu solicitud en este momento, te prepara un mensaje para enviarlo a grandly@outlook.es.</p></div>
