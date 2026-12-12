@@ -458,6 +458,49 @@ body.hc .xword .t,body.hc .arches{border-color:#000;background:#fff}
 .page-head::after{content:"";display:block;width:96px;height:8px;margin-top:2rem;background:repeating-linear-gradient(-45deg,#E5392B 0 8px,#FFFDF7 8px 16px,#1D3FAE 16px 24px,#FFFDF7 24px 32px)}
 body.hc .page-head::after{background:#000}
 .box,.mag-page,.link-card{border-radius:4px}
+
+/* ===== Formularios: contacto y lista de espera ===== */
+@keyframes spin{to{transform:rotate(360deg)}}
+.form-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(2rem,5vw,4rem);align-items:start;padding-bottom:5rem}
+.fcard{display:flex;flex-direction:column;gap:1.5rem;padding:clamp(1.4rem,3vw,2.4rem);box-shadow:0 26px 46px -30px rgba(16,31,92,.45)}
+.fcard .note{margin:0}
+.row2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:1.5rem}
+.field{gap:.5rem}
+.field label{display:flex;justify-content:space-between;align-items:baseline;gap:1rem}
+.req{font-family:var(--f-body);font-weight:500;font-size:.85rem;letter-spacing:.02em;color:var(--grey)}
+.inp{min-height:3.6rem;transition:border-color 160ms var(--ease-out),box-shadow 160ms var(--ease-out),background-color 160ms var(--ease-out)}
+@media (hover:hover) and (pointer:fine){.inp:hover:not(:focus-visible):not([aria-invalid="true"]){border-color:var(--blue)}}
+.inp[aria-invalid="true"]{border-color:var(--redtx);background:#FFF6F4}
+.inp[aria-invalid="true"]:focus-visible{box-shadow:0 0 0 4px rgba(179,38,26,.18)}
+.fe{margin:0;display:flex;gap:.5rem;align-items:flex-start;color:var(--redtx);font-weight:600;font-size:1rem}
+.fe:empty{display:none}
+.fe:not(:empty){animation:rise2 180ms var(--ease-out)}
+.fe:not(:empty)::before{content:"";flex:none;width:1.15em;height:1.15em;margin-top:.15em;background:currentColor;-webkit-mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M12 2a10 10 0 100 20 10 10 0 000-20zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z'/></svg>") center/contain no-repeat;mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M12 2a10 10 0 100 20 10 10 0 000-20zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z'/></svg>") center/contain no-repeat}
+.hint{margin:0;color:var(--grey);font-size:.98rem}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.sel{appearance:none;-webkit-appearance:none;padding-right:2.8rem;cursor:pointer;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'><path d='M1 1l6 6 6-6' fill='none' stroke='%23101F5C' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/></svg>");background-repeat:no-repeat;background-position:right 1.1rem center}
+.field label.consent{justify-content:flex-start;font-family:var(--f-body);letter-spacing:0;font-weight:400;font-size:1.05rem}
+.consent{display:flex;gap:.9rem;align-items:flex-start;padding:1rem 1.1rem;border:2px solid var(--line);border-radius:10px;background:var(--paper);cursor:pointer;line-height:1.45;font-weight:400;transition:border-color 160ms var(--ease-out),background-color 160ms var(--ease-out)}
+.consent input{width:1.6rem;height:1.6rem;margin-top:.1rem;accent-color:var(--blue);flex:none}
+.consent:has(input:checked){border-color:var(--blue);background:#F1F5FF}
+.consent:has(input:focus-visible){outline:3px solid var(--focus);outline-offset:3px}
+.consent:has(input[aria-invalid="true"]){border-color:var(--redtx);background:#FFF6F4}
+body.hc .consent,body.hc .inp[aria-invalid="true"]{border-color:#000;background:#fff}
+.btn-send{min-width:12rem}
+.btn-send .spin{display:none}
+.btn.busy .spin{display:inline-block;width:1.1em;height:1.1em;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:spin .7s linear infinite}
+.btn.busy[disabled]{opacity:.85;cursor:progress}
+.ok.sent{display:grid;grid-template-columns:auto 1fr;gap:1rem;align-items:center}
+.ok.sent p{margin:0}
+.ok .pmk{display:block;width:76px;animation:stamp-in 400ms var(--ease-out) both}
+.ok .pmk svg{display:block;width:100%;height:auto}
+.side-card{display:flex;flex-direction:column;align-items:flex-start;gap:1rem;padding:clamp(1.4rem,3vw,2rem);background:var(--sky);border-radius:4px;position:sticky;top:calc(var(--hh,60px) + 1.5rem)}
+.side-card .mail-big{font-family:var(--f-display);font-size:clamp(1.8rem,3vw,2.4rem);line-height:1.05;color:var(--navy);overflow-wrap:anywhere;margin:0}
+body.hc .side-card{background:#fff;border:3px solid #000}
+.checks2{list-style:none;display:flex;flex-direction:column;gap:.7rem;margin:.2rem 0 .6rem}
+.checks2 li{display:flex;gap:.8rem;align-items:center;font-weight:600}
+.checks2 li::before{content:"";flex:none;width:1.5rem;height:1.5rem;border-radius:50%;background:var(--blue) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M6 12.5l4 4 8-9' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/></svg>") center/80% no-repeat}
+@media (max-width:900px){.form-grid{grid-template-columns:1fr}.side-card{position:static}}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="lg" viewBox="0 0 44 40"><path d="M2 40V18a9 9 0 0 1 18 0v22z" fill="#1D3FAE"/><path d="M13 40V12a10 10 0 0 1 20 0v28z" fill="#E5392B" opacity=".96"/><path d="M26 40V20a8 8 0 0 1 16 0v20z" fill="#F7C531"/></symbol>
@@ -734,12 +777,22 @@ body.hc .page-head::after{background:#000}
 </section>
 <section class="page" id="p-contacto" data-title="Contacto" hidden>
  <div class="wrap page-head"><p class="eyebrow">Hablemos</p><h1 class="display h-xl" tabindex="-1">Contacto</h1><p class="lead">Para dudas, ideas o para escribirnos una carta: <strong>grandly@outlook.es</strong></p></div>
- <div class="wrap" style="padding-bottom:5rem"><form class="box" id="fcon" novalidate style="display:flex;flex-direction:column;gap:1.2rem;max-width:40rem">
-  <p class="note">Rellena el formulario y tu mensaje llegará directamente a nuestro equipo.</p>
-  <div class="field"><label for="kNom">Tu nombre</label><input class="inp" id="kNom" autocomplete="off"></div>
-  <div class="field"><label for="kMail">Tu correo</label><input class="inp" id="kMail" type="email" autocomplete="off"></div>
-  <div class="field"><label for="kTxt">Mensaje</label><textarea class="inp" id="kTxt"></textarea></div>
-  <p class="err-t" id="kErr" role="alert"></p><button class="btn btn-p" type="submit">Enviar mensaje</button><div id="kOk" role="status"></div></form></div>
+ <div class="wrap form-grid">
+  <form class="box fcard" id="fcon" novalidate>
+   <p class="note">Rellena el formulario y tu mensaje llegará directamente a nuestro equipo.</p>
+   <div class="field"><label for="kNom">Tu nombre <span class="req">obligatorio</span></label><input class="inp" id="kNom" autocomplete="name" maxlength="60" aria-describedby="kNom-e"><p class="fe" id="kNom-e"></p></div>
+   <div class="field"><label for="kMail">Tu correo <span class="req">obligatorio</span></label><input class="inp" id="kMail" type="email" inputmode="email" autocomplete="email" maxlength="100" aria-describedby="kMail-e"><p class="fe" id="kMail-e"></p></div>
+   <div class="field"><label for="kTxt">Mensaje <span class="req">obligatorio</span></label><textarea class="inp" id="kTxt" maxlength="2000" aria-describedby="kTxt-h kTxt-e"></textarea><p class="hint" id="kTxt-h">Cuéntanos con calma. Mínimo 10 caracteres.</p><p class="fe" id="kTxt-e"></p></div>
+   <div class="hp" aria-hidden="true"><label>No rellenar este campo <input id="kWeb" tabindex="-1" autocomplete="off"></label></div>
+   <p class="err-t" id="kErr" role="alert"></p>
+   <button class="btn btn-p btn-send" type="submit"><span class="lbl">Enviar mensaje</span><span class="spin" aria-hidden="true"></span></button>
+   <div id="kOk" role="status"></div></form>
+  <aside class="side-card" aria-label="Otras formas de escribirnos">
+   <p class="eyebrow">También por correo</p>
+   <p class="mail-big">grandly@outlook.es</p>
+   <button class="btn btn-sm" type="button" data-copy="grandly@outlook.es">Copiar dirección</button>
+   <p class="muted" style="font-size:1.05rem">Para dudas, ideas o para escribirnos una carta de las de verdad.</p>
+  </aside></div>
 </section>
 
 <section class="page" id="p-preguntas" data-title="Preguntas frecuentes" hidden>
@@ -767,17 +820,19 @@ body.hc .page-head::after{background:#000}
 <section class="page" id="p-lista" data-title="Lista de espera" hidden>
  <div class="wrap page-head"><p class="eyebrow">Todavía no está a la venta</p><h1 class="display h-xl" tabindex="-1">Lista de espera</h1><p class="lead">Apúntate y te avisaremos cuando GRANDLY abra. Sin compromiso y sin pagar nada.</p></div>
  <div class="wrap grid2" style="padding-bottom:5rem;align-items:start">
-  <form class="box" id="fwl" novalidate style="display:flex;flex-direction:column;gap:1.2rem">
-   <div class="field"><label for="wNom">Tu nombre</label><input class="inp" id="wNom" autocomplete="name" maxlength="60"></div>
-   <div class="field"><label for="wMail">Tu correo electrónico</label><input class="inp" id="wMail" type="email" autocomplete="email" maxlength="100"></div>
-   <div class="field"><label for="wQuien">Soy…</label><select class="inp" id="wQuien"><option>Una persona mayor</option><option>Un familiar (hijo/a, nieto/a…)</option><option>Otra persona</option></select></div>
-   <div class="field"><label for="wInt">Me interesa…</label><select class="inp" id="wInt"><option>Revista física</option><option>Revista digital</option><option>Modalidad completa</option><option>Regalarla</option><option>Todavía no lo sé</option></select></div>
-   <label style="display:flex;gap:.8rem;align-items:flex-start;min-height:3rem"><input type="checkbox" id="wOk" style="width:1.5rem;height:1.5rem;margin-top:.25rem;accent-color:var(--blue);flex:none"><span>Acepto que GRANDLY use mi nombre y mi correo solo para avisarme del lanzamiento. Puedo pedir que me borren escribiendo a grandly@outlook.es.</span></label>
+  <form class="box fcard" id="fwl" novalidate>
+   <div class="field"><label for="wNom">Tu nombre <span class="req">obligatorio</span></label><input class="inp" id="wNom" autocomplete="name" maxlength="60" aria-describedby="wNom-e"><p class="fe" id="wNom-e"></p></div>
+   <div class="field"><label for="wMail">Tu correo electrónico <span class="req">obligatorio</span></label><input class="inp" id="wMail" type="email" inputmode="email" autocomplete="email" maxlength="100" aria-describedby="wMail-e"><p class="fe" id="wMail-e"></p></div>
+   <div class="row2">
+    <div class="field"><label for="wQuien">Soy…</label><select class="inp sel" id="wQuien"><option>Una persona mayor</option><option>Un familiar (hijo/a, nieto/a…)</option><option>Otra persona</option></select></div>
+    <div class="field"><label for="wInt">Me interesa…</label><select class="inp sel" id="wInt"><option>Revista física</option><option>Revista digital</option><option>Modalidad completa</option><option>Regalarla</option><option>Todavía no lo sé</option></select></div>
+   </div>
+   <div class="field"><label class="consent"><input type="checkbox" id="wOk" aria-describedby="wOk-e"><span>Acepto que GRANDLY use mi nombre y mi correo solo para avisarme del lanzamiento. Puedo pedir que me borren escribiendo a grandly@outlook.es.</span></label><p class="fe" id="wOk-e"></p></div>
    <p class="err-t" id="wErr" role="alert"></p>
-   <button class="btn btn-p" type="submit" style="align-self:flex-start">Apuntarme</button>
+   <button class="btn btn-p btn-send" type="submit" style="align-self:flex-start"><span class="lbl">Apuntarme</span><span class="spin" aria-hidden="true"></span></button>
    <div id="wOut" role="status"></div>
   </form>
-  <div class="prose"><h2>Qué pasará con tus datos</h2><p>Solo guardamos lo que escribes aquí: nombre, correo y tus preferencias. No hay publicidad ni se comparten con nadie. La política de privacidad completa está pendiente de redactar antes del lanzamiento.</p><p class="note">Si esta página no puede guardar tu solicitud en este momento, te prepara un mensaje para enviarlo a grandly@outlook.es.</p></div>
+  <div class="prose"><h2>Qué pasará con tus datos</h2><ul class="checks2"><li>Solo pedimos nombre y correo</li><li>Sin pagar nada y sin compromiso</li><li>Puedes pedir que te borren cuando quieras</li></ul><p>Solo guardamos lo que escribes aquí: nombre, correo y tus preferencias. No hay publicidad ni se comparten con nadie. La política de privacidad completa está pendiente de redactar antes del lanzamiento.</p><p class="note">Si esta página no puede guardar tu solicitud en este momento, te prepara un mensaje para enviarlo a grandly@outlook.es.</p></div>
  </div>
 </section>
 </main>
@@ -1052,6 +1107,21 @@ $('#fcol').onsubmit=function(e){e.preventDefault();var d={emp:$('#cEmp').value.t
  var b=document.createElement('button');b.type='button';b.className='btn btn-sm';b.style.marginTop='.8rem';b.textContent='Copiar mensaje';b.onclick=function(){var full='Para: grandly@outlook.es\nAsunto: '+subj+'\n\n'+body;try{navigator.clipboard.writeText(full).then(function(){toast('Mensaje copiado')},function(){toast('No se pudo copiar; selecciónalo a mano')})}catch(x){toast('No se pudo copiar; selecciónalo a mano')}};ok.appendChild(b);
  var pre=document.createElement('pre');pre.style.cssText='white-space:pre-wrap;font:inherit;margin-top:1rem;font-weight:400';pre.textContent='Para: grandly@outlook.es\nAsunto: '+subj+'\n\n'+body;ok.appendChild(pre)};
 
+/* ---------- formularios: ayudas comunes ---------- */
+var FM={
+ mail:/^[^@\s]+@[^@\s]+\.[^@\s]+$/,
+ err:function(inp,msg){inp.setAttribute('aria-invalid','true');var e=document.getElementById(inp.id+'-e');if(e)e.textContent=msg},
+ clear:function(inp){inp.removeAttribute('aria-invalid');var e=document.getElementById(inp.id+'-e');if(e)e.textContent=''},
+ busy:function(btn,on,label){btn.disabled=on;btn.classList.toggle('busy',on);btn.setAttribute('aria-busy',on?'true':'false');btn.querySelector('.lbl').textContent=on?'Enviando…':label},
+ /* rules: [{el, test(value)->mensaje|''}]; marca todos los fallos y lleva el foco al primero */
+ check:function(rules){var first=null;rules.forEach(function(r){var m=r.test(r.el);if(m){FM.err(r.el,m);if(!first)first=r.el}else FM.clear(r.el)});if(first)first.focus();return !first},
+ live:function(rules){rules.forEach(function(r){var seen=false;r.el.addEventListener('blur',function(){if(r.el.value||r.el.type==='checkbox'||seen){seen=true;var m=r.test(r.el);m?FM.err(r.el,m):FM.clear(r.el)}});r.el.addEventListener('input',function(){if(r.el.getAttribute('aria-invalid')==='true'&&!r.test(r.el))FM.clear(r.el)});r.el.addEventListener('change',function(){if(r.el.getAttribute('aria-invalid')==='true'&&!r.test(r.el))FM.clear(r.el)})})},
+ /* tarjeta de éxito con matasellos que cae */
+ sent:function(box,text){box.textContent='';box.className='ok sent';var s=document.createElement('span');s.className='pmk';s.setAttribute('aria-hidden','true');s.innerHTML='<svg viewBox="0 0 120 120"><use href="#pm"/></svg>';var p=document.createElement('p');p.textContent=text;box.appendChild(s);box.appendChild(p);
+  try{if(!(window.A&&A.rm)&&!matchMedia('(prefers-reduced-motion: reduce)').matches)box.scrollIntoView({block:'nearest',behavior:'smooth'})}catch(x){}}
+};
+document.addEventListener('click',function(e){var b=e.target.closest('[data-copy]');if(!b)return;try{navigator.clipboard.writeText(b.getAttribute('data-copy')).then(function(){toast('Dirección copiada')},function(){toast('No se pudo copiar')})}catch(x){toast('No se pudo copiar')}});
+
 /* ---------- formulario de contacto: Supabase ---------- */
 (function(){
  var f=$('#fcon'),submit=f.querySelector('button[type="submit"]');
@@ -1059,24 +1129,29 @@ $('#fcol').onsubmit=function(e){e.preventDefault();var d={emp:$('#cEmp').value.t
  var SUPABASE_ANON_KEY='sb_publishable_mKQtNP41GoVgc01Ae7WZ9g_ctT4h53j';
  var sb=null;
  try{if(window.supabase&&window.supabase.createClient){sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);}}catch(e){console.error('No se pudo iniciar Supabase:',e)}
+ var rules=[
+  {el:$('#kNom'),test:function(x){return x.value.trim()?'':'Falta tu nombre.'}},
+  {el:$('#kMail'),test:function(x){return FM.mail.test(x.value.trim())?'':'El correo no parece válido.'}},
+  {el:$('#kTxt'),test:function(x){return x.value.trim().length>=10?'':'Escribe un mensaje algo más largo.'}}
+ ];
+ FM.live(rules);
  f.onsubmit=function(e){
   e.preventDefault();
-  var n=$('#kNom').value.trim(),m=$('#kMail').value.trim(),t=$('#kTxt').value.trim();
   var er=$('#kErr'),ok=$('#kOk');ok.innerHTML='';ok.className='';er.textContent='';
-  if(!n){er.textContent='Falta tu nombre.';return}
-  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m)){er.textContent='El correo no parece válido.';return}
-  if(t.length<10){er.textContent='Escribe un mensaje algo más largo.';return}
+  if(!FM.check(rules))return;
+  var n=$('#kNom').value.trim(),m=$('#kMail').value.trim(),t=$('#kTxt').value.trim();
+  if($('#kWeb').value){FM.sent(ok,'¡Mensaje recibido!');f.reset();return}
   if(!sb){fallbackMailto(n,m,t,ok);return;}
-  submit.disabled=true;submit.textContent='Enviando…';
+  FM.busy(submit,true,'Enviar mensaje');
   sb.from('contact_messages').insert({name:n,email:m,message:t,source:'website',status:'new'})
    .then(function(result){
     if(result.error)throw result.error;
-    ok.className='ok';ok.textContent='¡Mensaje recibido! Te responderemos en breve a '+m+'.';
+    FM.sent(ok,'¡Mensaje recibido! Te responderemos en breve a '+m+'.');
     f.reset();toast('Mensaje enviado');
    }).catch(function(err){
     console.error('Error al guardar en contact_messages:',err);
     fallbackMailto(n,m,t,ok);
-   }).finally(function(){submit.disabled=false;submit.textContent='Enviar mensaje'});
+   }).finally(function(){FM.busy(submit,false,'Enviar mensaje')});
  };
  function fallbackMailto(n,m,t,ok){
   var subj='Contacto GRANDLY: '+n,body='Nombre: '+n+'\nCorreo: '+m+'\n\n'+t,full='Para: grandly@outlook.es\nAsunto: '+subj+'\n\n'+body;
@@ -1098,17 +1173,20 @@ $('#fcol').onsubmit=function(e){e.preventDefault();var d={emp:$('#cEmp').value.t
    sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
   }
  }catch(e){console.error('No se pudo iniciar Supabase:',e)}
+ var rules=[
+  {el:$('#wNom'),test:function(x){return x.value.trim()?'':'Falta tu nombre.'}},
+  {el:$('#wMail'),test:function(x){return FM.mail.test(x.value.trim())?'':'El correo no parece válido.'}},
+  {el:$('#wOk'),test:function(x){return x.checked?'':'Para apuntarte hay que aceptar el uso de tus datos.'}}
+ ];
+ FM.live(rules);
  f.onsubmit=function(e){
   e.preventDefault();
-  var d={nom:$('#wNom').value.trim(),mail:$('#wMail').value.trim(),quien:$('#wQuien').value,int:$('#wInt').value};
   var er=$('#wErr'),out=$('#wOut');
-  out.textContent='';out.className='';
-  if(!d.nom){er.textContent='Falta tu nombre.';return}
-  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.mail)){er.textContent='El correo no parece válido.';return}
-  if(!$('#wOk').checked){er.textContent='Para apuntarte hay que aceptar el uso de tus datos.';return}
-  er.textContent='';
+  out.textContent='';out.className='';er.textContent='';
+  if(!FM.check(rules))return;
+  var d={nom:$('#wNom').value.trim(),mail:$('#wMail').value.trim(),quien:$('#wQuien').value,int:$('#wInt').value};
   if(!sb){out.className='bad';out.textContent='No se ha podido iniciar la conexión. Recarga la página e inténtalo de nuevo.';return}
-  submit.disabled=true;submit.textContent='Enviando…';
+  FM.busy(submit,true,'Apuntarme');
   var payload={
    first_name:d.nom,
    email:d.mail,
@@ -1119,15 +1197,14 @@ $('#fcol').onsubmit=function(e){e.preventDefault();var d={emp:$('#cEmp').value.t
   };
   sb.from('waitlist_entries').insert(payload).then(function(result){
    if(result.error)throw result.error;
-   out.className='ok';
-   out.textContent='¡Listo! Tu solicitud se ha guardado correctamente. Te avisaremos cuando GRANDLY tenga novedades.';
+   FM.sent(out,'¡Listo! Tu solicitud se ha guardado correctamente. Te avisaremos cuando GRANDLY tenga novedades.');
    f.reset();
    toast('Apuntado/a a la lista');
   }).catch(function(err){
    console.error('Error al guardar en waitlist_entries:',err);
    out.className='bad';
    out.textContent='No hemos podido guardar tu solicitud. Comprueba tu conexión e inténtalo de nuevo. Si el problema continúa, escríbenos a grandly@outlook.es.';
-  }).finally(function(){submit.disabled=false;submit.textContent='Apuntarme'});
+  }).finally(function(){FM.busy(submit,false,'Apuntarme')});
  };
 })();
 
