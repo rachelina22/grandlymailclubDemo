@@ -531,6 +531,18 @@ body.hc .letter-form::before,body.hc .fstamp{display:none}
 .letter-form .ok{background:#fff;box-shadow:0 14px 28px -20px rgba(16,31,92,.4)}
 .letter-form .ok.sent{border-style:solid}
 @media (max-width:520px){.fstamp{width:68px}.salute{padding-right:80px;font-size:2rem}}
+
+/* ===== Modalidades en construcción y arco de portada centrado ===== */
+.box.soon{position:relative;background:#ECE7D9;border-color:#B8B3A3;box-shadow:none;color:#5E6278}
+.box.soon .display,.box.soon .eyebrow{color:#6B6F85}
+.box.soon p{color:#5E6278}
+.soon-tag{display:inline-block;margin-bottom:.9rem;padding:.3rem .8rem;border-radius:99px;background:var(--yel);color:var(--navy);font-family:var(--f-ui);font-weight:700;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase}
+body.hc .box.soon{background:#fff;border:3px dashed #000;color:#000}
+body.hc .box.soon .display,body.hc .box.soon .eyebrow,body.hc .box.soon p{color:#000}
+.rad label.off{opacity:.55;cursor:not-allowed;background:#ECE7D9;border-style:dashed}
+.soon-mini{margin-left:.5rem;padding:.1rem .55rem;border-radius:99px;background:var(--yel);color:var(--navy);font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.hero .art::before{left:10%;right:10%}
+.hero .art::after{left:4%;right:4%}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="lg" viewBox="0 0 44 40"><path d="M2 40V18a9 9 0 0 1 18 0v22z" fill="#1D3FAE"/><path d="M13 40V12a10 10 0 0 1 20 0v28z" fill="#E5392B" opacity=".96"/><path d="M26 40V20a8 8 0 0 1 16 0v20z" fill="#F7C531"/></symbol>
@@ -798,9 +810,9 @@ body.hc .letter-form::before,body.hc .fstamp{display:none}
 <section class="page" id="p-suscripciones" data-title="Suscripciones" hidden>
  <div class="wrap page-head"><p class="eyebrow">Tres modalidades</p><h1 class="display h-xl" tabindex="-1">Suscripciones</h1><p class="lead">Elige cómo recibir GRANDLY. Los precios están por definir: queremos que sean asequibles y los fijaremos después de hablar con las familias.</p></div>
  <div class="wrap" style="padding-bottom:3rem"><div class="grid3">
-  <div class="box"><p class="eyebrow">Papel</p><h2 class="display h-m" style="margin:.4rem 0 .8rem">Revista física</h2><p>La revista del mes en tu buzón, más la carta, los juegos y el álbum del club.</p><p style="margin-top:1rem"><b>Precio:</b> por definir</p></div>
+  <div class="box soon" aria-disabled="true"><span class="soon-tag">En construcción</span><p class="eyebrow">Papel</p><h2 class="display h-m" style="margin:.4rem 0 .8rem">Revista física</h2><p>La revista del mes en tu buzón, más la carta, los juegos y el álbum del club.</p><p style="margin-top:1rem"><b>Todavía no disponible.</b> Apúntate a la lista de espera para saber cuándo llega.</p></div>
   <div class="box"><p class="eyebrow">Pantalla</p><h2 class="display h-m" style="margin:.4rem 0 .8rem">Revista digital</h2><p>La revista en el club, con letra ajustable y lectura en voz alta, más la carta, los juegos y el álbum.</p><p style="margin-top:1rem"><b>Precio:</b> por definir</p></div>
-  <div class="box" style="border-color:var(--blue);box-shadow:8px 8px 0 var(--yel)"><p class="eyebrow">Todo</p><h2 class="display h-m" style="margin:.4rem 0 .8rem">Modalidad completa</h2><p>Papel y pantalla a la vez, para leer en la mesa y compartir con la familia.</p><p style="margin-top:1rem"><b>Precio:</b> por definir</p></div>
+  <div class="box soon" aria-disabled="true"><span class="soon-tag">En construcción</span><p class="eyebrow">Todo</p><h2 class="display h-m" style="margin:.4rem 0 .8rem">Modalidad completa</h2><p>Papel y pantalla a la vez, para leer en la mesa y compartir con la familia.</p><p style="margin-top:1rem"><b>Todavía no disponible.</b> Depende de que antes llegue la revista física.</p></div>
  </div></div>
  <div class="sec sec-sky"><div class="wrap grid2"><div class="prose"><h2 class="display h-l">Duraciones</h2><p>Se podrá elegir de 3, 6 o 12 meses, para uno mismo o como regalo.</p><p class="note">Todavía no hay compra: GRANDLY está en fase de creación.</p></div>
  <div class="prose"><h2 class="display h-l">Una vez dentro</h2><p>Quien tenga una suscripción o una invitación crea su cuenta en el Área cliente: su revista, su buzón, su familia y su álbum, en un espacio privado.</p><div class="cta-row" style="margin:0"><a class="btn btn-p" href="club.html">Ir al área cliente</a><a class="btn" href="#regalar">Regalar GRANDLY</a><a class="btn btn-y" href="#lista">Lista de espera</a></div></div></div></div>
@@ -860,7 +872,7 @@ body.hc .letter-form::before,body.hc .fstamp{display:none}
    <div class="field"><label for="wMail">Tu correo electrónico <span class="req">obligatorio</span></label><input class="inp" id="wMail" type="email" inputmode="email" autocomplete="email" maxlength="100" aria-describedby="wMail-e"><p class="fe" id="wMail-e"></p></div>
    <div class="row2">
     <div class="field"><label for="wQuien">Soy…</label><select class="inp sel" id="wQuien"><option>Una persona mayor</option><option>Un familiar (hijo/a, nieto/a…)</option><option>Otra persona</option></select></div>
-    <div class="field"><label for="wInt">Me interesa…</label><select class="inp sel" id="wInt"><option>Revista física</option><option>Revista digital</option><option>Modalidad completa</option><option>Regalarla</option><option>Todavía no lo sé</option></select></div>
+    <div class="field"><label for="wInt">Me interesa…</label><select class="inp sel" id="wInt"><option value="Revista física">Revista física (en construcción)</option><option value="Revista digital">Revista digital</option><option value="Modalidad completa">Modalidad completa (en construcción)</option><option>Regalarla</option><option>Todavía no lo sé</option></select></div>
    </div>
    <div class="field"><label class="consent"><input type="checkbox" id="wOk" aria-describedby="wOk-e"><span>Acepto que GRANDLY use mi nombre y mi correo solo para avisarme del lanzamiento. Puedo pedir que me borren escribiendo a grandly@outlook.es.</span></label><p class="fe" id="wOk-e"></p></div>
    <p class="err-t" id="wErr" role="alert"></p>
@@ -1112,8 +1124,8 @@ $('#envReset').onclick=function(){env.classList.remove('open');$('#cdoc').hidden
 
 /* ---------- regalo ---------- */
 var DUR=['3 meses','6 meses','12 meses'],FMT=['Revista física','Revista digital','Modalidad completa'];
-function radios(el,name,arr,sel){el.innerHTML=arr.map(function(t,i){return '<label><input type="radio" name="'+name+'" value="'+t+'"'+(i===sel?' checked':'')+'> '+t+'</label>'}).join('')}
-radios($('#gDur'),'dur',DUR,1);radios($('#gFmt'),'fmt',FMT,2);
+function radios(el,name,arr,sel,off){off=off||[];el.innerHTML=arr.map(function(t,i){var d=off.indexOf(i)>-1;return '<label'+(d?' class="off"':'')+'><input type="radio" name="'+name+'" value="'+t+'"'+(i===sel?' checked':'')+(d?' disabled':'')+'> '+t+(d?' <span class="soon-mini">en construcción</span>':'')+'</label>'}).join('')}
+radios($('#gDur'),'dur',DUR,1);radios($('#gFmt'),'fmt',FMT,1,[0,2]);
 function gv(n){var e=document.querySelector('input[name="'+n+'"]:checked');return e?e.value:''}
 function letterText(){var to=$('#gTo').value.trim(),ms=$('#gMsg').value.trim(),fr=$('#gFrom').value.trim();return 'Para '+(to||'[nombre]')+',\n\n'+(ms||'[tu dedicatoria]')+'\n\n'+(fr||'[tu nombre]')}
 function gUpdate(){var to=$('#gTo').value.trim(),ms=$('#gMsg').value.trim(),fr=$('#gFrom').value.trim(),pv=$('#gPrev');pv.innerHTML='';
