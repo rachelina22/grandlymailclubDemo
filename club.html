@@ -245,6 +245,73 @@ body.hc .big,body.hc .box,body.hc .st-list li{border-width:3px}
 .empty-state{border:1.5px dashed var(--navy);border-radius:14px;padding:clamp(1.5rem,4vw,2.6rem);display:flex;flex-direction:column;gap:.6rem;max-width:42rem}
 .ficha{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:0 1.5rem;margin-top:.6rem;opacity:.55}.ficha div{padding:.9rem 0;border-top:1px dashed var(--navy)}.ficha dt{font-family:var(--fu);font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--blue)}.ficha dd{margin:.2rem 0 0;font-family:var(--fd);font-size:1.4rem;color:var(--navy)}
 @media(max-width:560px){.ben{grid-template-columns:1fr;gap:.3rem}}
+
+/* ===== color y vida (como la web pública) ===== */
+.view{--acc:var(--sky);--ink2:var(--navy)}
+.view[data-acc=blue]{--acc:var(--blue);--ink2:#fff}.view[data-acc=yel]{--acc:var(--yel);--ink2:var(--navy)}.view[data-acc=pink]{--acc:var(--pink);--ink2:var(--navy)}.view[data-acc=navy]{--acc:var(--navy);--ink2:var(--cream)}
+.view>header:first-of-type,.view>header.welcome{position:relative;background:var(--acc);color:var(--ink2);border-radius:20px;padding:clamp(1.4rem,3.5vw,2.4rem);overflow:hidden;isolation:isolate}
+.view>header::before{content:"";position:absolute;right:-3%;top:18%;width:min(34%,15rem);aspect-ratio:.8;border-radius:999px 999px 0 0;background:rgba(255,255,255,.35);z-index:-1}
+.view>header::after{content:"";position:absolute;right:3%;top:28%;width:min(24%,10.5rem);aspect-ratio:.8;border-radius:999px 999px 0 0;border:2.5px solid rgba(16,31,92,.45);border-bottom:0;z-index:-1}
+.view[data-acc=blue]>header::after,.view[data-acc=navy]>header::after{border-color:rgba(255,255,255,.5)}
+.view>header .h1,.view>header .eyebrow,.view>header .muted,.view>header .member,.view>header .member b{color:var(--ink2)}
+.view>header .eyebrow::after{display:none}
+.view>header .member a{color:var(--ink2)}
+.view>header p.muted{opacity:.9}
+.welcome .seal{background:var(--paper)}
+/* tarjetas de color */
+.grid>.big:nth-child(4n+1){background:var(--sky)}.grid>.big:nth-child(4n+2){background:var(--pink)}.grid>.big:nth-child(4n+3){background:var(--yel)}.grid>.big:nth-child(4n+4){background:#CFE3C6}
+.big .tag{background:var(--paper)}
+@media (hover:hover) and (pointer:fine){.grid>.big:hover{background:var(--paper)}.big:hover{transform:translateY(-4px) rotate(-.6deg)}.grid>.big:nth-child(even):hover{transform:translateY(-4px) rotate(.6deg)}}
+.box{border-top:6px solid var(--acc);border-top-color:var(--acc)}
+.view[data-acc=navy] .box{border-top-color:var(--red)}
+.item .tag,.tag{background:var(--yel)}
+.ben .num{color:var(--blue)}.ben:nth-child(2) .num{color:var(--red)}.ben:nth-child(3) .num{color:#C9930A}.ben:nth-child(4) .num{color:#D9798C}
+.card-m{background:var(--blue)}
+/* sidebar con puntos de color */
+.side nav a::before{content:"";width:.55rem;height:.55rem;border-radius:50%;background:var(--dot,var(--sky));flex:none;margin-right:.7rem;transition:transform .2s var(--ease-out)}
+.side nav li{display:block}.side nav a{justify-content:flex-start}.side nav a .badge{margin-left:auto}
+.side nav a[data-c=espacio]{--dot:var(--sky)}.side nav a[data-c=revista]{--dot:#6F8FE8}.side nav a[data-c=beneficios]{--dot:var(--yel)}.side nav a[data-c=actividades]{--dot:var(--pink)}.side nav a[data-c=buzon]{--dot:var(--sky)}.side nav a[data-c=generaciones]{--dot:var(--pink)}.side nav a[data-c=juegos]{--dot:var(--yel)}.side nav a[data-c=familia]{--dot:var(--sky)}.side nav a[data-c=album]{--dot:var(--pink)}.side nav a[data-c=suscripciones]{--dot:var(--red)}.side nav a[data-c=perfil]{--dot:var(--sky)}.side nav a[data-c=ayuda]{--dot:var(--yel)}
+.side nav a[aria-current="page"]::before{display:none}
+.side nav a[aria-current="page"]{padding-left:.9rem}
+@media (hover:hover) and (pointer:fine){.side nav a:hover::before{transform:scale(1.6)}}
+/* inicio: sobre interactivo */
+.feature{background:var(--blue)}
+.feature .eyebrow{color:var(--yel)}
+button.env{all:unset;box-sizing:border-box;cursor:pointer;position:relative;display:block;aspect-ratio:1.5/1;width:100%;max-width:26rem;justify-self:center;background:repeating-linear-gradient(-45deg,#E5392B 0 10px,#FFFDF7 10px 20px,#1D3FAE 20px 30px,#FFFDF7 30px 40px);padding:3%;transform:rotate(-3deg);box-shadow:0 24px 40px -20px rgba(0,0,0,.6);transition:transform .3s var(--ease-out)}
+button.env:focus-visible{outline:3px solid var(--yel);outline-offset:6px}
+button.env::before{content:"";position:absolute;inset:3%;background:var(--paper)}
+button.env .flap{position:absolute;left:3%;right:3%;top:3%;height:52%;background:var(--sky);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .35s var(--ease-out);z-index:3}
+button.env .lt{position:absolute;left:9%;right:9%;top:30%;bottom:8%;background:#fff;padding:.8rem .9rem;font-size:.85rem;line-height:1.35;color:var(--ink)!important;transition:transform .4s var(--ease-out);z-index:2;display:flex;flex-direction:column;gap:.3rem;overflow:hidden;box-shadow:0 2px 6px rgba(0,0,0,.12)}
+button.env .lt span{color:var(--ink)}button.env .lt b{font-family:var(--fd);font-weight:400;font-size:1.15rem;color:var(--navy)}
+button.env.open{transform:rotate(-1deg)}button.env.open .flap{transform:rotateX(180deg)}button.env.open .lt{transform:translateY(-8%)}
+button.env .env-st{z-index:4}
+@media (hover:hover) and (pointer:fine){button.env:hover{transform:rotate(-1.5deg) translateY(-4px)}}
+button.env:active{transform:rotate(-3deg) scale(.98)}
+/* accesos rápidos en color */
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:1rem;margin-top:.6rem}
+.tile{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;gap:.2rem;min-height:12rem;padding:1.3rem;border-radius:18px;text-decoration:none;color:var(--navy);transition:transform .18s var(--ease-out),box-shadow .2s var(--ease-out)}
+.tile b{font-family:var(--fd);font-weight:400;font-size:1.7rem;line-height:1.1;position:relative}.tile>span:last-child{position:relative;font-weight:500}
+.t1{background:var(--sky)}.t2{background:var(--yel)}.t3{background:var(--pink)}.t4{background:var(--blue);color:#fff}.t4 b{color:#fff}
+.tile .arch{position:absolute;right:1rem;top:1rem;width:5.2rem;aspect-ratio:.8;border-radius:999px 999px 0 0;background:rgba(255,255,255,.5);transition:transform .3s var(--ease-out)}
+.tile .arch::after{content:"";position:absolute;inset:.5rem .5rem 0;border-radius:999px 999px 0 0;border:2px solid var(--navy);border-bottom:0}
+.t4 .arch{background:rgba(255,255,255,.18)}.t4 .arch::after{border-color:#fff}
+.ring{position:absolute;right:1rem;top:1rem;width:4.6rem;height:4.6rem;border-radius:50%;background:conic-gradient(var(--navy) calc(var(--p)*1%),rgba(255,255,255,.55) 0);display:grid;place-items:center}
+.ring i{font-style:normal;font-weight:700;font-family:var(--fu);width:3.4rem;height:3.4rem;border-radius:50%;background:var(--yel);display:grid;place-items:center;font-size:.95rem}
+@media (hover:hover) and (pointer:fine){.tile:hover{transform:translateY(-5px) rotate(-.8deg);box-shadow:0 18px 30px -18px rgba(16,31,92,.6)}.tile:hover .arch{transform:translateY(-4px) scale(1.06)}}
+.tile:active{transform:scale(.97)}
+.news li:nth-child(1) .tag{background:var(--sky)}.news li:nth-child(2) .tag{background:var(--pink)}
+.pull{border-left-color:var(--yel)}
+.important{background:var(--pink);border:0;border-radius:14px;padding:1rem 1.3rem;color:var(--navy)}
+.facts div{border-top-color:var(--navy)}
+.empty-state{background:var(--paper);border-color:var(--pink)}
+.state{background:var(--yel);color:var(--navy)}
+.view .grid>.big:nth-child(n){animation-name:pop}
+@keyframes pop{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:none}}
+.chk input:checked+span,.checks input:checked~span{text-decoration:line-through;text-decoration-color:var(--red)}
+@media (prefers-reduced-motion:reduce){button.env,button.env *,.tile,.tile .arch{transition:none!important}}
+body.hc .tile,body.hc .view>header{background:var(--paper)!important;color:var(--navy)!important;border:3px solid var(--navy)}
+.grid>.box{border-top-width:1.5px}.grid>.box:nth-child(5n+1){background:var(--sky)}.grid>.box:nth-child(5n+2){background:var(--pink)}.grid>.box:nth-child(5n+3){background:var(--yel)}.grid>.box:nth-child(5n+4){background:#CFE3C6}.grid>.box:nth-child(5n+5){background:#E3D4F2}
+@media (hover:hover) and (pointer:fine){.grid>.box{transition:transform .18s var(--ease-out)}.grid>.box:hover{transform:translateY(-4px)}}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="lg" viewBox="0 0 44 40"><path d="M2 40V18a9 9 0 0 1 18 0v22z" fill="#1D3FAE"/><path d="M13 40V12a10 10 0 0 1 20 0v28z" fill="#E5392B"/><path d="M26 40V20a8 8 0 0 1 16 0v20z" fill="#F7C531"/></symbol><symbol id="pm" viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="#101F5C" stroke-width="3"/><circle cx="60" cy="60" r="34" fill="none" stroke="#101F5C" stroke-width="2"/><path id="pmp" d="M60 60m-43 0a43 43 0 1 1 86 0a43 43 0 1 1-86 0" fill="none"/><text font-family="Jost,sans-serif" font-size="11" font-weight="700" letter-spacing="3" fill="#101F5C"><textPath href="#pmp">GRANDLY · CORREO · ESPAÑA ·</textPath></text><text x="60" y="64" text-anchor="middle" font-family="Jost,sans-serif" font-size="12" font-weight="700" fill="#101F5C">CLUB</text></symbol></defs></svg>
 <a class="skip" href="#view">Saltar al contenido</a>
@@ -355,16 +422,17 @@ V.espacio=function(el,d){var unread=LET.filter(function(l){return !d.read[l.id]}
  var hr=new Date().getHours(),sal=hr<7?'Buenas noches':hr<14?'Buenos días':hr<21?'Buenas tardes':'Buenas noches';
  el.innerHTML='<header class="welcome"><p class="eyebrow">Noviembre · tu espacio privado</p><h1 class="disp h1" tabindex="-1">'+sal+', '+esc(me.name)+'.</h1>'+
  '<p class="member"><span class="seal" aria-hidden="true"><svg width="22" height="20"><use href="#lg"/></svg></span><span><b>Socio/a de GRANDLY Club</b> · '+pl.n+' · <span class="state">Activa</span></span><a href="#suscripciones">Ver mi membresía →</a></p></header>'+
- '<section class="feature" aria-labelledby="ft"><div><p class="eyebrow">'+(unread?unread+(unread>1?' cartas sin leer':' carta sin leer'):'Estás al día')+'</p><h2 class="disp h2" id="ft">Tu carta de noviembre</h2><p class="muted">Noviembre llega con mantas y castañas. Este mes te proponemos escribir a mano a alguien que quieras.</p><p><a class="btn btn-p" href="#buzon">Abrir mi buzón</a></p></div>'+
- '<div class="env" aria-hidden="true"><div class="env-in"><i></i><i></i><i></i></div><svg class="env-st" viewBox="0 0 44 40"><use href="#lg"/></svg></div></section>'+
- '<section aria-labelledby="qa"><h2 class="eyebrow" id="qa">Accesos rápidos</h2><ul class="quick-list">'+
- '<li><a href="#revista"><b>La revista del mes</b><span>Ocho secciones para leer a tu ritmo</span></a></li>'+
- '<li><a href="#juegos"><b>Retos de la semana</b><span>'+done+' de '+RETOS.length+' hechos</span></a></li>'+
- '<li><a href="#familia"><b>Mi familia</b><span>'+d.family.length+(d.family.length===1?' persona':' personas')+'</span></a></li>'+
- '<li><a href="#album"><b>Mi álbum de recuerdos</b><span>'+d.album.length+(d.album.length===1?' recuerdo guardado':' recuerdos guardados')+'</span></a></li></ul></section>'+
+ '<section class="feature" aria-labelledby="ft"><div><p class="eyebrow">'+(unread?unread+(unread>1?' cartas sin leer':' carta sin leer'):'Estás al día')+'</p><h2 class="disp h2" id="ft">Tu carta de noviembre</h2><p>Pulsa el sobre y échale un vistazo.</p><p class="row" style="margin-top:1.2rem"><a class="btn btn-p" href="#buzon">Abrir mi buzón</a></p></div>'+
+ '<button class="env" id="envb" type="button" aria-expanded="false" aria-label="Abrir el sobre de la carta de noviembre"><span class="lt"><b>De GRANDLY para ti</b><span>'+esc(LET[1].x(me).slice(0,115))+'…</span></span><span class="flap"></span><svg class="env-st" viewBox="0 0 44 40" aria-hidden="true"><use href="#lg"/></svg></button></section>'+
+ '<section aria-labelledby="qa"><h2 class="eyebrow" id="qa">Accesos rápidos</h2><div class="tiles">'+
+ '<a class="tile t1" href="#revista"><span class="arch"></span><b>La revista del mes</b><span>Ocho secciones para leer a tu ritmo</span></a>'+
+ '<a class="tile t2" href="#juegos"><span class="ring" style="--p:'+Math.round(done/RETOS.length*100)+'"><i>'+done+'/'+RETOS.length+'</i></span><b>Retos de la semana</b><span>'+(done===RETOS.length?'¡Los has hecho todos!':'Te quedan '+(RETOS.length-done))+'</span></a>'+
+ '<a class="tile t3" href="#familia"><span class="arch"></span><b>Mi familia</b><span>'+d.family.length+(d.family.length===1?' persona':' personas')+'</span></a>'+
+ '<a class="tile t4" href="#album"><span class="arch"></span><b>Mi álbum de recuerdos</b><span>'+d.album.length+(d.album.length===1?' recuerdo guardado':' recuerdos guardados')+'</span></a></div></section>'+
  '<div class="twocol"><section aria-labelledby="nv"><h2 class="eyebrow" id="nv">Novedades del club</h2><ul class="news"><li><span class="tag">Nuevo</span><b>La revista de noviembre ya está disponible</b><span class="muted">Natillas de la abuela, el código QR explicado con calma y más.</span></li><li><span class="tag">Entre generaciones</span><b>Cinco experiencias para compartir</b><span class="muted">Elige una tarjeta y contéstala en voz alta con quien tengas cerca.</span></li></ul></section>'+
  '<section aria-labelledby="dc"><h2 class="eyebrow" id="dc">Para hacer en familia</h2><blockquote class="pull"><p class="disp">¿Cómo era la calle donde creciste?</p><footer><a href="#generaciones">Ver más ideas →</a></footer></blockquote></section></div>'+
- '<aside class="important" aria-label="Información importante"><b>Importante.</b> Esta es una demostración: las cuentas viven en este navegador y no hay pagos ni envíos reales todavía.</aside>'}
+ '<aside class="important" aria-label="Información importante"><b>Importante.</b> Esta es una demostración: las cuentas viven en este navegador y no hay pagos ni envíos reales todavía.</aside>';
+ var eb=$('#envb');eb.onclick=function(){var o=!eb.classList.contains('open');eb.classList.toggle('open',o);eb.setAttribute('aria-expanded',o)}}
 V.revista=function(el,d){var ok=me.plan!=='fisica';el.innerHTML=head('Edición de noviembre','Mi revista',ok?'Elige una sección.':'')+
  (ok?'<div class="grid" id="ml">'+MAG.map(function(m,i){return '<button class="big" data-i="'+i+'" style="text-align:left;cursor:pointer;font:inherit"><span class="tag" style="align-self:flex-start">'+(i+1)+'</span><b>'+m[0]+'</b><span class="muted">'+m[1]+'</span></button>'}).join('')+'</div><article class="box" id="ma" hidden aria-live="polite"></article>'
  :'<div class="box"><p>Tu modalidad es <b>Revista física</b>: la recibes en papel cada mes. La lectura digital no está incluida en ella.</p><p style="margin-top:1rem"><a class="btn btn-p btn-sm" href="#suscripciones">Ver mi suscripción</a></p></div>');
@@ -431,7 +499,7 @@ var FS=[100,112,125,150],fsi=Math.max(0,Math.min(3,+(ls('gc_fs')||0)));function 
 function go(r){if(location.hash==='#'+r)route();else location.hash=r}
 function logout(){setSession(null);me=null;go('acceso')}
 var cur='';
-function nav(){if(!me)return;var d=API.data(me.id),un=LET.filter(function(l){return !d.read[l.id]}).length;var n=$('#navl');if(n)n.innerHTML=NAV.map(function(x){return '<li><a href="#'+x[0]+'"'+(x[0]===cur?' aria-current="page"':'')+'>'+x[1]+(x[0]==='buzon'&&un?'<span class="badge">'+un+'</span>':'')+'</a></li>'}).join('');var w=$('#whoN');if(w)w.textContent=me.name}
+function nav(){if(!me)return;var d=API.data(me.id),un=LET.filter(function(l){return !d.read[l.id]}).length;var n=$('#navl');if(n)n.innerHTML=NAV.map(function(x){return '<li><a data-c="'+x[0]+'" href="#'+x[0]+'"'+(x[0]===cur?' aria-current="page"':'')+'>'+x[1]+(x[0]==='buzon'&&un?'<span class="badge">'+un+'</span>':'')+'</a></li>'}).join('');var w=$('#whoN');if(w)w.textContent=me.name}
 function shell(){$('#root').innerHTML='<div class="app"><div class="top pad"><a class="logo" href="#espacio" style="font-size:1.1rem"><svg width="36" height="32" aria-hidden="true"><use href="#lg"/></svg>CLUB</a><div class="row" style="gap:.4rem"><button class="btn btn-sm" style="color:#fff;border-color:#fff" data-s="-1" aria-label="Reducir letra">A−</button><button class="btn btn-sm" style="color:#fff;border-color:#fff" data-s="1" aria-label="Aumentar letra">A+</button><button class="btn btn-sm" id="mb" style="color:#fff;border-color:#fff" aria-expanded="false" aria-controls="side">Menú</button></div></div>'+
  '<aside class="side" id="side"><a class="logo" href="#espacio"><svg width="44" height="40" aria-hidden="true"><use href="#lg"/></svg>CLUB</a><nav aria-label="Área cliente"><ul id="navl"></ul></nav><div class="who"><span>Sesión de <b id="whoN"></b></span><div class="row" style="gap:.4rem"><button class="btn btn-sm" style="color:#fff;border-color:#fff" data-s="-1" aria-label="Reducir letra">A−</button><button class="btn btn-sm" style="color:#fff;border-color:#fff" data-s="1" aria-label="Aumentar letra">A+</button></div><a href="'+PUBLIC_URL+'" style="font-weight:600">← Volver a la web pública</a><button class="btn btn-sm" style="color:#fff;border-color:#fff" id="lo2">Cerrar sesión</button></div></aside>'+
  '<main class="main pad"><div class="view" id="view"></div></main></div>';
@@ -455,7 +523,7 @@ function route(){me=getSession();var r=(location.hash||'#').slice(1);
  if(!me){shown=false;if(r!=='acceso'){history.replaceState(null,'','#acceso')}viewAccess('in');window.scrollTo(0,0);return}
  if(r==='membresia')r='suscripciones';if(r==='acceso'||!V[r]){r='espacio';history.replaceState(null,'','#espacio')}
  if(!shown||!$('#view')){shell();shown=true}
- cur=r;var d=API.data(me.id),v=$('#view');v.onclick=null;v.className='view';void v.offsetWidth;V[r](v,d);if(r!=='espacio'){var bk=document.createElement('a');bk.className='btn btn-sm back';bk.href='#espacio';bk.textContent='← Volver a Mi espacio';v.insertBefore(bk,v.firstChild)}fx(v);nav();$('#side').classList.remove('open');$('#mb').setAttribute('aria-expanded',false);
+ cur=r;var ACC={espacio:'sky',revista:'blue',beneficios:'yel',actividades:'pink',buzon:'sky',generaciones:'pink',juegos:'yel',familia:'sky',album:'pink',suscripciones:'navy',perfil:'sky',ayuda:'yel'};var d=API.data(me.id),v=$('#view');v.dataset.acc=ACC[r]||'sky';v.onclick=null;v.className='view';void v.offsetWidth;V[r](v,d);if(r!=='espacio'){var bk=document.createElement('a');bk.className='btn btn-sm back';bk.href='#espacio';bk.textContent='← Volver a Mi espacio';v.insertBefore(bk,v.firstChild)}fx(v);nav();$('#side').classList.remove('open');$('#mb').setAttribute('aria-expanded',false);
  document.title='GRANDLY Club · '+NAV.filter(function(x){return x[0]===r})[0][1];window.scrollTo(0,0);var h=$('h1',v);if(h)h.focus({preventScroll:true})}
 window.addEventListener('hashchange',route);route();
 })();
