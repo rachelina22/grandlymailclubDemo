@@ -179,7 +179,7 @@ body.hc .ok,body.hc .bad{background:#fff;color:#000;border-color:#000}
 .steps li{counter-increment:s;display:grid;grid-template-columns:3rem 1fr;gap:1rem;align-items:start}
 .steps li::before{content:counter(s);font-family:var(--f-display);font-size:2.4rem;line-height:1;color:var(--blue)}
 
-/* revista */
+/* la carta */
 .mag-shell{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:2rem;align-items:start}
 @media (max-width:860px){.mag-shell{grid-template-columns:1fr}}
 .toc{display:flex;flex-direction:column;gap:.2rem;list-style:none;background:var(--paper);border:2px solid var(--navy);padding:.8rem}
@@ -582,7 +582,7 @@ body.hc .box.soon .display,body.hc .box.soon .eyebrow,body.hc .box.soon p{color:
   <div class="hdr-bar"><div class="wrap hdr-bar-in">
     <nav aria-label="Principal"><ul class="nav" id="nav">
     <li><a href="#inicio" data-r="inicio">Inicio</a></li>
-    <li><a href="#revista" data-r="revista">La revista</a></li>
+    <li><a href="#lacarta" data-r="lacarta">La carta</a></li>
     <li><a href="#generaciones" data-r="generaciones">Entre generaciones</a></li>
     <li><a href="#juegos" data-r="juegos">Juegos</a></li>
     <li><a href="#historia" data-r="historia">Nuestra historia</a></li>
@@ -616,7 +616,7 @@ body.hc .box.soon .display,body.hc .box.soon .eyebrow,body.hc .box.soon p{color:
   <div>
    <p class="eyebrow">Club de cartas · cultura · generaciones</p>
    <h1 class="display h-xl" tabindex="-1">Una carta. <span class="hl">Mil historias.</span> Infinitas cosas que compartir.</h1>
-   <p class="lead">GRANDLY es un club de cultura, entretenimiento y conexión entre generaciones, pensado para las personas mayores y para quienes las quieren. Una revista, una web y una comunidad con una idea sencilla: <em>las generaciones nos unen</em>.</p>
+   <p class="lead">GRANDLY es un club de cultura, entretenimiento y conexión entre generaciones, pensado para las personas mayores y para quienes las quieren. Nuestro propósito: que ningún abuelo se sienta solo y que mayores y jóvenes encuentren más ocasiones de compartir tiempo, conversaciones y recuerdos. Lo hacemos con una carta personal cada mes, una web y una comunidad, con una idea sencilla: <em>las generaciones nos unen</em>.</p>
    <div class="cta-row"><a class="btn btn-p" href="#historia">Descubre GRANDLY</a><a class="btn" href="#generaciones">Explora el club</a><button class="btn btn-y" id="surB" type="button">Abre una carta sorpresa</button></div>
    <div class="sur" id="sur" hidden role="status" aria-live="polite"><p class="eyebrow">Carta sorpresa</p><p id="surT"></p></div>
   </div>
@@ -629,7 +629,7 @@ body.hc .box.soon .display,body.hc .box.soon .eyebrow,body.hc .box.soon p{color:
  </div></div>
 
  <nav class="quick wrap" aria-label="¿Qué quieres hacer hoy?">
-  <a href="#revista"><small>Leer</small><b>Hojear la revista</b><span>→</span></a>
+  <a href="#lacarta"><small>Leer</small><b>Hojear la carta</b><span>→</span></a>
   <a href="#juegos"><small>Jugar</small><b>Un ratito de juegos</b><span>→</span></a>
   <a href="#carta"><small>Abrir</small><b>La carta del mes</b><span>→</span></a>
   <a href="#regalar"><small>Regalar</small><b>Escribir a un nieto</b><span>→</span></a>
@@ -639,7 +639,7 @@ body.hc .box.soon .display,body.hc .box.soon .eyebrow,body.hc .box.soon p{color:
   <p class="eyebrow">La idea</p>
   <h2 class="display">Los abuelos, en <em>primera página.</em></h2>
   <div class="st-cols">
-   <p class="lead">No hacemos una revista «para entretener a los mayores». Hacemos una revista con ellos al frente: sus historias, sus aficiones, sus ganas de aprender y de enseñar.</p>
+   <p class="lead">No somos una revista ni un boletín, y no hacemos nada «para entretener a los mayores». Escribimos una carta personal con ellos al frente: sus historias, sus aficiones, sus ganas de aprender y de enseñar.</p>
    <p class="lead">Y como los jóvenes también tienen mucho que contar, cada número incluye propuestas para que abuelos, hijos y nietos hagan algo juntos, en la mesa de la cocina o por videollamada.</p>
   </div>
   <p><a class="btn" href="#historia">Leer nuestra historia</a></p>
@@ -659,12 +659,12 @@ body.hc .box.soon .display,body.hc .box.soon .eyebrow,body.hc .box.soon p{color:
  
  <div class="sec sec-navy"><div class="wrap grid2">
   <div class="prose">
-   <p class="eyebrow">La revista</p>
-   <h2 class="display h-l">Ocho secciones, un número al mes.</h2>
-   <p>Historias reales, noticias explicadas con calma, pasatiempos, recetas de casa y una carta con reto final. Hay una edición de muestra que puedes hojear ahora mismo.</p>
-   <a class="btn btn-y" href="#revista">Hojear la revista</a>
+   <p class="eyebrow">La carta GRANDLY</p>
+   <h2 class="display h-l">Una carta personal, cada mes.</h2>
+   <p>No es una revista ni una newsletter comercial: es una carta pensada para quien la recibe, con ocho apartados. Historias reales, noticias explicadas con calma, pasatiempos, recetas de casa y un reto final. Hay una carta de muestra que puedes hojear ahora mismo.</p>
+   <a class="btn btn-y" href="#lacarta">Hojear la carta</a>
   </div>
-  <div class="box" aria-label="Contenido de la revista"><p class="eyebrow" style="margin-bottom:.8rem">En este número de muestra</p>
+  <div class="box" aria-label="Apartados de la carta"><p class="eyebrow" style="margin-bottom:.8rem">En esta carta de muestra</p>
    <ol class="steps" style="gap:.5rem;font-family:var(--f-display);font-size:1.6rem;line-height:1.2;color:var(--navy)" id="homeToc"></ol></div>
  </div></div>
 
@@ -695,7 +695,7 @@ body.hc .box.soon .display,body.hc .box.soon .eyebrow,body.hc .box.soon p{color:
 
  <div class="sec sec-paper how"><div class="wrap grid2" style="align-items:start">
   <div class="prose"><p class="eyebrow">Cómo funciona</p><h2 class="display h-l">Tres pasos y una carta.</h2>
-   <ol class="steps"><li><span><b>Eliges</b> cómo recibirla: en papel, en pantalla o las dos cosas, y durante cuánto tiempo.</span></li><li><span><b>Cada mes</b> llegan la revista y una carta con historia, curiosidad, actividad y reto.</span></li><li><span><b>Entras al club</b> con tu cuenta: juegos, familia y un álbum de recuerdos que solo ves tú.</span></li></ol>
+   <ol class="steps"><li><span><b>Eliges</b> cómo recibirla: en papel, en pantalla o las dos cosas, y durante cuánto tiempo.</span></li><li><span><b>Cada mes</b> llega tu carta personal, con historia, curiosidad, actividad y reto.</span></li><li><span><b>Entras al club</b> con tu cuenta: juegos, familia y un álbum de recuerdos que solo ves tú.</span></li></ol>
    <div class="cta-row" style="margin:0"><a class="btn btn-p" href="#suscripciones">Ver suscripciones</a><a class="btn" href="#preguntas">Preguntas frecuentes</a></div></div>
   <div><p class="eyebrow" style="margin-bottom:.8rem">Un año de temas · propuesta editorial, sujeta a cambios</p>
    <ul class="cols"><li><b>Enero</b>Propósitos con calma</li><li><b>Febrero</b>Cartas de amor</li><li><b>Marzo</b>Primavera en la cocina</li><li><b>Abril</b>Libros y refranes</li><li><b>Mayo</b>Fiestas y pueblos</li><li><b>Junio</b>Viajes de ayer y de hoy</li><li><b>Julio</b>Juegos de toda la vida</li><li><b>Agosto</b>Veranos de la infancia</li><li><b>Septiembre</b>Vuelta al cole de los nietos</li><li><b>Octubre</b>Otoño y castañas</li><li><b>Noviembre</b>Historias de familia</li><li><b>Diciembre</b>La mesa de Navidad</li></ul></div>
@@ -712,11 +712,11 @@ body.hc .box.soon .display,body.hc .box.soon .eyebrow,body.hc .box.soon p{color:
  </div></div>
 </section>
 
-<!-- REVISTA -->
-<section class="page" id="p-revista" data-title="La revista" hidden>
- <div class="wrap page-head"><p class="eyebrow">Edición de muestra · enero</p><h1 class="display h-xl" tabindex="-1">La revista</h1><p class="lead">Hojea un número de ejemplo. Usa el índice, los botones de abajo o las flechas del teclado.</p></div>
+<!-- LA CARTA -->
+<section class="page" id="p-lacarta" data-title="La carta GRANDLY" hidden>
+ <div class="wrap page-head"><p class="eyebrow">Muestra · enero</p><h1 class="display h-xl" tabindex="-1">La carta GRANDLY</h1><p class="lead">Hojea una carta de ejemplo, con sus apartados. Usa el índice, los botones de abajo o las flechas del teclado.</p></div>
  <div class="wrap" style="padding-bottom:4rem"><div class="mag-shell">
-  <nav aria-label="Índice de la revista"><ul class="toc" id="toc"></ul></nav>
+  <nav aria-label="Apartados de la carta"><ul class="toc" id="toc"></ul></nav>
   <div><article class="mag-page" id="magpage" aria-live="polite"></article>
    <div class="mag-nav"><button class="btn" id="mprev">← Anterior</button><span class="cnt" id="mcnt"></span><button class="btn btn-p" id="mnext">Siguiente →</button></div>
    <p class="muted" style="margin-top:1rem;font-size:1rem">Contenido de muestra escrito para el prototipo.</p></div>
@@ -784,9 +784,9 @@ body.hc .box.soon .display,body.hc .box.soon .eyebrow,body.hc .box.soon p{color:
  <div class="wrap grid2" style="align-items:start;padding-bottom:3rem">
   <div class="prose">
    <h2>Por qué nace</h2>
-   <p>Cada vez más personas mayores usan el teléfono, el vídeo y las pantallas. Y, sin embargo, casi todo lo que se hace «para ellos» se piensa en voz baja y letra pequeña: como si hubiera que cuidarlos, no entretenerlos. GRANDLY nace de una pregunta: ¿y si hubiera una revista que diera ganas de abrirla?</p>
+   <p>Cada vez más personas mayores usan el teléfono, el vídeo y las pantallas. Y, sin embargo, casi todo lo que se hace «para ellos» se piensa en voz baja y letra pequeña: como si hubiera que cuidarlos, no entretenerlos. GRANDLY nace de una pregunta: ¿y si hubiera una carta que diera ganas de abrirla?</p>
    <h2>Qué queremos conseguir</h2>
-   <p>Un club al que dé gusto pertenecer: una revista cada mes, una web amable, pasatiempos bien hechos y actividades para compartir con hijos y nietos. Ahora mismo estamos en fase de creación: probando la idea, hablando con familias y afinando el producto antes de lanzarlo.</p>
+   <p>Un club al que dé gusto pertenecer: una carta personal cada mes, una web amable, pasatiempos bien hechos y actividades para compartir con hijos y nietos. Ahora mismo estamos en fase de creación: probando la idea, hablando con familias y afinando el producto antes de lanzarlo.</p>
   </div>
   <div class="arches" aria-hidden="true"><svg viewBox="0 0 44 40"><use href="#lg"/></svg></div>
  </div>
@@ -809,7 +809,7 @@ body.hc .box.soon .display,body.hc .box.soon .eyebrow,body.hc .box.soon p{color:
  <div class="wrap page-head"><p class="eyebrow">Para empresas</p><h1 class="display h-xl" tabindex="-1">Colabora con GRANDLY</h1><p class="lead">Buscamos un socio estratégico con experiencia y capacidad de desarrollo para llevar la idea del papel a la calle. Tenemos marca, producto definido y una dirección clara; falta construir el equipo.</p>
   <div class="cta-row" style="margin-top:1.6rem"><a class="btn btn-p" href="#escribenos" data-jump="escribenos">Escríbenos</a><a class="btn" href="#areas" data-jump="areas">Ver las seis áreas</a></div></div>
  <div class="wrap"><ul class="colstats" aria-label="GRANDLY en cifras">
-  <li><b>1</b><span>revista mensual</span></li><li><b>8</b><span>secciones</span></li><li><b>3</b><span>modalidades de suscripción</span></li><li><b>5</b><span>experiencias entre generaciones</span></li></ul></div>
+  <li><b>1</b><span>carta personal al mes</span></li><li><b>8</b><span>secciones</span></li><li><b>3</b><span>modalidades de suscripción</span></li><li><b>5</b><span>experiencias entre generaciones</span></li></ul></div>
  <div class="sec"><div class="wrap grid2 havewant">
   <div class="hw have"><p class="eyebrow">Lo que ya existe</p><h2 class="display h-l">Una base para crecer.</h2>
    <ul class="tick"><li>Identidad de marca postal</li><li>Estructura de ocho secciones</li><li>Tres modalidades de suscripción</li><li>Cinco experiencias intergeneracionales</li><li>Una web accesible de demostración</li><li>Un plan de lanzamiento gradual</li></ul></div>
@@ -836,12 +836,12 @@ body.hc .box.soon .display,body.hc .box.soon .eyebrow,body.hc .box.soon p{color:
 <section class="page" id="p-suscripciones" data-title="Suscripciones" hidden>
  <div class="wrap page-head"><p class="eyebrow">Tres modalidades</p><h1 class="display h-xl" tabindex="-1">Suscripciones</h1><p class="lead">Elige cómo recibir GRANDLY. Los precios están por definir: queremos que sean asequibles y los fijaremos después de hablar con las familias.</p></div>
  <div class="wrap" style="padding-bottom:3rem"><div class="grid3">
-  <div class="box soon" aria-disabled="true"><span class="soon-tag">En construcción</span><p class="eyebrow">Papel</p><h2 class="display h-m" style="margin:.4rem 0 .8rem">Revista física</h2><p>La revista del mes en tu buzón, más la carta, los juegos y el álbum del club.</p><p style="margin-top:1rem"><b>Todavía no disponible.</b> Apúntate a la lista de espera para saber cuándo llega.</p></div>
-  <div class="box"><p class="eyebrow">Pantalla</p><h2 class="display h-m" style="margin:.4rem 0 .8rem">Revista digital</h2><p>La revista en el club, con letra ajustable y lectura en voz alta, más la carta, los juegos y el álbum.</p><p style="margin-top:1rem"><b>Precio:</b> por definir</p></div>
-  <div class="box soon" aria-disabled="true"><span class="soon-tag">En construcción</span><p class="eyebrow">Todo</p><h2 class="display h-m" style="margin:.4rem 0 .8rem">Modalidad completa</h2><p>Papel y pantalla a la vez, para leer en la mesa y compartir con la familia.</p><p style="margin-top:1rem"><b>Todavía no disponible.</b> Depende de que antes llegue la revista física.</p></div>
+  <div class="box soon" aria-disabled="true"><span class="soon-tag">En construcción</span><p class="eyebrow">Papel</p><h2 class="display h-m" style="margin:.4rem 0 .8rem">Carta en papel</h2><p>Tu carta del mes en el buzón, más los juegos y el álbum del club.</p><p style="margin-top:1rem"><b>Todavía no disponible.</b> Apúntate a la lista de espera para saber cuándo llega.</p></div>
+  <div class="box"><p class="eyebrow">Pantalla</p><h2 class="display h-m" style="margin:.4rem 0 .8rem">Carta digital</h2><p>Tu carta en el club, con letra ajustable y lectura en voz alta, más los juegos y el álbum.</p><p style="margin-top:1rem"><b>Precio:</b> por definir</p></div>
+  <div class="box soon" aria-disabled="true"><span class="soon-tag">En construcción</span><p class="eyebrow">Todo</p><h2 class="display h-m" style="margin:.4rem 0 .8rem">Modalidad completa</h2><p>Papel y pantalla a la vez, para leer en la mesa y compartir con la familia.</p><p style="margin-top:1rem"><b>Todavía no disponible.</b> Depende de que antes llegue la carta en papel.</p></div>
  </div></div>
  <div class="sec sec-sky"><div class="wrap grid2"><div class="prose"><h2 class="display h-l">Duraciones</h2><p>Se podrá elegir de 3, 6 o 12 meses, para uno mismo o como regalo.</p><p class="note">Todavía no hay compra: GRANDLY está en fase de creación.</p></div>
- <div class="prose"><h2 class="display h-l">Una vez dentro</h2><p>Quien tenga una suscripción o una invitación crea su cuenta en el Área cliente: su revista, su buzón, su familia y su álbum, en un espacio privado.</p><div class="cta-row" style="margin:0"><a class="btn btn-p" href="club.html">Ir al área cliente</a><a class="btn" href="#regalar">Regalar GRANDLY</a><a class="btn btn-y" href="#lista">Lista de espera</a></div></div></div></div>
+ <div class="prose"><h2 class="display h-l">Una vez dentro</h2><p>Quien tenga una suscripción o una invitación crea su cuenta en el Área cliente: su carta, su buzón, su familia y su álbum, en un espacio privado.</p><div class="cta-row" style="margin:0"><a class="btn btn-p" href="club.html">Ir al área cliente</a><a class="btn" href="#regalar">Regalar GRANDLY</a><a class="btn btn-y" href="#lista">Lista de espera</a></div></div></div></div>
 </section>
 <section class="page" id="p-contacto" data-title="Contacto" hidden>
  <div class="wrap page-head"><p class="eyebrow">Hablemos</p><h1 class="display h-xl" tabindex="-1">Contacto</h1><p class="lead">Para dudas, ideas o para escribirnos una carta: <strong>grandly@outlook.es</strong></p></div>
@@ -871,7 +871,7 @@ body.hc .box.soon .display,body.hc .box.soon .eyebrow,body.hc .box.soon p{color:
  <details><summary>¿GRANDLY ya está a la venta?</summary><p>No. Es un proyecto en fase de creación. Esta web es una demostración de cómo será la experiencia.</p></details>
  <details><summary>¿Cuánto costará?</summary><p>El precio está por definir. Queremos que sea asequible para que pueda disfrutarlo el mayor número de personas.</p></details>
  <details><summary>¿Para quién es?</summary><p>Para personas mayores y para quienes las quieren: hijos, nietos y amigos. Los abuelos son los protagonistas.</p></details>
- <details><summary>¿Necesito internet?</summary><p>La revista física, no. La digital y el club, sí. Una modalidad completa incluye las dos.</p></details>
+ <details><summary>¿Necesito internet?</summary><p>La carta en papel, no. La digital y el club, sí. Una modalidad completa incluye las dos.</p></details>
  <details><summary>¿Es difícil de usar?</summary><p>Está pensada para que no lo sea: letra ajustable, contraste alto, botones grandes, lectura en voz alta y manejo con teclado.</p></details>
  <details><summary>¿Puedo regalarla?</summary><p>Sí, será posible. En la página «Regala GRANDLY» puedes ver cómo quedaría la carta de bienvenida con tu dedicatoria. La compra todavía no está disponible.</p></details>
  <details><summary>¿Qué pasa con mis datos?</summary><p>En esta demo no se recogen datos reales. En la versión definitiva se tratarán conforme a la ley, con una política de privacidad que todavía está pendiente de redactar.</p></details>
@@ -898,7 +898,7 @@ body.hc .box.soon .display,body.hc .box.soon .eyebrow,body.hc .box.soon p{color:
    <div class="field"><label for="wMail">Tu correo electrónico <span class="req">obligatorio</span></label><input class="inp" id="wMail" type="email" inputmode="email" autocomplete="email" maxlength="100" aria-describedby="wMail-e"><p class="fe" id="wMail-e"></p></div>
    <div class="row2">
     <div class="field"><label for="wQuien">Soy…</label><select class="inp sel" id="wQuien"><option>Una persona mayor</option><option>Un familiar (hijo/a, nieto/a…)</option><option>Otra persona</option></select></div>
-    <div class="field"><label for="wInt">Me interesa…</label><select class="inp sel" id="wInt"><option value="Revista física">Revista física (en construcción)</option><option value="Revista digital">Revista digital</option><option value="Modalidad completa">Modalidad completa (en construcción)</option><option>Regalarla</option><option>Todavía no lo sé</option></select></div>
+    <div class="field"><label for="wInt">Me interesa…</label><select class="inp sel" id="wInt"><option value="Carta en papel">Carta en papel (en construcción)</option><option value="Carta digital">Carta digital</option><option value="Modalidad completa">Modalidad completa (en construcción)</option><option>Regalarla</option><option>Todavía no lo sé</option></select></div>
    </div>
    <div class="field"><label class="consent"><input type="checkbox" id="wOk" aria-describedby="wOk-e"><span>Acepto que GRANDLY use mi nombre y mi correo solo para avisarme del lanzamiento. Puedo pedir que me borren escribiendo a grandly@outlook.es.</span></label><p class="fe" id="wOk-e"></p></div>
    <p class="err-t" id="wErr" role="alert"></p>
@@ -912,7 +912,7 @@ body.hc .box.soon .display,body.hc .box.soon .eyebrow,body.hc .box.soon p{color:
 
 <footer><div class="wrap"><div class="foot-grid">
  <div><a class="logo" href="#inicio" style="color:#fff"><svg width="40" height="36" aria-hidden="true"><use href="#lg"/></svg>GRANDLY</a><p style="margin-top:1rem;font-family:var(--f-display);font-style:italic;font-size:1.5rem;color:#fff">Las generaciones nos unen.</p></div>
- <div><h2>El club</h2><ul><li><a href="#revista">La revista</a></li><li><a href="#generaciones">Entre generaciones</a></li><li><a href="#juegos">Juegos</a></li><li><a href="#carta">Carta del mes</a></li><li><a href="#recetas">Recetario</a></li><li><a href="#preguntas">Preguntas frecuentes</a></li></ul></div>
+ <div><h2>El club</h2><ul><li><a href="#lacarta">La carta</a></li><li><a href="#generaciones">Entre generaciones</a></li><li><a href="#juegos">Juegos</a></li><li><a href="#carta">Carta del mes</a></li><li><a href="#recetas">Recetario</a></li><li><a href="#preguntas">Preguntas frecuentes</a></li></ul></div>
  <div><h2>Proyecto</h2><ul><li><a href="#regalar">Regala GRANDLY</a></li><li><a href="#historia">Nuestra historia</a></li><li><a href="#suscripciones">Suscripciones</a></li><li><a href="#lista">Lista de espera</a></li><li><a href="#colabora">Colabora con nosotros</a></li><li><a href="#contacto">Contacto</a></li><li><a href="club.html">Área cliente</a></li></ul></div>
  <div><h2>Estado</h2><p style="font-size:1rem">Prototipo de demostración. Sin servicio comercial y sin cobros. Los formularios de contacto y de lista de espera guardan tu nombre y tu correo. Fotografías y precios pendientes. Logotipo provisional.</p></div>
 </div></div></footer>
@@ -974,7 +974,7 @@ var GEN=[
  steps:['Elegid un rato sin móviles, con algo de beber.','Quien pregunta saca una tarjeta y la lee despacio.','Quien responde puede saltarse la pregunta: aquí no hay obligación.','Cambiad de papel y repetid con la tarjeta siguiente.'],
  cards:['¿Qué querías ser de mayor?','¿Cuál es el mejor consejo que te han dado?','¿Qué hacías para divertirte cuando no había móviles?','¿De qué te sientes más orgulloso o más orgullosa?','¿De qué tenías miedo de pequeño?','¿Qué te gustaría hacer que aún no has hecho?'],
  act:'Cada uno escribe en una nota la respuesta que más le ha sorprendido del otro, y se la regala.'}];
-var AREAS=[['Editorial','Producción de la revista: edición, maquetación, imprenta y control de calidad del papel.'],['Tecnología','Web, aplicación y herramientas de accesibilidad: lectura en voz alta, juegos, suscripciones y regalos.'],['Estrategia empresarial','Modelo de negocio, precios asequibles, financiación y plan de lanzamiento gradual.'],['Distribución','Envío postal, puntos de recogida, alianzas con correos, librerías y quioscos.'],['Marketing y comunicación','Presentación de la marca en España, campaña y presencia en redes con personas reales.'],['Contenidos','Redacción, ilustración, fotografía y colaboradores: escritores, cocineros, divulgadores.']];
+var AREAS=[['Editorial','Producción de la carta: redacción, maquetación, imprenta y control de calidad del papel.'],['Tecnología','Web, aplicación y herramientas de accesibilidad: lectura en voz alta, juegos, suscripciones y regalos.'],['Estrategia empresarial','Modelo de negocio, precios asequibles, financiación y plan de lanzamiento gradual.'],['Distribución','Envío postal, puntos de recogida, alianzas con correos, librerías y quioscos.'],['Marketing y comunicación','Presentación de la marca en España, campaña y presencia en redes con personas reales.'],['Contenidos','Redacción, ilustración, fotografía y colaboradores: escritores, cocineros, divulgadores.']];
 
 /* ---------- inicio ---------- */
 var MAGS=['Historias GRANDLY','El mundo hoy','Mentes activas','Descubre','La cocina de casa','Entre generaciones','Tu espacio','El reto del mes'];
@@ -994,7 +994,7 @@ var ACOL=['var(--sky)','var(--pink)','var(--yel)','#CFE3C6','#E3D4F2','var(--sky
 $('#areasg').innerHTML=AREAS.map(function(a,i){return '<article class="acard" style="--c:'+ACOL[i]+'"><span class="arch" aria-hidden="true"></span><p class="eyebrow">0'+(i+1)+'</p><h3 class="display h-m">'+a[0]+'</h3><p>'+a[1]+'</p><a class="btn btn-sm" href="mailto:grandly@outlook.es?subject='+encodeURIComponent('Colaboración con GRANDLY: '+a[0])+'">Hablemos de esto</a></article>'}).join('');
 document.addEventListener('click',function(e){var j=e.target.closest('[data-jump]');if(j){e.preventDefault();var t=document.getElementById(j.dataset.jump);if(t)t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})}});
 
-/* ---------- revista ---------- */
+/* ---------- la carta (apartados) ---------- */
 var mi=0;
 function chk(items,key,done){return '<ul class="checks" data-k="'+key+'">'+items.map(function(t,i){return '<li><label><input type="checkbox" data-i="'+i+'"> '+t+'</label></li>'}).join('')+'</ul><div class="prog" aria-hidden="true"><div></div></div><p class="msg" role="status" data-done="'+done+'"></p>'}
 var MP=[
@@ -1015,7 +1015,7 @@ function showMag(i,f){mi=i;var el=$('#magpage');el.innerHTML=MP[i]();$$('#toc bu
  $('#mcnt').textContent='Página '+(i+1)+' de '+MP.length;$('#mprev').disabled=i===0;$('#mnext').disabled=i===MP.length-1;
  if(i===3)anaInit();if(i===8)checkInit();if(f){var h=el.querySelector('h2');h.tabIndex=-1;h.focus({preventScroll:true});el.scrollIntoView({behavior:A.rm?'auto':'smooth',block:'start'})}}
 $('#mprev').onclick=function(){showMag(mi-1,true)};$('#mnext').onclick=function(){showMag(mi+1,true)};
-$('#p-revista').addEventListener('keydown',function(e){if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;if(e.key==='ArrowRight'&&mi<MP.length-1)showMag(mi+1,true);if(e.key==='ArrowLeft'&&mi>0)showMag(mi-1,true)});
+$('#p-lacarta').addEventListener('keydown',function(e){if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;if(e.key==='ArrowRight'&&mi<MP.length-1)showMag(mi+1,true);if(e.key==='ArrowLeft'&&mi>0)showMag(mi-1,true)});
 function anaInit(){var W=[['REBOS','SOBRE'],['TARCA','CARTA'],['LLESO','SELLO']],box=$('#ana'),m=$('#anaMsg'),ok={};
  box.innerHTML=W.map(function(w,i){return '<div class="field"><label for="an'+i+'" style="font-size:1.6rem;font-family:var(--f-display);letter-spacing:.2em">'+w[0]+'</label><input class="inp" id="an'+i+'" autocomplete="off" maxlength="8"></div>'}).join('');
  W.forEach(function(w,i){$('#an'+i).oninput=function(){var v=this.value.trim().toUpperCase();ok[i]=v===w[1];this.style.background=ok[i]?'#DCEFD9':'';var n=Object.keys(ok).filter(function(k){return ok[k]}).length;msg(m,n===3?'¡Muy bien! Las tres son correctas.':(n+' de 3 acertadas'),n===3?'ok':'')}})}
@@ -1045,7 +1045,7 @@ GAMES.cw=function(p){var S=['SELLO','O.E.R','NOCHE','A.H.J','RUEDA'],N={'0,0':1,
   ['Una pista',function(){var f=ins.filter(function(i){return i.value!==S[i.dataset.r][i.dataset.c]})[0];if(f){f.value=S[f.dataset.r][f.dataset.c];f.className='good';f.focus();msg(m,'Te hemos puesto una letra.','')}}],
   ['Borrar todo',function(){ins.forEach(function(i){i.value='';i.className=''});msg(m,'','')}]]);m=msgEl(p)};
 
-GAMES.ws=function(p){var WD=['CARTA','ABUELO','NIETO','SELLO','REVISTA','CORREO'],PL=[['CARTA',0,0,0,1],['ABUELO',2,2,0,1],['NIETO',4,0,1,0],['CORREO',4,3,0,1],['REVISTA',0,9,1,0],['SELLO',9,4,0,1]],L=[];
+GAMES.ws=function(p){var WD=['CARTA','ABUELO','NIETO','SELLO','MENSAJE','CORREO'],PL=[['CARTA',0,0,0,1],['ABUELO',2,2,0,1],['NIETO',4,0,1,0],['CORREO',4,3,0,1],['MENSAJE',0,9,1,0],['SELLO',9,4,0,1]],L=[];
  var seed=7,F='AEIOSNRLDTCMPUBGVHFQZJXY';function rnd(){seed=(seed*9301+49297)%233280;return seed/233280}
  for(var i=0;i<100;i++)L.push(F[Math.floor(rnd()*F.length)]);
  PL.forEach(function(w){for(var k=0;k<w[0].length;k++)L[(w[1]+w[3]*k)*10+w[2]+w[4]*k]=w[0][k]});
@@ -1123,7 +1123,7 @@ GAMES.rf=function(p){quiz(p,'Refranes','Elige cómo sigue el refrán.',[
  ['«No hay mal que …»',['dure cien años','por bien no venga','se cure solo'],1,'«No hay mal que por bien no venga».'],
  ['«Camarón que se duerme, …»',['sueña con el mar','se lo lleva la corriente','despierta tarde'],1,'«…se lo lleva la corriente».'],
  ['«Quien bien te quiere, …»',['te hará llorar','te dará la razón','te escribirá siempre'],0,'«Quien bien te quiere, te hará llorar».']])};
-GAMES.ah=function(p){var W=['CARTERO','BUZON','SOBRE','MEMORIA','ABUELA','REVISTA','NIETO','SELLO'],w=W[Math.floor(Math.random()*W.length)],got={},lives=7,over=false;
+GAMES.ah=function(p){var W=['CARTERO','BUZON','SOBRE','MEMORIA','ABUELA','MENSAJE','NIETO','SELLO'],w=W[Math.floor(Math.random()*W.length)],got={},lives=7,over=false;
  p.innerHTML='<h2 class="display h-m">Ahorcado</h2><p class="muted" style="margin:.4rem 0 1rem">Adivina la palabra letra a letra. Tienes 7 vidas, pero no hay prisa.</p><p id="aw" aria-live="polite" style="font-family:var(--f-display);font-size:clamp(2rem,7vw,3.4rem);letter-spacing:.25em;margin-bottom:.6rem"></p><p id="al" class="lbl"></p><div class="ws" id="kb" style="grid-template-columns:repeat(9,minmax(0,1fr));margin-top:1rem"></div>';
  var m,kb=$('#kb',p),bt={};'ABCDEFGHIJKLMNÑOPQRSTUVWXYZ'.split('').forEach(function(ch){var b=document.createElement('button');b.textContent=ch;b.setAttribute('aria-label','Letra '+ch);b.onclick=function(){if(over||got[ch])return;got[ch]=1;b.disabled=true;if(w.indexOf(ch)<0){lives--;b.style.opacity='.4';}else b.classList.add('found');draw()};kb.appendChild(b);bt[ch]=b});
  function draw(){var s=w.split('').map(function(c){return got[c]?c:'_'}).join(' ');$('#aw',p).textContent=s;$('#al',p).textContent='Vidas: '+lives;
@@ -1150,7 +1150,7 @@ $('#envbtn').onclick=openEnv;
 $('#envReset').onclick=function(){env.classList.remove('open');$('#cdoc').hidden=true;this.hidden=true;$('#envbtn').disabled=false;$('#envbtn').focus();window.scrollTo(0,0)};
 
 /* ---------- regalo ---------- */
-var DUR=['3 meses','6 meses','12 meses'],FMT=['Revista física','Revista digital','Modalidad completa'];
+var DUR=['3 meses','6 meses','12 meses'],FMT=['Carta en papel','Carta digital','Modalidad completa'];
 function radios(el,name,arr,sel,off){off=off||[];el.innerHTML=arr.map(function(t,i){var d=off.indexOf(i)>-1;return '<label'+(d?' class="off"':'')+'><input type="radio" name="'+name+'" value="'+t+'"'+(i===sel?' checked':'')+(d?' disabled':'')+'> '+t+(d?' <span class="soon-mini">en construcción</span>':'')+'</label>'}).join('')}
 radios($('#gDur'),'dur',DUR,1);radios($('#gFmt'),'fmt',FMT,1,[0,2]);
 function gv(n){var e=document.querySelector('input[name="'+n+'"]:checked');return e?e.value:''}
@@ -1288,11 +1288,11 @@ $('#surB').onclick=surprise;
 
 /* ---------- router ---------- */
 var first=true;
-function route(){var h=(location.hash||'#inicio').slice(1),pg=h,key=h;
+function route(){var h=(location.hash||'#inicio').slice(1),pg=h,key=h;if(h==='revista'){h=pg=key='lacarta';try{history.replaceState(null,'','#lacarta')}catch(x){}}
  if(/^g[1-5]$/.test(h)){pg='gx';key='generaciones'}
  var el=document.getElementById('p-'+pg);if(!el){h=pg=key='inicio';el=document.getElementById('p-inicio')}
  $$('.page').forEach(function(p){p.hidden=p!==el});
- if(pg==='gx')renderGen(h);if(pg==='revista'&&!$('#magpage').innerHTML)showMag(0,false);if(pg==='juegos'&&!$('#gpanel').innerHTML)showGame(cur);
+ if(pg==='gx')renderGen(h);if(pg==='lacarta'&&!$('#magpage').innerHTML)showMag(0,false);if(pg==='juegos'&&!$('#gpanel').innerHTML)showGame(cur);
  $$('[data-r]').forEach(function(a){if(a.dataset.r===key)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  $('#nav').classList.remove('open');$('#menuBtn').setAttribute('aria-expanded',false);
  var t=el.dataset.title;if(pg==='gx'){var g=GEN.filter(function(x){return x.id===h})[0];t=g.t}document.title='GRANDLY · '+t;
