@@ -1,5 +1,27 @@
 <!doctype html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}
+/* colabora */
+.colstats{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:0;margin:0 0 .5rem;border-block:1.5px solid var(--navy)}
+.colstats li{padding:1.4rem 1rem;display:flex;flex-direction:column;gap:.2rem;border-right:1px dashed var(--line)}.colstats li:last-child{border-right:0}
+.colstats b{font-family:var(--f-display);font-weight:400;font-size:clamp(3rem,6vw,4.6rem);line-height:1;color:var(--blue)}.colstats span{color:var(--grey);font-size:1.05rem}
+.havewant{align-items:stretch}.hw{border-radius:22px;padding:clamp(1.6rem,3.5vw,2.6rem);display:flex;flex-direction:column;gap:1rem}
+.hw.have{background:var(--sky)}.hw.want{background:var(--navy);color:var(--cream)}.hw.want .display,.hw.want .eyebrow{color:var(--cream)}.hw.want .eyebrow{color:var(--yel)}.hw.want .muted{color:#C9D3F3}
+.tick{list-style:none;display:flex;flex-direction:column;gap:.6rem}.tick li{padding-left:2rem;position:relative}.tick li::before{content:"";position:absolute;left:0;top:.45rem;width:1.1rem;height:1.1rem;border-radius:50%;background:var(--yel);border:2px solid var(--navy)}
+.areas-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:1.2rem}
+.acard{position:relative;overflow:hidden;background:var(--c);border-radius:20px;padding:1.6rem;display:flex;flex-direction:column;gap:.5rem;align-items:flex-start;min-height:15rem;transition:transform .2s var(--ease-out),box-shadow .2s var(--ease-out)}
+.acard .arch{position:absolute;right:1.1rem;top:1.1rem;width:3.4rem;aspect-ratio:.8;border-radius:999px 999px 0 0;background:rgba(255,255,255,.5)}
+.acard .arch::after{content:"";position:absolute;inset:.4rem .4rem 0;border-radius:999px 999px 0 0;border:2px solid var(--navy);border-bottom:0}
+.acard p:not(.eyebrow){margin:0}.acard .btn{margin-top:auto}
+@media (hover:hover) and (pointer:fine){.acard:hover{transform:translateY(-5px) rotate(-.5deg);box-shadow:0 18px 30px -18px rgba(16,31,92,.55)}}
+.plan{list-style:none;counter-reset:p;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:1rem;position:relative}
+.plan li{counter-increment:p;position:relative;padding-top:3.6rem;font-family:var(--f-display);font-size:1.7rem;color:var(--navy)}
+.plan li::before{content:counter(p);position:absolute;left:0;top:0;width:2.8rem;height:2.8rem;border-radius:50%;background:var(--yel);border:2px solid var(--navy);display:grid;place-items:center;font-family:var(--f-ui);font-weight:700;font-size:1.05rem}
+.plan li::after{content:"";position:absolute;left:3.2rem;right:-1rem;top:1.4rem;border-top:2px dashed var(--navy);opacity:.4}.plan li:last-child::after{display:none}
+@media(max-width:700px){.plan li::after{display:none}}
+@media (prefers-reduced-motion:reduce){.acard{transition:none!important}}
+body.hc .hw.have,body.hc .acard{background:#fff;border:3px solid #000}body.hc .hw.want{background:#fff;color:#000;border:3px solid #000}body.hc .hw.want .display,body.hc .hw.want .eyebrow{color:#000}
+.acard h3{padding-right:3.8rem}.acard .eyebrow{margin:0}
+</style>
 <title>GRANDLY</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Jost:wght@400;500;600;700&family=Figtree:wght@400;500;600;700&display=swap">
@@ -783,28 +805,43 @@ body.hc .box.soon .display,body.hc .box.soon .eyebrow,body.hc .box.soon p{color:
 
 <!-- COLABORA -->
 <section class="page" id="p-colabora" data-title="Colabora con GRANDLY" hidden>
- <div class="wrap page-head"><p class="eyebrow">Para empresas</p><h1 class="display h-xl" tabindex="-1">Colabora con GRANDLY</h1><p class="lead">Buscamos un socio estratégico con experiencia y capacidad de desarrollo para llevar la idea del papel a la calle. Tenemos marca, producto definido y una dirección clara; falta construir el equipo.</p></div>
- <div class="sec sec-sky" style="margin-top:2rem"><div class="wrap">
-  <div class="sec-head"><h2 class="display h-l">Seis áreas en las que podemos trabajar juntos</h2></div>
-  <div class="grid3" id="areas"></div>
+ <div class="wrap page-head"><p class="eyebrow">Para empresas</p><h1 class="display h-xl" tabindex="-1">Colabora con GRANDLY</h1><p class="lead">Buscamos un socio estratégico con experiencia y capacidad de desarrollo para llevar la idea del papel a la calle. Tenemos marca, producto definido y una dirección clara; falta construir el equipo.</p>
+  <div class="cta-row" style="margin-top:1.6rem"><a class="btn btn-p" href="#fcol" data-jump="fcol">Escríbenos</a><a class="btn" href="#areas" data-jump="areas">Ver las seis áreas</a></div></div>
+ <div class="wrap"><ul class="colstats" aria-label="GRANDLY en cifras">
+  <li><b>1</b><span>revista mensual</span></li><li><b>8</b><span>secciones</span></li><li><b>3</b><span>modalidades de suscripción</span></li><li><b>5</b><span>experiencias entre generaciones</span></li></ul></div>
+ <div class="sec"><div class="wrap grid2 havewant">
+  <div class="hw have"><p class="eyebrow">Lo que ya existe</p><h2 class="display h-l">Una base para crecer.</h2>
+   <ul class="tick"><li>Identidad de marca postal</li><li>Estructura de ocho secciones</li><li>Tres modalidades de suscripción</li><li>Cinco experiencias intergeneracionales</li><li>Una web accesible de demostración</li><li>Un plan de lanzamiento gradual</li></ul></div>
+  <div class="hw want"><p class="eyebrow">Lo que buscamos</p><h2 class="display h-l">Un socio que construya el equipo con nosotros.</h2>
+   <p>Alguien con experiencia y capacidad de desarrollo, en una o varias de las seis áreas. Tenemos la dirección; necesitamos manos que sepan llevarla a producción.</p><p class="muted">Contacto directo: <strong>grandly@outlook.es</strong></p></div>
  </div></div>
- <div class="sec"><div class="wrap grid2" style="align-items:start">
-  <div class="prose"><p class="eyebrow">Lo que ya existe</p><h2 class="display h-l">Una base para crecer.</h2>
-   <p>Identidad de marca postal, estructura de ocho secciones, tres modalidades de suscripción, cinco experiencias intergeneracionales, una web accesible de demostración y un plan de lanzamiento gradual: investigar, diseñar, validar, lanzar y crecer.</p>
-   <p class="muted">Contacto directo: <strong>grandly@outlook.es</strong></p></div>
-  <form class="box" id="fcol" novalidate style="display:flex;flex-direction:column;gap:1.2rem">
-   <h3 class="display h-m">Escríbenos</h3>
-   <p class="note">Rellena el formulario y te preparamos el mensaje para enviarlo a grandly@outlook.es.</p>
-   <div class="field"><label for="cEmp">Empresa</label><input class="inp" id="cEmp" autocomplete="off"></div>
-   <div class="field"><label for="cNom">Persona de contacto</label><input class="inp" id="cNom" autocomplete="off"></div>
-   <div class="field"><label for="cMail">Correo electrónico</label><input class="inp" id="cMail" type="email" autocomplete="off"></div>
-   <div class="field"><label for="cArea">Área de interés</label><select class="inp" id="cArea"><option value="">Elige un área</option></select></div>
-   <div class="field"><label for="cTxt">Mensaje</label><textarea class="inp" id="cTxt"></textarea></div>
+ <div class="sec sec-sky" id="areas"><div class="wrap">
+  <div class="sec-head"><p class="eyebrow">Dónde encajas</p><h2 class="display h-l">Seis áreas en las que podemos trabajar juntos</h2></div>
+  <div class="areas-grid" id="areasg"></div>
+ </div></div>
+ <div class="sec"><div class="wrap">
+  <div class="sec-head"><p class="eyebrow">Plan de lanzamiento gradual</p><h2 class="display h-l">Cinco pasos, sin prisa.</h2></div>
+  <ol class="plan"><li><b>Investigar</b></li><li><b>Diseñar</b></li><li><b>Validar</b></li><li><b>Lanzar</b></li><li><b>Crecer</b></li></ol>
+ </div></div>
+ <div class="sec sec-yel"><div class="wrap form-grid">
+  <form class="box fcard letter-form" id="fcol" novalidate>
+   <div class="fstamp" aria-hidden="true"><svg class="sp" viewBox="0 0 44 40"><use href="#lg"/></svg><svg class="pmk2" viewBox="0 0 120 120"><use href="#pm"/></svg></div>
+   <p class="salute">Querido equipo de GRANDLY,</p>
+   <p class="note">Cuéntanos quién sois y en qué podéis ayudar. Esta página no envía correos por sí sola: al terminar te prepara el mensaje para que lo mandes desde tu correo a grandly@outlook.es.</p>
+   <div class="field"><label for="cEmp">Empresa <span class="req">obligatorio</span></label><input class="inp" id="cEmp" autocomplete="organization" maxlength="80" aria-describedby="cEmp-e"><p class="fe" id="cEmp-e"></p></div>
+   <div class="field"><label for="cNom">Persona de contacto <span class="req">obligatorio</span></label><input class="inp" id="cNom" autocomplete="name" maxlength="60" aria-describedby="cNom-e"><p class="fe" id="cNom-e"></p></div>
+   <div class="field"><label for="cMail">Correo electrónico <span class="req">obligatorio</span></label><input class="inp" id="cMail" type="email" inputmode="email" autocomplete="email" maxlength="100" aria-describedby="cMail-e"><p class="fe" id="cMail-e"></p></div>
+   <div class="field"><label for="cArea">Área de interés <span class="req">obligatorio</span></label><select class="inp" id="cArea" aria-describedby="cArea-e"><option value="">Elige un área</option></select><p class="fe" id="cArea-e"></p></div>
+   <div class="field"><label for="cTxt">Mensaje <span class="req">obligatorio</span></label><textarea class="inp" id="cTxt" maxlength="2000" aria-describedby="cTxt-h cTxt-e"></textarea><p class="hint" id="cTxt-h">Cuéntanos con calma. Mínimo 10 caracteres.</p><p class="fe" id="cTxt-e"></p></div>
    <p class="err-t" id="cErr" role="alert"></p>
-   <button class="btn btn-p" type="submit">Preparar mensaje</button>
-   <p id="cOk" role="status"></p>
-  </form>
- </div></div>
+   <button class="btn btn-p btn-send" type="submit"><svg class="ico" width="22" height="18" viewBox="0 0 22 18" aria-hidden="true"><path d="M1 3a2 2 0 012-2h16a2 2 0 012 2v12a2 2 0 01-2 2H3a2 2 0 01-2-2V3zm1.5.6L11 10l8.5-6.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span class="lbl">Preparar mensaje</span><span class="spin" aria-hidden="true"></span></button>
+   <div id="cOk" role="status"></div></form>
+  <aside class="side-card" aria-label="Otras formas de escribirnos">
+   <p class="eyebrow">También por correo</p>
+   <p class="mail-big">grandly@outlook.es</p>
+   <button class="btn btn-sm" type="button" data-copy="grandly@outlook.es">Copiar dirección</button>
+   <p class="muted" style="font-size:1.05rem">Si lo prefieres, escríbenos directamente. Respondemos desde esta misma dirección.</p>
+  </aside></div></div>
 </section>
 
 <section class="page" id="p-suscripciones" data-title="Suscripciones" hidden>
@@ -964,7 +1001,10 @@ function renderGen(id){var i=GEN.findIndex(function(g){return g.id===id}),g=GEN[
  '<div class="cta-row" style="margin-top:2.4rem"><a class="btn" href="#generaciones">← Todas las experiencias</a><a class="btn btn-p" href="#'+n.id+'">Siguiente: '+n.t+' →</a></div>';
  $('#gx').innerHTML=h;
  $('#gdraw').onclick=function(){var k;do{k=Math.floor(Math.random()*g.cards.length)}while(k===drawn&&g.cards.length>1);drawn=k;$('#gcard').textContent=g.cards[k];this.textContent='Sacar otra tarjeta'}}
-$('#areas').innerHTML=AREAS.map(function(a,i){return '<div class="box"><p class="eyebrow">0'+(i+1)+'</p><h3 class="display h-m" style="margin:.4rem 0 .6rem">'+a[0]+'</h3><p>'+a[1]+'</p></div>'}).join('');
+var ACOL=['var(--sky)','var(--pink)','var(--yel)','#CFE3C6','#E3D4F2','var(--sky)'];
+$('#areasg').innerHTML=AREAS.map(function(a,i){return '<article class="acard" style="--c:'+ACOL[i]+'"><span class="arch" aria-hidden="true"></span><p class="eyebrow">0'+(i+1)+'</p><h3 class="display h-m">'+a[0]+'</h3><p>'+a[1]+'</p><button class="btn btn-sm" type="button" data-area="'+i+'">Hablemos de esto</button></article>'}).join('');
+document.addEventListener('click',function(e){var b=e.target.closest('[data-area]');if(b){$('#cArea').value=AREAS[+b.dataset.area][0];FM.clear($('#cArea'));$('#fcol').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});setTimeout(function(){$('#cEmp').focus({preventScroll:true})},500);return}
+ var j=e.target.closest('[data-jump]');if(j){e.preventDefault();var t=document.getElementById(j.dataset.jump);if(t)t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})}});
 $('#cArea').innerHTML+=AREAS.map(function(a){return '<option>'+a[0]+'</option>'}).join('');
 
 /* ---------- revista ---------- */
@@ -1142,17 +1182,14 @@ gUpdate();
 
 /* ---------- formulario empresas (demo) ---------- */
 function submitDemo(data){/* PUNTO DE CONEXIÓN FUTURO: aquí iría fetch('/api/colabora',{method:'POST',body:JSON.stringify(data)}). Hoy no se envía nada. */return false}
-$('#fcol').onsubmit=function(e){e.preventDefault();var d={emp:$('#cEmp').value.trim(),nom:$('#cNom').value.trim(),mail:$('#cMail').value.trim(),area:$('#cArea').value,txt:$('#cTxt').value.trim()},er=$('#cErr'),ok=$('#cOk');ok.className='';ok.textContent='';
- if(!d.emp||!d.nom){er.textContent='Falta el nombre de la empresa o de la persona de contacto.';return}
- if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.mail)){er.textContent='El correo no parece válido. Prueba con algo como nombre@empresa.com';return}
- if(!d.area){er.textContent='Elige un área de interés.';return}
- if(d.txt.length<10){er.textContent='Cuéntanos algo más en el mensaje (al menos 10 caracteres).';return}
- er.textContent='';submitDemo(d);
+$('#fcol').onsubmit=function(e){e.preventDefault();var ok=$('#cOk');ok.className='';ok.textContent='';$('#cErr').textContent='';
+ var rules=window._colRules;if(!rules)return;if(!FM.check(rules))return;
+ var d={emp:$('#cEmp').value.trim(),nom:$('#cNom').value.trim(),mail:$('#cMail').value.trim(),area:$('#cArea').value,txt:$('#cTxt').value.trim()};submitDemo(d);
  var subj='Colaboración con GRANDLY: '+d.emp,body='Empresa: '+d.emp+'\nContacto: '+d.nom+'\nCorreo: '+d.mail+'\nÁrea: '+d.area+'\n\n'+d.txt;
- ok.className='ok';ok.textContent='';var t=document.createElement('p');t.textContent='Mensaje preparado. Esta página no puede enviar correos por sí sola. Pulsa «Abrir mi correo» (en algunos aparatos puede no abrirse) o copia el mensaje y envíalo a grandly@outlook.es.';ok.appendChild(t);
+ ok.className='ok';var t=document.createElement('p');t.textContent='Mensaje preparado. Esta página no puede enviar correos por sí sola. Pulsa «Abrir mi correo» (en algunos aparatos puede no abrirse) o copia el mensaje y envíalo a grandly@outlook.es.';ok.appendChild(t);
  var a=document.createElement('a');a.className='btn btn-p btn-sm';a.style.margin='.8rem .6rem 0 0';a.textContent='Abrir mi correo';a.href='mailto:grandly@outlook.es?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(body);ok.appendChild(a);
  var b=document.createElement('button');b.type='button';b.className='btn btn-sm';b.style.marginTop='.8rem';b.textContent='Copiar mensaje';b.onclick=function(){var full='Para: grandly@outlook.es\nAsunto: '+subj+'\n\n'+body;try{navigator.clipboard.writeText(full).then(function(){toast('Mensaje copiado')},function(){toast('No se pudo copiar; selecciónalo a mano')})}catch(x){toast('No se pudo copiar; selecciónalo a mano')}};ok.appendChild(b);
- var pre=document.createElement('pre');pre.style.cssText='white-space:pre-wrap;font:inherit;margin-top:1rem;font-weight:400';pre.textContent='Para: grandly@outlook.es\nAsunto: '+subj+'\n\n'+body;ok.appendChild(pre)};
+ var pre=document.createElement('pre');pre.style.cssText='white-space:pre-wrap;font:inherit;margin-top:1rem;font-weight:400';pre.textContent='Para: grandly@outlook.es\nAsunto: '+subj+'\n\n'+body;ok.appendChild(pre);ok.scrollIntoView({block:'nearest'})};
 
 /* ---------- formularios: ayudas comunes ---------- */
 var FM={
@@ -1167,6 +1204,7 @@ var FM={
  sent:function(box,text){box.textContent='';box.className='ok sent';var s=document.createElement('span');s.className='pmk';s.setAttribute('aria-hidden','true');s.innerHTML='<svg viewBox="0 0 120 120"><use href="#pm"/></svg>';var p=document.createElement('p');p.textContent=text;box.appendChild(s);box.appendChild(p);
   try{if(!(window.A&&A.rm)&&!matchMedia('(prefers-reduced-motion: reduce)').matches)box.scrollIntoView({block:'nearest',behavior:'smooth'})}catch(x){}}
 };
+window._colRules=[{el:$('#cEmp'),test:function(x){return x.value.trim()?'':'Falta el nombre de la empresa.'}},{el:$('#cNom'),test:function(x){return x.value.trim()?'':'Falta la persona de contacto.'}},{el:$('#cMail'),test:function(x){return FM.mail.test(x.value.trim())?'':'El correo no parece válido. Prueba con algo como nombre@empresa.com'}},{el:$('#cArea'),test:function(x){return x.value?'':'Elige un área de interés.'}},{el:$('#cTxt'),test:function(x){return x.value.trim().length>=10?'':'Cuéntanos algo más (al menos 10 caracteres).'}}];FM.live(window._colRules);
 document.addEventListener('click',function(e){var b=e.target.closest('[data-copy]');if(!b)return;try{navigator.clipboard.writeText(b.getAttribute('data-copy')).then(function(){toast('Dirección copiada')},function(){toast('No se pudo copiar')})}catch(x){toast('No se pudo copiar')}});
 
 /* ---------- formulario de contacto: Supabase ---------- */
