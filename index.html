@@ -21,6 +21,7 @@
 @media (prefers-reduced-motion:reduce){.acard{transition:none!important}}
 body.hc .hw.have,body.hc .acard{background:#fff;border:3px solid #000}body.hc .hw.want{background:#fff;color:#000;border:3px solid #000}body.hc .hw.want .display,body.hc .hw.want .eyebrow{color:#000}
 .acard h3{padding-right:3.8rem}.acard .eyebrow{margin:0}
+.colmail{max-width:46rem;margin-inline:auto;background:var(--paper)}
 </style>
 <title>GRANDLY</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -806,7 +807,7 @@ body.hc .box.soon .display,body.hc .box.soon .eyebrow,body.hc .box.soon p{color:
 <!-- COLABORA -->
 <section class="page" id="p-colabora" data-title="Colabora con GRANDLY" hidden>
  <div class="wrap page-head"><p class="eyebrow">Para empresas</p><h1 class="display h-xl" tabindex="-1">Colabora con GRANDLY</h1><p class="lead">Buscamos un socio estratégico con experiencia y capacidad de desarrollo para llevar la idea del papel a la calle. Tenemos marca, producto definido y una dirección clara; falta construir el equipo.</p>
-  <div class="cta-row" style="margin-top:1.6rem"><a class="btn btn-p" href="#fcol" data-jump="fcol">Escríbenos</a><a class="btn" href="#areas" data-jump="areas">Ver las seis áreas</a></div></div>
+  <div class="cta-row" style="margin-top:1.6rem"><a class="btn btn-p" href="#escribenos" data-jump="escribenos">Escríbenos</a><a class="btn" href="#areas" data-jump="areas">Ver las seis áreas</a></div></div>
  <div class="wrap"><ul class="colstats" aria-label="GRANDLY en cifras">
   <li><b>1</b><span>revista mensual</span></li><li><b>8</b><span>secciones</span></li><li><b>3</b><span>modalidades de suscripción</span></li><li><b>5</b><span>experiencias entre generaciones</span></li></ul></div>
  <div class="sec"><div class="wrap grid2 havewant">
@@ -823,24 +824,12 @@ body.hc .box.soon .display,body.hc .box.soon .eyebrow,body.hc .box.soon p{color:
   <div class="sec-head"><p class="eyebrow">Plan de lanzamiento gradual</p><h2 class="display h-l">Cinco pasos, sin prisa.</h2></div>
   <ol class="plan"><li><b>Investigar</b></li><li><b>Diseñar</b></li><li><b>Validar</b></li><li><b>Lanzar</b></li><li><b>Crecer</b></li></ol>
  </div></div>
- <div class="sec sec-yel"><div class="wrap form-grid">
-  <form class="box fcard letter-form" id="fcol" novalidate>
-   <div class="fstamp" aria-hidden="true"><svg class="sp" viewBox="0 0 44 40"><use href="#lg"/></svg><svg class="pmk2" viewBox="0 0 120 120"><use href="#pm"/></svg></div>
-   <p class="salute">Querido equipo de GRANDLY,</p>
-   <p class="note">Cuéntanos quién sois y en qué podéis ayudar. Esta página no envía correos por sí sola: al terminar te prepara el mensaje para que lo mandes desde tu correo a grandly@outlook.es.</p>
-   <div class="field"><label for="cEmp">Empresa <span class="req">obligatorio</span></label><input class="inp" id="cEmp" autocomplete="organization" maxlength="80" aria-describedby="cEmp-e"><p class="fe" id="cEmp-e"></p></div>
-   <div class="field"><label for="cNom">Persona de contacto <span class="req">obligatorio</span></label><input class="inp" id="cNom" autocomplete="name" maxlength="60" aria-describedby="cNom-e"><p class="fe" id="cNom-e"></p></div>
-   <div class="field"><label for="cMail">Correo electrónico <span class="req">obligatorio</span></label><input class="inp" id="cMail" type="email" inputmode="email" autocomplete="email" maxlength="100" aria-describedby="cMail-e"><p class="fe" id="cMail-e"></p></div>
-   <div class="field"><label for="cArea">Área de interés <span class="req">obligatorio</span></label><select class="inp" id="cArea" aria-describedby="cArea-e"><option value="">Elige un área</option></select><p class="fe" id="cArea-e"></p></div>
-   <div class="field"><label for="cTxt">Mensaje <span class="req">obligatorio</span></label><textarea class="inp" id="cTxt" maxlength="2000" aria-describedby="cTxt-h cTxt-e"></textarea><p class="hint" id="cTxt-h">Cuéntanos con calma. Mínimo 10 caracteres.</p><p class="fe" id="cTxt-e"></p></div>
-   <p class="err-t" id="cErr" role="alert"></p>
-   <button class="btn btn-p btn-send" type="submit"><svg class="ico" width="22" height="18" viewBox="0 0 22 18" aria-hidden="true"><path d="M1 3a2 2 0 012-2h16a2 2 0 012 2v12a2 2 0 01-2 2H3a2 2 0 01-2-2V3zm1.5.6L11 10l8.5-6.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span class="lbl">Preparar mensaje</span><span class="spin" aria-hidden="true"></span></button>
-   <div id="cOk" role="status"></div></form>
-  <aside class="side-card" aria-label="Otras formas de escribirnos">
-   <p class="eyebrow">También por correo</p>
+ <div class="sec sec-yel" id="escribenos"><div class="wrap"><aside class="side-card colmail" aria-label="Escríbenos">
+   <p class="eyebrow">Escríbenos</p>
    <p class="mail-big">grandly@outlook.es</p>
-   <button class="btn btn-sm" type="button" data-copy="grandly@outlook.es">Copiar dirección</button>
-   <p class="muted" style="font-size:1.05rem">Si lo prefieres, escríbenos directamente. Respondemos desde esta misma dirección.</p>
+   <p class="muted" style="font-size:1.1rem;max-width:34em">Cuéntanos quién sois y en qué área podéis ayudar. Respondemos desde esta misma dirección.</p>
+   <div class="row" style="gap:.8rem"><a class="btn btn-p" href="mailto:grandly@outlook.es?subject=Colaboraci%C3%B3n%20con%20GRANDLY">Abrir mi correo</a><button class="btn" type="button" data-copy="grandly@outlook.es">Copiar dirección</button></div>
+   <p class="muted" style="font-size:1rem">Si el botón no abre tu correo, copia la dirección.</p>
   </aside></div></div>
 </section>
 
@@ -1002,10 +991,8 @@ function renderGen(id){var i=GEN.findIndex(function(g){return g.id===id}),g=GEN[
  $('#gx').innerHTML=h;
  $('#gdraw').onclick=function(){var k;do{k=Math.floor(Math.random()*g.cards.length)}while(k===drawn&&g.cards.length>1);drawn=k;$('#gcard').textContent=g.cards[k];this.textContent='Sacar otra tarjeta'}}
 var ACOL=['var(--sky)','var(--pink)','var(--yel)','#CFE3C6','#E3D4F2','var(--sky)'];
-$('#areasg').innerHTML=AREAS.map(function(a,i){return '<article class="acard" style="--c:'+ACOL[i]+'"><span class="arch" aria-hidden="true"></span><p class="eyebrow">0'+(i+1)+'</p><h3 class="display h-m">'+a[0]+'</h3><p>'+a[1]+'</p><button class="btn btn-sm" type="button" data-area="'+i+'">Hablemos de esto</button></article>'}).join('');
-document.addEventListener('click',function(e){var b=e.target.closest('[data-area]');if(b){$('#cArea').value=AREAS[+b.dataset.area][0];FM.clear($('#cArea'));$('#fcol').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});setTimeout(function(){$('#cEmp').focus({preventScroll:true})},500);return}
- var j=e.target.closest('[data-jump]');if(j){e.preventDefault();var t=document.getElementById(j.dataset.jump);if(t)t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})}});
-$('#cArea').innerHTML+=AREAS.map(function(a){return '<option>'+a[0]+'</option>'}).join('');
+$('#areasg').innerHTML=AREAS.map(function(a,i){return '<article class="acard" style="--c:'+ACOL[i]+'"><span class="arch" aria-hidden="true"></span><p class="eyebrow">0'+(i+1)+'</p><h3 class="display h-m">'+a[0]+'</h3><p>'+a[1]+'</p><a class="btn btn-sm" href="mailto:grandly@outlook.es?subject='+encodeURIComponent('Colaboración con GRANDLY: '+a[0])+'">Hablemos de esto</a></article>'}).join('');
+document.addEventListener('click',function(e){var j=e.target.closest('[data-jump]');if(j){e.preventDefault();var t=document.getElementById(j.dataset.jump);if(t)t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})}});
 
 /* ---------- revista ---------- */
 var mi=0;
@@ -1181,16 +1168,6 @@ $('#gRead').onclick=function(){speak(letterText().replace(/\n+/g,'. '))};
 gUpdate();
 
 /* ---------- formulario empresas (demo) ---------- */
-function submitDemo(data){/* PUNTO DE CONEXIÓN FUTURO: aquí iría fetch('/api/colabora',{method:'POST',body:JSON.stringify(data)}). Hoy no se envía nada. */return false}
-$('#fcol').onsubmit=function(e){e.preventDefault();var ok=$('#cOk');ok.className='';ok.textContent='';$('#cErr').textContent='';
- var rules=window._colRules;if(!rules)return;if(!FM.check(rules))return;
- var d={emp:$('#cEmp').value.trim(),nom:$('#cNom').value.trim(),mail:$('#cMail').value.trim(),area:$('#cArea').value,txt:$('#cTxt').value.trim()};submitDemo(d);
- var subj='Colaboración con GRANDLY: '+d.emp,body='Empresa: '+d.emp+'\nContacto: '+d.nom+'\nCorreo: '+d.mail+'\nÁrea: '+d.area+'\n\n'+d.txt;
- ok.className='ok';var t=document.createElement('p');t.textContent='Mensaje preparado. Esta página no puede enviar correos por sí sola. Pulsa «Abrir mi correo» (en algunos aparatos puede no abrirse) o copia el mensaje y envíalo a grandly@outlook.es.';ok.appendChild(t);
- var a=document.createElement('a');a.className='btn btn-p btn-sm';a.style.margin='.8rem .6rem 0 0';a.textContent='Abrir mi correo';a.href='mailto:grandly@outlook.es?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(body);ok.appendChild(a);
- var b=document.createElement('button');b.type='button';b.className='btn btn-sm';b.style.marginTop='.8rem';b.textContent='Copiar mensaje';b.onclick=function(){var full='Para: grandly@outlook.es\nAsunto: '+subj+'\n\n'+body;try{navigator.clipboard.writeText(full).then(function(){toast('Mensaje copiado')},function(){toast('No se pudo copiar; selecciónalo a mano')})}catch(x){toast('No se pudo copiar; selecciónalo a mano')}};ok.appendChild(b);
- var pre=document.createElement('pre');pre.style.cssText='white-space:pre-wrap;font:inherit;margin-top:1rem;font-weight:400';pre.textContent='Para: grandly@outlook.es\nAsunto: '+subj+'\n\n'+body;ok.appendChild(pre);ok.scrollIntoView({block:'nearest'})};
-
 /* ---------- formularios: ayudas comunes ---------- */
 var FM={
  mail:/^[^@\s]+@[^@\s]+\.[^@\s]+$/,
@@ -1204,7 +1181,6 @@ var FM={
  sent:function(box,text){box.textContent='';box.className='ok sent';var s=document.createElement('span');s.className='pmk';s.setAttribute('aria-hidden','true');s.innerHTML='<svg viewBox="0 0 120 120"><use href="#pm"/></svg>';var p=document.createElement('p');p.textContent=text;box.appendChild(s);box.appendChild(p);
   try{if(!(window.A&&A.rm)&&!matchMedia('(prefers-reduced-motion: reduce)').matches)box.scrollIntoView({block:'nearest',behavior:'smooth'})}catch(x){}}
 };
-window._colRules=[{el:$('#cEmp'),test:function(x){return x.value.trim()?'':'Falta el nombre de la empresa.'}},{el:$('#cNom'),test:function(x){return x.value.trim()?'':'Falta la persona de contacto.'}},{el:$('#cMail'),test:function(x){return FM.mail.test(x.value.trim())?'':'El correo no parece válido. Prueba con algo como nombre@empresa.com'}},{el:$('#cArea'),test:function(x){return x.value?'':'Elige un área de interés.'}},{el:$('#cTxt'),test:function(x){return x.value.trim().length>=10?'':'Cuéntanos algo más (al menos 10 caracteres).'}}];FM.live(window._colRules);
 document.addEventListener('click',function(e){var b=e.target.closest('[data-copy]');if(!b)return;try{navigator.clipboard.writeText(b.getAttribute('data-copy')).then(function(){toast('Dirección copiada')},function(){toast('No se pudo copiar')})}catch(x){toast('No se pudo copiar')}});
 
 /* ---------- formulario de contacto: Supabase ---------- */
