@@ -312,6 +312,53 @@ button.env:active{transform:rotate(-3deg) scale(.98)}
 body.hc .tile,body.hc .view>header{background:var(--paper)!important;color:var(--navy)!important;border:3px solid var(--navy)}
 .grid>.box{border-top-width:1.5px}.grid>.box:nth-child(5n+1){background:var(--sky)}.grid>.box:nth-child(5n+2){background:var(--pink)}.grid>.box:nth-child(5n+3){background:var(--yel)}.grid>.box:nth-child(5n+4){background:#CFE3C6}.grid>.box:nth-child(5n+5){background:#E3D4F2}
 @media (hover:hover) and (pointer:fine){.grid>.box{transition:transform .18s var(--ease-out)}.grid>.box:hover{transform:translateY(-4px)}}
+
+/* juegos */
+.sr{position:absolute;left:-999px}
+.gstate{align-self:flex-start;font-family:var(--fu);font-weight:700;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;background:rgba(255,255,255,.65);color:var(--navy);padding:.15rem .6rem;border-radius:99px;margin-top:.4rem;position:relative}
+.game{border-top-width:6px}
+.enig{font-size:clamp(1.8rem,3.6vw,2.6rem)}
+.hints{list-style:none;display:flex;flex-direction:column;gap:.4rem;counter-reset:h}.hints li{counter-increment:h;background:var(--yel);padding:.5rem .9rem;border-radius:10px;font-weight:600;animation:rise .25s var(--ease-out) both}.hints li::before{content:"Pista " counter(h) ": ";font-family:var(--fu);text-transform:uppercase;font-size:.78rem;letter-spacing:.12em}
+.okm{color:#17421A}
+.shake{animation:shake .3s var(--ease-out)}@keyframes shake{20%{transform:translateX(-6px)}50%{transform:translateX(5px)}80%{transform:translateX(-3px)}}
+.dif{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:1rem;margin:1rem 0}
+.dif figure{margin:0}.dif svg{width:100%;height:auto;display:block;border-radius:12px;border:2px solid var(--navy)}.dif figcaption{font-size:.9rem;color:var(--grey);margin-top:.3rem}
+.dif .hit svg{cursor:crosshair}
+.ring2{animation:ringin .3s var(--ease-out) both}.ring2.pulse{stroke:#F7C531;animation:pulse 1.6s ease-in-out}
+@keyframes ringin{from{opacity:0;transform:scale(1.4);transform-origin:center;transform-box:fill-box}to{opacity:1;transform:none;transform-box:fill-box;transform-origin:center}}
+@keyframes pulse{0%,100%{opacity:0}30%,70%{opacity:1}}
+.sd-wrap{display:grid;grid-template-columns:minmax(0,34rem) auto;gap:1.2rem;align-items:start;margin-top:1rem}
+.sd{display:grid;grid-template-columns:repeat(9,1fr);border:3px solid var(--navy);border-radius:8px;overflow:hidden;background:var(--paper);aspect-ratio:1}
+.sc{all:unset;box-sizing:border-box;display:grid;place-items:center;cursor:pointer;font-family:var(--fu);font-weight:600;font-size:clamp(1rem,3.4vw,1.7rem);color:var(--blue);border:1px solid var(--line);transition:background-color .12s var(--ease-out)}
+.sc.fix{color:var(--navy);font-weight:700;background:rgba(16,31,92,.05)}.sc.rb{border-right:3px solid var(--navy)}.sc.bb{border-bottom:3px solid var(--navy)}
+.sc.rel{background:rgba(187,211,245,.55)}.sc.same{background:rgba(247,197,49,.6)}.sc.sel{background:var(--yel)}.sc.bad{color:#B3261E;background:rgba(229,57,43,.18)}
+.sc:focus-visible{outline:3px solid var(--red);outline-offset:-3px}
+.pad9{display:grid;grid-template-columns:repeat(3,3.6rem);gap:.4rem}.pad9 button{min-height:3.6rem;border:1.5px solid var(--navy);background:var(--paper);border-radius:12px;font-family:var(--fu);font-weight:700;font-size:1.4rem;cursor:pointer;transition:transform .16s var(--ease-out),background-color .15s}
+.pad9 button:active{transform:scale(.94)}@media (hover:hover) and (pointer:fine){.pad9 button:hover{background:var(--sky)}}
+@media(max-width:720px){.sd-wrap{grid-template-columns:1fr}.pad9{grid-template-columns:repeat(5,1fr);max-width:34rem}.pad9 button{min-height:3.2rem}}
+.cw-wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:1.4rem;align-items:start}
+.cw{display:grid;grid-template-columns:repeat(var(--cols),1fr);gap:2px;aspect-ratio:1;max-width:40rem}
+.cwb{background:transparent}
+.cwc{all:unset;box-sizing:border-box;position:relative;display:grid;place-items:center;background:var(--paper);border:1.5px solid var(--navy);cursor:pointer;font-family:var(--fu);font-weight:700;font-size:clamp(.8rem,2.6vw,1.4rem);color:var(--navy);text-transform:uppercase}
+.cwc i{position:absolute;left:2px;top:0;font-style:normal;font-size:.55em;font-weight:600;color:var(--blue)}
+.cwc.rel{background:var(--sky)}.cwc.sel{background:var(--yel)}.cwc.bad{color:#B3261E;background:#FCE3DF}
+.cwc:focus-visible{outline:3px solid var(--red);outline-offset:-3px}
+.clues ol{list-style:none;display:flex;flex-direction:column;gap:.3rem;margin-top:.4rem;font-size:1rem}.clues li{padding:.35rem .5rem;border-radius:8px;cursor:pointer;transition:background-color .15s}.clues li.on{background:var(--yel)}.clues li:hover{background:var(--sky)}
+@media(max-width:820px){.cw-wrap{grid-template-columns:1fr}}
+.pairs{display:grid;grid-template-columns:repeat(4,1fr);gap:.7rem;margin:1rem 0;max-width:34rem}
+.pc{all:unset;cursor:pointer;aspect-ratio:1;perspective:600px;display:block}.pc:focus-visible{outline:3px solid var(--red);outline-offset:3px;border-radius:12px}
+.pf{position:relative;display:block;width:100%;height:100%;transform-style:preserve-3d;transition:transform .35s var(--ease-out)}
+.pc.up .pf,.pc.done .pf{transform:rotateY(180deg)}
+.pf .back,.pf .front{position:absolute;inset:0;border-radius:12px;backface-visibility:hidden;display:grid;place-items:center;border:1.5px solid var(--navy)}
+.pf .back{background:repeating-linear-gradient(-45deg,#E5392B 0 8px,#FFFDF7 8px 16px,#1D3FAE 16px 24px,#FFFDF7 24px 32px)}
+.pf .front{background:var(--paper);transform:rotateY(180deg)}.pf .front svg{width:70%;height:70%}
+.pc.done .front{background:#DCEFD9}
+.pc:active .pf{scale:.96}
+.winfx{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;gap:1rem;background:rgba(16,31,92,.55);z-index:120;color:#fff;font-family:var(--fd);font-size:2.4rem;text-align:center;animation:fadeup .25s var(--ease-out) both;transition:opacity .35s}
+.winfx.out{opacity:0}.seal-big{width:6rem;height:6rem;border-radius:50%;background:var(--yel);display:grid;place-items:center;animation:stampin .5s var(--ease-out) both}
+@keyframes stampin{from{transform:scale(1.6) rotate(-14deg);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.pf,.hints li,.ring2,.winfx,.seal-big,.shake{animation:none!important;transition:none!important}}
+.tile .arch{width:3.4rem}.tile .arch::after{inset:.4rem .4rem 0}.tile{min-height:13rem}.tile>span:not(.arch):not(.ring):not(.gstate){padding-right:.2rem}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="lg" viewBox="0 0 44 40"><path d="M2 40V18a9 9 0 0 1 18 0v22z" fill="#1D3FAE"/><path d="M13 40V12a10 10 0 0 1 20 0v28z" fill="#E5392B"/><path d="M26 40V20a8 8 0 0 1 16 0v20z" fill="#F7C531"/></symbol><symbol id="pm" viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="#101F5C" stroke-width="3"/><circle cx="60" cy="60" r="34" fill="none" stroke="#101F5C" stroke-width="2"/><path id="pmp" d="M60 60m-43 0a43 43 0 1 1 86 0a43 43 0 1 1-86 0" fill="none"/><text font-family="Jost,sans-serif" font-size="11" font-weight="700" letter-spacing="3" fill="#101F5C"><textPath href="#pmp">GRANDLY · CORREO · ESPAÑA ·</textPath></text><text x="60" y="64" text-anchor="middle" font-family="Jost,sans-serif" font-size="12" font-weight="700" fill="#101F5C">CLUB</text></symbol></defs></svg>
 <a class="skip" href="#view">Saltar al contenido</a>
@@ -499,7 +546,7 @@ var FS=[100,112,125,150],fsi=Math.max(0,Math.min(3,+(ls('gc_fs')||0)));function 
 function go(r){if(location.hash==='#'+r)route();else location.hash=r}
 function logout(){setSession(null);me=null;go('acceso')}
 var cur='';
-function nav(){if(!me)return;var d=API.data(me.id),un=LET.filter(function(l){return !d.read[l.id]}).length;var n=$('#navl');if(n)n.innerHTML=NAV.map(function(x){return '<li><a data-c="'+x[0]+'" href="#'+x[0]+'"'+(x[0]===cur?' aria-current="page"':'')+'>'+x[1]+(x[0]==='buzon'&&un?'<span class="badge">'+un+'</span>':'')+'</a></li>'}).join('');var w=$('#whoN');if(w)w.textContent=me.name}
+function nav(){if(!me)return;var d=API.data(me.id),un=LET.filter(function(l){return !d.read[l.id]}).length;var n=$('#navl');if(n)n.innerHTML=NAV.map(function(x){return '<li><a data-c="'+x[0]+'" href="#'+x[0]+'"'+(x[0]===(GAMES.indexOf(cur)>-1?'juegos':cur)?' aria-current="page"':'')+'>'+x[1]+(x[0]==='buzon'&&un?'<span class="badge">'+un+'</span>':'')+'</a></li>'}).join('');var w=$('#whoN');if(w)w.textContent=me.name}
 function shell(){$('#root').innerHTML='<div class="app"><div class="top pad"><a class="logo" href="#espacio" style="font-size:1.1rem"><svg width="36" height="32" aria-hidden="true"><use href="#lg"/></svg>CLUB</a><div class="row" style="gap:.4rem"><button class="btn btn-sm" style="color:#fff;border-color:#fff" data-s="-1" aria-label="Reducir letra">A−</button><button class="btn btn-sm" style="color:#fff;border-color:#fff" data-s="1" aria-label="Aumentar letra">A+</button><button class="btn btn-sm" id="mb" style="color:#fff;border-color:#fff" aria-expanded="false" aria-controls="side">Menú</button></div></div>'+
  '<aside class="side" id="side"><a class="logo" href="#espacio"><svg width="44" height="40" aria-hidden="true"><use href="#lg"/></svg>CLUB</a><nav aria-label="Área cliente"><ul id="navl"></ul></nav><div class="who"><span>Sesión de <b id="whoN"></b></span><div class="row" style="gap:.4rem"><button class="btn btn-sm" style="color:#fff;border-color:#fff" data-s="-1" aria-label="Reducir letra">A−</button><button class="btn btn-sm" style="color:#fff;border-color:#fff" data-s="1" aria-label="Aumentar letra">A+</button></div><a href="'+PUBLIC_URL+'" style="font-weight:600">← Volver a la web pública</a><button class="btn btn-sm" style="color:#fff;border-color:#fff" id="lo2">Cerrar sesión</button></div></aside>'+
  '<main class="main pad"><div class="view" id="view"></div></main></div>';
@@ -523,8 +570,130 @@ function route(){me=getSession();var r=(location.hash||'#').slice(1);
  if(!me){shown=false;if(r!=='acceso'){history.replaceState(null,'','#acceso')}viewAccess('in');window.scrollTo(0,0);return}
  if(r==='membresia')r='suscripciones';if(r==='acceso'||!V[r]){r='espacio';history.replaceState(null,'','#espacio')}
  if(!shown||!$('#view')){shell();shown=true}
- cur=r;var ACC={espacio:'sky',revista:'blue',beneficios:'yel',actividades:'pink',buzon:'sky',generaciones:'pink',juegos:'yel',familia:'sky',album:'pink',suscripciones:'navy',perfil:'sky',ayuda:'yel'};var d=API.data(me.id),v=$('#view');v.dataset.acc=ACC[r]||'sky';v.onclick=null;v.className='view';void v.offsetWidth;V[r](v,d);if(r!=='espacio'){var bk=document.createElement('a');bk.className='btn btn-sm back';bk.href='#espacio';bk.textContent='← Volver a Mi espacio';v.insertBefore(bk,v.firstChild)}fx(v);nav();$('#side').classList.remove('open');$('#mb').setAttribute('aria-expanded',false);
- document.title='GRANDLY Club · '+NAV.filter(function(x){return x[0]===r})[0][1];window.scrollTo(0,0);var h=$('h1',v);if(h)h.focus({preventScroll:true})}
+ cur=r;var ACC={espacio:'sky',revista:'blue',beneficios:'yel',actividades:'pink',buzon:'sky',generaciones:'pink',juegos:'yel',familia:'sky',album:'pink',suscripciones:'navy',perfil:'sky',ayuda:'yel',enigmas:'pink',diferencias:'sky',sudoku:'yel',crucigrama:'blue',parejas:'pink'};var d=API.data(me.id),v=$('#view');v.dataset.acc=ACC[r]||'sky';v.onclick=null;v.className='view';void v.offsetWidth;V[r](v,d);if(r!=='espacio'){var bk=document.createElement('a');bk.className='btn btn-sm back';var isg=GAMES.indexOf(r)>-1;bk.href=isg?'#juegos':'#espacio';bk.textContent=isg?'← Volver a Juegos':'← Volver a Mi espacio';v.insertBefore(bk,v.firstChild)}fx(v);nav();$('#side').classList.remove('open');$('#mb').setAttribute('aria-expanded',false);
+ document.title='GRANDLY Club · '+(NAV.filter(function(x){return x[0]===r})[0]||[0,GINFO[r]?GINFO[r][0]:'Club'])[1];window.scrollTo(0,0);var h=$('h1',v);if(h)h.focus({preventScroll:true})}
+/* ---------- JUEGOS (pasatiempos interactivos) ---------- */
+var GAMES=['enigmas','diferencias','sudoku','crucigrama','parejas'];
+var GINFO={enigmas:['Enigmas','Adivinanzas de toda la vida, con pistas.','t1'],diferencias:['Encuentra las diferencias','Dos dibujos casi iguales. ¿Las ves todas?','t2'],sudoku:['Sudoku','Un clásico con tres niveles y ayuda.','t3'],crucigrama:['Crucigrama','Palabras del mundo del correo.','t4'],parejas:['Parejas','Encuentra las cartas gemelas.','t1']};
+function gst(d,k){d.g=d.g||{};return d.g[k]||(d.g[k]={})}
+function gnorm(t){return String(t).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9ñ]/g,'')}
+function hubHtml(d){d.g=d.g||{};var st={enigmas:Object.keys(gst(d,'enigmas').ok||{}).length+' de 8',diferencias:(gst(d,'diferencias').wins||0)?'Completado '+gst(d,'diferencias').wins+'×':'Sin empezar',sudoku:(gst(d,'sudoku').wins||0)?'Resuelto '+gst(d,'sudoku').wins+'×':'Sin empezar',crucigrama:gst(d,'crucigrama').wins?'Resuelto':'Sin empezar',parejas:gst(d,'parejas').best?'Récord: '+gst(d,'parejas').best+' intentos':'Sin empezar'};
+ return '<section aria-labelledby="gh"><h2 class="eyebrow" id="gh">Pasatiempos</h2><div class="tiles">'+GAMES.map(function(k,i){return '<a class="tile '+GINFO[k][2]+'" href="#'+k+'"><span class="arch"></span><b>'+GINFO[k][0]+'</b><span>'+GINFO[k][1]+'</span><span class="gstate">'+st[k]+'</span></a>'}).join('')+'</div></section>'}
+var _jug=V.juegos;V.juegos=function(el,d){_jug(el,d);el.querySelector('header').insertAdjacentHTML('afterend',hubHtml(d))};
+function gshell(el,eyebrow,title,lead,body){el.innerHTML=head(eyebrow,title,lead)+body}
+function win(msg){var o=document.createElement('div');o.className='winfx';o.setAttribute('role','status');o.innerHTML='<div class="seal-big"><svg width="60" height="54" aria-hidden="true"><use href="#lg"/></svg></div><b>'+msg+'</b>';document.body.appendChild(o);setTimeout(function(){o.classList.add('out')},1800);setTimeout(function(){o.remove()},2200)}
+
+/* 1 · ENIGMAS */
+var ENI=[['Oro parece, plata no es. ¿Qué es?',['plátano','platano'],['Es una fruta.','Es amarilla y alargada.','Se pela antes de comerla.'],'Plátano'],
+['Blanca por dentro, verde por fuera; si quieres que te lo diga, espera.',['pera'],['Es una fruta.','Crece en un peral.','Su nombre rima con «espera».'],'La pera'],
+['Tiene dientes y no come, tiene cabeza y no es hombre.',['ajo'],['Se usa en la cocina.','Va muy bien en el sofrito.','Se vende en cabezas con muchos dientes.'],'El ajo'],
+['Una señorita muy aseñorada, con muchas faldas y no tiene nada.',['cebolla'],['Está en tu cocina.','Cuando la cortas, lloras.','Tiene muchas capas.'],'La cebolla'],
+['Vuelo sin alas, silbo sin boca, azoto sin manos y no se me ve.',['viento','el viento','aire'],['Es un fenómeno del tiempo.','Mueve las hojas y las cometas.','Se nota, pero no se ve.'],'El viento'],
+['Cuanto más se seca, más se moja.',['toalla','la toalla'],['Está en el baño.','La usas al salir de la ducha.','Es de tela.'],'La toalla'],
+['Tengo agujas y no sé coser, tengo números y no sé leer.',['reloj','el reloj'],['Lo llevas en la muñeca o cuelga de la pared.','Marca las horas.','Tiene manecillas.'],'El reloj'],
+['Voy por el mundo con sellos y matasellos, y a todas las casas llego con un mensaje. ¿Quién soy?',['carta','la carta','cartero','el cartero'],['Es el centro del club.','Se escribe a mano.','Lleva un sello en la esquina.'],'La carta']];
+V.enigmas=function(el,d){var S=gst(d,'enigmas');S.ok=S.ok||{};var i=0,hints=0,fails=0;
+ gshell(el,'Para pensar','Enigmas','Ocho adivinanzas. Si te atascas, pide una pista.','<div class="box game" id="eg"></div>');
+ function nextIdx(){for(var k=0;k<ENI.length;k++){var j=(i+k)%ENI.length;if(!S.ok[j]){i=j;return true}}return false}
+ function draw(){var g=$('#eg');if(!nextIdx()){g.innerHTML='<p class="eyebrow">¡Enhorabuena!</p><h2 class="disp h2">Has resuelto los ocho enigmas.</h2><p style="margin-top:1rem"><button class="btn btn-sm" id="er">Empezar de nuevo</button></p>';$('#er').onclick=function(){S.ok={};persist(d);i=0;draw()};return}
+  var E=ENI[i];hints=0;fails=0;
+  g.innerHTML='<p class="eyebrow">Enigma '+(i+1)+' de '+ENI.length+' · resueltos '+Object.keys(S.ok).length+'</p><h2 class="disp h2 enig" style="margin:.5rem 0 1.2rem">'+E[0]+'</h2><ol class="hints" id="hl" aria-live="polite"></ol><form id="ef" class="row" style="margin-top:1rem" novalidate><label class="sr" for="ea">Tu respuesta</label><input class="inp" id="ea" autocomplete="off" placeholder="Tu respuesta" style="max-width:20rem"><button class="btn btn-p">Comprobar</button><button class="btn" type="button" id="eh">Pedir pista</button><button class="btn btn-sm" type="button" id="es">Saltar</button></form><p id="em" role="status" style="margin-top:.8rem;font-weight:700;min-height:1.6em"></p>';
+  $('#ea').focus();
+  $('#eh').onclick=function(){if(hints>=E[2].length){$('#em').textContent='Ya no quedan pistas. ¿Te lo digo? Pulsa «Saltar» para verla.';return}$('#hl').insertAdjacentHTML('beforeend','<li>'+E[2][hints]+'</li>');hints++;if(hints>=E[2].length)$('#eh').disabled=true};
+  $('#es').onclick=function(){$('#em').textContent='Era: '+E[3]+'.';i=(i+1)%ENI.length;setTimeout(draw,1400)};
+  $('#ef').onsubmit=function(ev){ev.preventDefault();var a=gnorm($('#ea').value);if(!a)return;var ok=E[1].some(function(x){return gnorm(x)===a});
+   if(ok){S.ok[i]=1;persist(d);$('#em').textContent='¡Correcto! '+E[3]+'.';$('#em').className='okm';win('¡Bien visto!');setTimeout(function(){i=(i+1)%ENI.length;draw()},1500)}
+   else{fails++;$('#em').textContent=fails>1?'Todavía no. Prueba con una pista.':'Casi, inténtalo otra vez.';var f=$('#ea');f.classList.remove('shake');void f.offsetWidth;f.classList.add('shake');f.select()}}}
+ draw()};
+
+/* 2 · DIFERENCIAS */
+function sceneSvg(m){var sun=m.sun?'#F4B9C2':'#F7C531';
+ return '<svg viewBox="0 0 400 300" role="img" aria-label="Dibujo de una casa con jardín"><rect width="400" height="300" fill="#BBD3F5"/><circle cx="330" cy="55" r="28" fill="'+sun+'"/><rect y="230" width="400" height="70" fill="#9CC88F"/>'+
+ '<rect x="70" y="130" width="130" height="105" fill="#FFFDF7" stroke="#101F5C" stroke-width="3"/><polygon points="60,132 135,70 210,132" fill="#E5392B" stroke="#101F5C" stroke-width="3"/>'+(m.chim?'':'<rect x="165" y="78" width="18" height="38" fill="#1D3FAE" stroke="#101F5C" stroke-width="3"/>')+
+ '<rect x="115" y="175" width="34" height="60" fill="'+(m.door?'#1D3FAE':'#F7C531')+'" stroke="#101F5C" stroke-width="3"/><circle cx="143" cy="207" r="3" fill="#101F5C"/><rect x="80" y="150" width="26" height="26" fill="#BBD3F5" stroke="#101F5C" stroke-width="3"/><rect x="160" y="150" width="26" height="26" fill="#BBD3F5" stroke="#101F5C" stroke-width="3"/>'+
+ '<rect x="262" y="170" width="12" height="70" fill="#8A5A3C"/><circle cx="268" cy="150" r="42" fill="#4E9A58" stroke="#101F5C" stroke-width="3"/>'+(m.apple?'<circle cx="285" cy="158" r="7" fill="#E5392B"/>':'')+
+ '<rect x="20" y="215" width="6" height="30" fill="#101F5C"/><rect x="10" y="195" width="26" height="20" rx="4" fill="#1D3FAE" stroke="#101F5C" stroke-width="2"/><rect x="'+(m.flag?'26':'30')+'" y="'+(m.flag?'205':'188')+'" width="'+(m.flag?'12':'6')+'" height="'+(m.flag?'5':'14')+'" fill="#E5392B"/>'+
+ '<ellipse cx="330" cy="255" rx="26" ry="16" fill="#E8A33D"/><circle cx="352" cy="244" r="12" fill="#E8A33D"/><polygon points="344,236 348,224 353,236" fill="#E8A33D"/>'+(m.tail?'':'<path d="M304 255 q-22 -6 -18 -28" stroke="#E8A33D" stroke-width="7" fill="none" stroke-linecap="round"/>')+'</svg>'}
+var DIF=[{x:174,y:96,mod:'chim',n:'La chimenea'},{x:330,y:55,mod:'sun',n:'El sol'},{x:285,y:158,mod:'apple',n:'La manzana'},{x:32,y:203,mod:'flag',n:'La bandera del buzón'},{x:295,y:240,mod:'tail',n:'La cola del gato'},{x:132,y:205,mod:'door',n:'La puerta'}];
+V.diferencias=function(el,d){var S=gst(d,'diferencias'),found={},errs=0;
+ var A={},B={};DIF.forEach(function(x){B[x.mod]=true});
+ gshell(el,'Ojo de lince','Encuentra las diferencias','Hay seis. Pulsa en la imagen de la derecha donde veas algo distinto.','<div class="box game"><div class="row" style="justify-content:space-between"><p class="eyebrow" id="dc">Encontradas: 0 de 6</p><div class="row"><button class="btn btn-sm" id="dh">Pista</button><button class="btn btn-sm" id="dn">Reiniciar</button></div></div><div class="dif"><figure id="da">'+sceneSvg(A)+'<figcaption>Original</figcaption></figure><figure id="db" class="hit">'+sceneSvg(B)+'<figcaption>Con diferencias · pulsa aquí</figcaption></figure></div><p id="dm" role="status" style="font-weight:700;min-height:1.6em"></p></div>');
+ function ring(fig,x,y,cls){var s=fig.querySelector('svg');s.insertAdjacentHTML('beforeend','<circle class="ring2 '+(cls||'')+'" cx="'+x+'" cy="'+y+'" r="24" fill="none" stroke="#E5392B" stroke-width="4"/>')}
+ function upd(){var n=Object.keys(found).length;$('#dc').textContent='Encontradas: '+n+' de '+DIF.length;if(n===DIF.length){S.wins=(S.wins||0)+1;persist(d);$('#dm').textContent='¡Las has encontrado todas'+(errs?' con '+errs+(errs>1?' fallos':' fallo'):' sin fallar')+'!';win('¡Ojo de lince!')}}
+ function hit(ev){var f=$('#db'),s=f.querySelector('svg'),r=s.getBoundingClientRect(),x=(ev.clientX-r.left)/r.width*400,y=(ev.clientY-r.top)/r.height*300,k=-1;
+  DIF.forEach(function(p,i){if(!found[i]&&Math.hypot(p.x-x,p.y-y)<30)k=i});
+  if(k>-1){found[k]=1;ring($('#db'),DIF[k].x,DIF[k].y);ring($('#da'),DIF[k].x,DIF[k].y);$('#dm').textContent=DIF[k].n+': ¡bien visto!';upd()}
+  else if(Object.keys(found).length<DIF.length){errs++;f.classList.remove('shake');void f.offsetWidth;f.classList.add('shake');$('#dm').textContent='Ahí no hay diferencia.'}}
+ $('#db').onclick=hit;
+ $('#dh').onclick=function(){var k=-1;DIF.forEach(function(p,i){if(k<0&&!found[i])k=i});if(k<0)return;ring($('#db'),DIF[k].x,DIF[k].y,'pulse');setTimeout(function(){var c=$('#db .pulse');if(c)c.remove()},1600);$('#dm').textContent='Mira por la zona que brilla un momento.'};
+ $('#dn').onclick=function(){route()}};
+
+/* 3 · SUDOKU */
+function sdSolve(g,limit){var n=0;function rec(){var bi=-1,bc=null;for(var i=0;i<81;i++){if(g[i])continue;var c=cand(g,i);if(!c.length)return;if(!bc||c.length<bc.length){bc=c;bi=i;if(c.length===1)break}}
+  if(bi<0){n++;return}for(var k=0;k<bc.length&&n<limit;k++){g[bi]=bc[k];rec();if(n<limit)g[bi]=0}}
+ rec();return n}
+function cand(g,i){var r=Math.floor(i/9),c=i%9,u={};for(var k=0;k<9;k++){u[g[r*9+k]]=1;u[g[k*9+c]]=1}var br=r-r%3,bc=c-c%3;for(var a=0;a<3;a++)for(var b=0;b<3;b++)u[g[(br+a)*9+bc+b]]=1;var o=[];for(var v=1;v<=9;v++)if(!u[v])o.push(v);return o}
+function shuf(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function sdMake(givens){var base=[],g=[];var pat=function(r,c){return(3*(r%3)+Math.floor(r/3)+c)%9};var rg=shuf([0,1,2]),cg=shuf([0,1,2]),rows=[],cols=[];rg.forEach(function(a){shuf([0,1,2]).forEach(function(b){rows.push(a*3+b)})});cg.forEach(function(a){shuf([0,1,2]).forEach(function(b){cols.push(a*3+b)})});var nums=shuf([1,2,3,4,5,6,7,8,9]);
+ for(var r=0;r<9;r++)for(var c=0;c<9;c++)base.push(nums[pat(rows[r],cols[c])]);var sol=base.slice(),p=base.slice(),idx=shuf(Array.apply(null,Array(81)).map(function(_,i){return i})),left=81;
+ for(var k=0;k<idx.length&&left>givens;k++){var i=idx[k],v=p[i];p[i]=0;var t=p.slice();if(sdSolve(t,2)!==1)p[i]=v;else left--}
+ return{puz:p,sol:sol}}
+V.sudoku=function(el,d){var S=gst(d,'sudoku'),lv=S.lv||'facil',G,cur=-1,cells,t0=0,tm=null;var LV={facil:['Fácil',40],normal:['Normal',33],dificil:['Difícil',27]};
+ gshell(el,'Concentración','Sudoku','Rellena la cuadrícula: cada fila, columna y cuadro de 3×3 lleva del 1 al 9 sin repetir.','<div class="box game"><div class="row" style="justify-content:space-between"><div class="tabs" role="group" aria-label="Nivel" id="sl"></div><p class="eyebrow" id="st" aria-live="off">0:00</p></div><div class="sd-wrap"><div class="sd" id="sg" role="grid" aria-label="Sudoku"></div><div class="pad9" id="sp"></div></div><div class="row" style="margin-top:1rem"><button class="btn btn-sm" id="sc">Comprobar</button><button class="btn btn-sm" id="sh">Pista</button><button class="btn btn-sm" id="sn">Juego nuevo</button></div><p id="sm" role="status" style="margin-top:.8rem;font-weight:700;min-height:1.6em"></p></div>');
+ $('#sl').innerHTML=Object.keys(LV).map(function(k){return '<button data-l="'+k+'" aria-pressed="'+(k===lv)+'">'+LV[k][0]+'</button>'}).join('');
+ $('#sp').innerHTML=[1,2,3,4,5,6,7,8,9].map(function(n){return '<button data-n="'+n+'" aria-label="Poner '+n+'">'+n+'</button>'}).join('')+'<button data-n="0" class="er" aria-label="Borrar">⌫</button>';
+ function fresh(){$('#sm').textContent='Preparando…';setTimeout(function(){G=sdMake(LV[lv][1]);G.cur=G.puz.slice();G.fix=G.puz.map(function(x){return x>0});cur=-1;t0=Date.now();clearInterval(tm);tm=setInterval(function(){if(!document.body.contains($('#st'))){clearInterval(tm);return}var s=Math.floor((Date.now()-t0)/1000);$('#st').textContent=Math.floor(s/60)+':'+('0'+s%60).slice(-2)},1000);draw();$('#sm').textContent=''},20)}
+ function conflicts(){var bad={};for(var i=0;i<81;i++){var v=G.cur[i];if(!v)continue;var r=Math.floor(i/9),c=i%9;for(var j=0;j<81;j++){if(j===i||G.cur[j]!==v)continue;var r2=Math.floor(j/9),c2=j%9;if(r===r2||c===c2||(Math.floor(r/3)===Math.floor(r2/3)&&Math.floor(c/3)===Math.floor(c2/3))){bad[i]=1}}}return bad}
+ function draw(){var bad=conflicts(),h='';for(var i=0;i<81;i++){var r=Math.floor(i/9),c=i%9,v=G.cur[i],cls='sc'+(G.fix[i]?' fix':'')+(bad[i]?' bad':'')+((c%3===2&&c<8)?' rb':'')+((r%3===2&&r<8)?' bb':'');
+  if(cur>-1){var cr=Math.floor(cur/9),cc=cur%9;if(i===cur)cls+=' sel';else if(r===cr||c===cc||(Math.floor(r/3)===Math.floor(cr/3)&&Math.floor(c/3)===Math.floor(cc/3)))cls+=' rel';if(G.cur[cur]&&v===G.cur[cur]&&i!==cur)cls+=' same'}
+  h+='<button class="'+cls+'" data-i="'+i+'" role="gridcell" aria-label="Fila '+(r+1)+', columna '+(c+1)+(v?', '+v:', vacía')+'">'+(v||'')+'</button>'}
+  $('#sg').innerHTML=h}
+ function fin(){if(G.cur.every(function(x){return x>0})&&!Object.keys(conflicts()).length){clearInterval(tm);S.wins=(S.wins||0)+1;persist(d);$('#sm').textContent='¡Sudoku resuelto en '+$('#st').textContent+'!';win('¡Sudoku resuelto!');return true}}
+ function put(n){if(cur<0||G.fix[cur])return;G.cur[cur]=n;draw();fin()}
+ $('#sg').onclick=function(e){var b=e.target.closest('.sc');if(!b)return;cur=+b.dataset.i;draw();$('#sg [data-i="'+cur+'"]').focus()};
+ $('#sg').onkeydown=function(e){if(cur<0)return;var k=e.key,m={ArrowLeft:-1,ArrowRight:1,ArrowUp:-9,ArrowDown:9};if(m[k]!==undefined){e.preventDefault();var n=cur+m[k];if(n>=0&&n<81&&!((k==='ArrowLeft'&&cur%9===0)||(k==='ArrowRight'&&cur%9===8))){cur=n;draw();$('#sg [data-i="'+cur+'"]').focus()}}else if(/^[1-9]$/.test(k)){put(+k);$('#sg [data-i="'+cur+'"]').focus()}else if(k==='Backspace'||k==='Delete'||k==='0'){put(0);$('#sg [data-i="'+cur+'"]').focus()}};
+ $('#sp').onclick=function(e){var b=e.target.closest('button');if(b)put(+b.dataset.n)};
+ $('#sl').onclick=function(e){var b=e.target.closest('button');if(!b)return;lv=b.dataset.l;S.lv=lv;persist(d);document.querySelectorAll('#sl button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});fresh()};
+ $('#sn').onclick=fresh;
+ $('#sc').onclick=function(){var bad=conflicts(),empty=G.cur.filter(function(x){return!x}).length,wrong=0;for(var i=0;i<81;i++)if(G.cur[i]&&G.cur[i]!==G.sol[i])wrong++;$('#sm').textContent=wrong?(wrong+(wrong>1?' números no son correctos.':' número no es correcto.')):empty?'Todo lo que hay es correcto. Faltan '+empty+' casillas.':'';draw()};
+ $('#sh').onclick=function(){var t=cur>-1&&!G.fix[cur]&&G.cur[cur]!==G.sol[cur]?cur:-1;if(t<0){for(var i=0;i<81;i++)if(G.cur[i]!==G.sol[i]){t=i;break}}if(t<0)return;cur=t;G.cur[t]=G.sol[t];G.fix[t]=true;draw();if(!fin())$('#sm').textContent='Pista: la casilla marcada ya está rellena.'};
+ fresh()};
+
+/* 4 · CRUCIGRAMA */
+var CW={"rows": ["B.S.CLUB.....", "U.O.A.......A", "Z.B.RELATO..B", "O.R.T..L....U", "NIETA.MENSAJE", ".......G....L", "..RECUERDO..O", "..E.A..I...T.", "..V.L.FAMILIA", "..I.M......N.", "POSTAL...RETO", "..T........A.", ".CARTERO....."], "ent": [{"a": "RECUERDO", "q": "Lo que guardas en el álbum", "r": 6, "c": 2, "d": "h"}, {"a": "REVISTA", "q": "Llega cada mes a tu casa", "r": 6, "c": 2, "d": "v"}, {"a": "ALEGRIA", "q": "Lo contrario de pena", "r": 2, "c": 7, "d": "v"}, {"a": "CARTERO", "q": "Reparte las cartas por las calles", "r": 12, "c": 1, "d": "h"}, {"a": "MENSAJE", "q": "Lo que se envía a alguien", "r": 4, "c": 6, "d": "h"}, {"a": "FAMILIA", "q": "Los tuyos", "r": 8, "c": 6, "d": "h"}, {"a": "POSTAL", "q": "Tarjeta con foto que mandas de vacaciones", "r": 10, "c": 0, "d": "h"}, {"a": "RELATO", "q": "Historia corta", "r": 2, "c": 4, "d": "h"}, {"a": "ABUELO", "q": "El protagonista del club", "r": 1, "c": 12, "d": "v"}, {"a": "TINTA", "q": "Con ella se escribe", "r": 7, "c": 11, "d": "v"}, {"a": "CARTA", "q": "Lo que escribes a mano y metes en un sobre", "r": 0, "c": 4, "d": "v"}, {"a": "NIETA", "q": "Hija de tu hijo", "r": 4, "c": 0, "d": "h"}, {"a": "BUZON", "q": "Donde el cartero deja tu correo", "r": 0, "c": 0, "d": "v"}, {"a": "SOBRE", "q": "Guarda la carta", "r": 0, "c": 2, "d": "v"}, {"a": "CALMA", "q": "Sin prisa", "r": 6, "c": 4, "d": "v"}, {"a": "RETO", "q": "Desafío semanal", "r": 10, "c": 9, "d": "h"}, {"a": "CLUB", "q": "GRANDLY lo es", "r": 0, "c": 4, "d": "h"}]};
+V.crucigrama=function(el,d){var S=gst(d,'crucigrama'),R=CW.rows.length,C=CW.rows[0].length,sol={},num={},ent=CW.ent.slice().sort(function(a,b){return a.r-b.r||a.c-b.c}),cur=null,dir='h',val={};
+ var n=0;ent.forEach(function(e){var k=e.r+','+e.c;if(!num[k])num[k]=++n;e.n=num[k];for(var i=0;i<e.a.length;i++){var p=(e.r+(e.d==='v'?i:0))+','+(e.c+(e.d==='h'?i:0));sol[p]=e.a[i]}});
+ gshell(el,'Palabras cruzadas','Crucigrama','Pulsa una casilla y escribe. Pulsa otra vez para cambiar entre horizontal y vertical.','<div class="box game"><div class="cw-wrap"><div class="cw" id="cg" style="--cols:'+C+'" role="grid" aria-label="Crucigrama"></div><div class="clues" id="cl"></div></div><div class="row" style="margin-top:1rem"><button class="btn btn-sm" id="cch">Comprobar</button><button class="btn btn-sm" id="cle">Revelar letra</button><button class="btn btn-sm" id="clw">Revelar palabra</button><button class="btn btn-sm" id="clr">Borrar todo</button></div><p id="cm" role="status" style="margin-top:.8rem;font-weight:700;min-height:1.6em"></p></div>');
+ var hv=ent.filter(function(e){return e.d==='h'}),vv=ent.filter(function(e){return e.d==='v'});
+ $('#cl').innerHTML='<h2 class="eyebrow">Horizontales</h2><ol>'+hv.map(function(e){return '<li data-k="'+e.r+','+e.c+',h"><b>'+e.n+'.</b> '+e.q+' <span class="muted">('+e.a.length+')</span></li>'}).join('')+'</ol><h2 class="eyebrow" style="margin-top:1rem">Verticales</h2><ol>'+vv.map(function(e){return '<li data-k="'+e.r+','+e.c+',v"><b>'+e.n+'.</b> '+e.q+' <span class="muted">('+e.a.length+')</span></li>'}).join('')+'</ol>';
+ function entAt(p,dr){var r=+p.split(',')[0],c=+p.split(',')[1];return ent.filter(function(e){return e.d===dr&&((dr==='h'&&e.r===r&&c>=e.c&&c<e.c+e.a.length)||(dr==='v'&&e.c===c&&r>=e.r&&r<e.r+e.a.length))})[0]}
+ function cur2(){return cur?entAt(cur,dir)||entAt(cur,dir==='h'?'v':'h'):null}
+ function draw(chk){var h='';for(var r=0;r<R;r++)for(var c=0;c<C;c++){var p=r+','+c;if(!sol[p]){h+='<span class="cwb"></span>';continue}var e=cur2(),on=e&&entAt(p,e.d)===e,cls='cwc'+(p===cur?' sel':on?' rel':'')+(chk&&val[p]&&val[p]!==sol[p]?' bad':'');
+  h+='<button class="'+cls+'" data-p="'+p+'" role="gridcell" aria-label="Fila '+(r+1)+', columna '+(c+1)+'">'+(num[p]?'<i>'+num[p]+'</i>':'')+'<span>'+(val[p]||'')+'</span></button>'}
+  $('#cg').innerHTML=h;var e=cur2();document.querySelectorAll('#cl li').forEach(function(li){li.classList.toggle('on',!!e&&li.dataset.k===e.r+','+e.c+','+e.d)})}
+ function focus(){var b=$('#cg [data-p="'+cur+'"]');if(b)b.focus()}
+ function step(dl){var e=cur2();if(!e)return;var r=+cur.split(',')[0],c=+cur.split(',')[1],nr=r+(e.d==='v'?dl:0),nc=c+(e.d==='h'?dl:0),p=nr+','+nc;if(sol[p]){cur=p;draw();focus()}}
+ function check(){if(Object.keys(sol).every(function(p){return val[p]===sol[p]})){S.wins=(S.wins||0)+1;persist(d);$('#cm').textContent='¡Crucigrama resuelto!';win('¡Crucigrama completo!')}}
+ $('#cg').onclick=function(e){var b=e.target.closest('.cwc');if(!b)return;var p=b.dataset.p;if(p===cur){var o=dir==='h'?'v':'h';if(entAt(p,o))dir=o}else{cur=p;if(!entAt(p,dir))dir=dir==='h'?'v':'h'}draw();focus()};
+ $('#cg').onkeydown=function(e){if(!cur)return;var k=e.key;if(/^[a-zA-ZñÑ]$/.test(k)){val[cur]=k.toUpperCase();$('#cm').textContent='';step(1);draw();focus();check()}else if(k==='Backspace'){e.preventDefault();if(val[cur]){val[cur]='';draw();focus()}else{step(-1);if(val[cur]){val[cur]='';}draw();focus()}}else if(k==='ArrowRight'||k==='ArrowDown'){e.preventDefault();var ent2=null;var r=+cur.split(',')[0],c=+cur.split(',')[1],p=k==='ArrowRight'?r+','+(c+1):(r+1)+','+c;if(sol[p]){cur=p;draw();focus()}}else if(k==='ArrowLeft'||k==='ArrowUp'){e.preventDefault();var r2=+cur.split(',')[0],c2=+cur.split(',')[1],p2=k==='ArrowLeft'?r2+','+(c2-1):(r2-1)+','+c2;if(sol[p2]){cur=p2;draw();focus()}}else if(k===' '){e.preventDefault();dir=dir==='h'?'v':'h';draw();focus()}};
+ $('#cl').onclick=function(e){var li=e.target.closest('li');if(!li)return;var a=li.dataset.k.split(',');cur=a[0]+','+a[1];dir=a[2];draw();focus()};
+ $('#cch').onclick=function(){draw(true);var w=Object.keys(val).filter(function(p){return val[p]&&val[p]!==sol[p]}).length;$('#cm').textContent=w?w+(w>1?' letras no son correctas.':' letra no es correcta.'):'Todo lo escrito es correcto.'};
+ $('#cle').onclick=function(){if(!cur){$('#cm').textContent='Pulsa primero una casilla.';return}val[cur]=sol[cur];draw();focus();check()};
+ $('#clw').onclick=function(){var e=cur2();if(!e){$('#cm').textContent='Pulsa primero una casilla.';return}for(var i=0;i<e.a.length;i++){val[(e.r+(e.d==='v'?i:0))+','+(e.c+(e.d==='h'?i:0))]=e.a[i]}draw();focus();check()};
+ $('#clr').onclick=function(){val={};$('#cm').textContent='';draw()};
+ draw()};
+
+/* 5 · PAREJAS */
+V.parejas=function(el,d){var S=gst(d,'parejas'),SYM=[['sello','#E5392B'],['sobre','#1D3FAE'],['sol','#F7C531'],['flor','#F4B9C2'],['luna','#BBD3F5'],['arco','#101F5C']];
+ function sym(i){var c=SYM[i][1],b='<svg viewBox="0 0 60 60" aria-hidden="true">';return b+[ '<rect x="12" y="12" width="36" height="36" fill="'+c+'" stroke="#101F5C" stroke-width="3" stroke-dasharray="4 3"/><rect x="22" y="20" width="16" height="20" fill="#FFFDF7"/>','<rect x="8" y="16" width="44" height="30" fill="'+c+'"/><polyline points="8,16 30,34 52,16" fill="none" stroke="#FFFDF7" stroke-width="3"/>','<circle cx="30" cy="30" r="12" fill="'+c+'"/><g stroke="'+c+'" stroke-width="3"><line x1="30" y1="6" x2="30" y2="12"/><line x1="30" y1="48" x2="30" y2="54"/><line x1="6" y1="30" x2="12" y2="30"/><line x1="48" y1="30" x2="54" y2="30"/></g>','<g fill="'+c+'" stroke="#101F5C" stroke-width="2"><circle cx="30" cy="16" r="9"/><circle cx="44" cy="30" r="9"/><circle cx="30" cy="44" r="9"/><circle cx="16" cy="30" r="9"/></g><circle cx="30" cy="30" r="6" fill="#F7C531"/>','<path d="M38 10a20 20 0 1 0 12 30A16 16 0 0 1 38 10z" fill="'+c+'" stroke="#101F5C" stroke-width="2"/>','<path d="M12 50V28a18 18 0 0 1 36 0v22z" fill="'+c+'"/><path d="M22 50V30a8 8 0 0 1 16 0v20z" fill="#FFFDF7"/>'][i]+'</svg>'}
+ gshell(el,'Memoria','Parejas','Da la vuelta a las cartas y encuentra las doce que son gemelas.','<div class="box game"><div class="row" style="justify-content:space-between"><p class="eyebrow" id="pm">Intentos: 0</p><button class="btn btn-sm" id="pn">Barajar de nuevo</button></div><div class="pairs" id="pg"></div><p id="pt" role="status" style="font-weight:700;min-height:1.6em"></p></div>');
+ var deck,open,lock,tries,found;
+ function start(){deck=shuf(SYM.concat(SYM).map(function(x,i){return i%6}));open=[];lock=false;tries=0;found=0;$('#pm').textContent='Intentos: 0'+(S.best?' · Récord: '+S.best:'');$('#pt').textContent='';$('#pg').innerHTML=deck.map(function(v,i){return '<button class="pc" data-i="'+i+'" aria-label="Carta '+(i+1)+', boca abajo"><span class="pf"><span class="back"></span><span class="front">'+sym(v)+'</span></span></button>'}).join('')}
+ $('#pg').onclick=function(e){var b=e.target.closest('.pc');if(!b||lock||b.classList.contains('up')||b.classList.contains('done'))return;b.classList.add('up');b.setAttribute('aria-label','Carta '+SYM[deck[+b.dataset.i]][0]);open.push(b);
+  if(open.length===2){tries++;$('#pm').textContent='Intentos: '+tries+(S.best?' · Récord: '+S.best:'');var a=open[0],c=open[1];if(deck[+a.dataset.i]===deck[+c.dataset.i]){a.classList.add('done');c.classList.add('done');open=[];found++;if(found===6){if(!S.best||tries<S.best){S.best=tries;persist(d)}$('#pt').textContent='¡Todas las parejas en '+tries+' intentos!';win('¡Parejas completas!')}}
+   else{lock=true;setTimeout(function(){a.classList.remove('up');c.classList.remove('up');a.setAttribute('aria-label','Carta boca abajo');c.setAttribute('aria-label','Carta boca abajo');open=[];lock=false},800)}}};
+ $('#pn').onclick=start;start()};
+
 window.addEventListener('hashchange',route);route();
 })();
 </script>
