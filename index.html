@@ -691,7 +691,7 @@ body.hc .box.soon .display,body.hc .box.soon .eyebrow,body.hc .box.soon p{color:
 
 <!-- REVISTA -->
 <section class="page" id="p-revista" data-title="La revista" hidden>
- <div class="wrap page-head"><p class="eyebrow">Edición de muestra · noviembre</p><h1 class="display h-xl" tabindex="-1">La revista</h1><p class="lead">Hojea un número de ejemplo. Usa el índice, los botones de abajo o las flechas del teclado.</p></div>
+ <div class="wrap page-head"><p class="eyebrow">Edición de muestra · enero</p><h1 class="display h-xl" tabindex="-1">La revista</h1><p class="lead">Hojea un número de ejemplo. Usa el índice, los botones de abajo o las flechas del teclado.</p></div>
  <div class="wrap" style="padding-bottom:4rem"><div class="mag-shell">
   <nav aria-label="Índice de la revista"><ul class="toc" id="toc"></ul></nav>
   <div><article class="mag-page" id="magpage" aria-live="polite"></article>
@@ -718,7 +718,7 @@ body.hc .box.soon .display,body.hc .box.soon .eyebrow,body.hc .box.soon p{color:
 
 <!-- CARTA -->
 <section class="page" id="p-carta" data-title="Carta del mes" hidden>
- <div class="wrap page-head"><p class="eyebrow">Carta de muestra · noviembre</p><h1 class="display h-xl" tabindex="-1">La carta del mes</h1><p class="lead">Pulsa el sobre para abrirlo.</p></div>
+ <div class="wrap page-head"><p class="eyebrow">Carta de muestra · enero</p><h1 class="display h-xl" tabindex="-1">La carta del mes</h1><p class="lead">Pulsa el sobre para abrirlo.</p></div>
  <div class="wrap stage" style="padding-bottom:5rem">
   <div class="envx" id="env">
    <div class="back"></div>
@@ -971,7 +971,7 @@ $('#cArea').innerHTML+=AREAS.map(function(a){return '<option>'+a[0]+'</option>'}
 var mi=0;
 function chk(items,key,done){return '<ul class="checks" data-k="'+key+'">'+items.map(function(t,i){return '<li><label><input type="checkbox" data-i="'+i+'"> '+t+'</label></li>'}).join('')+'</ul><div class="prog" aria-hidden="true"><div></div></div><p class="msg" role="status" data-done="'+done+'"></p>'}
 var MP=[
- function(){return '<p class="kick">GRANDLY · Número de muestra · Noviembre</p><h2 style="font-size:clamp(2.6rem,7vw,5rem)">Una carta. Mil historias.</h2><p class="mag-body" style="font-family:var(--f-display);font-size:1.7rem;font-style:italic">Las generaciones nos unen.</p><div class="arches" aria-hidden="true"><svg viewBox="0 0 44 40"><use href="#lg"/></svg></div><p class="muted">Pulsa «Siguiente» o elige una sección en el índice.</p>'},
+ function(){return '<p class="kick">GRANDLY · Número de muestra · Enero</p><h2 style="font-size:clamp(2.6rem,7vw,5rem)">Una carta. Mil historias.</h2><p class="mag-body" style="font-family:var(--f-display);font-size:1.7rem;font-style:italic">Las generaciones nos unen.</p><div class="arches" aria-hidden="true"><svg viewBox="0 0 44 40"><use href="#lg"/></svg></div><p class="muted">Pulsa «Siguiente» o elige una sección en el índice.</p>'},
  function(){return '<p class="kick">1 · Historias GRANDLY</p><h2>La carta de los jueves</h2><p class="muted">Relato de muestra, ficticio.</p><div class="mag-body"><p class="dropcap">Remedios escribía cada jueves a su hermana, que vivía a cuatrocientos kilómetros. No tenía correo electrónico ni quería tenerlo. Tenía papel de rayas, un bolígrafo azul y la costumbre de empezar siempre igual: «Aquí todo bien, y ahora te cuento».</p><p>Cuando su nieta Inés le preguntó por qué no usaba el móvil, Remedios señaló el buzón de la calle. «Porque esto tarda tres días —dijo—. Y en tres días me da tiempo a echarte de menos, y tú a mí. Un mensaje llega y ya está.»</p><p>Aquel verano Inés escribió su primera carta. No dijo nada de lo que había hecho; contó cómo olía el mar de su pueblo. Su abuela la guardó dentro del misal, junto a las otras.</p></div>'},
  function(){return '<p class="kick">2 · El mundo hoy</p><h2>Explicado con calma: el código QR</h2><div class="mag-body"><p>Es un cuadrado de puntos que guarda una dirección de internet. Al apuntarlo con la cámara del móvil, el teléfono te ofrece abrirla. No hay que pulsar nada más.</p><p><strong>Cómo se usa:</strong> abre la cámara, apunta al cuadrado sin acercarte demasiado y espera a que aparezca el aviso con la dirección.</p><p><strong>Cuándo no fiarse:</strong> si el cuadrado está pegado encima de otro, en una pegatina suelta o en un mensaje que no esperabas. Lee siempre la dirección antes de entrar y no escribas contraseñas ni datos del banco.</p></div><div class="note">Regla de oro: un banco nunca te pide la clave por mensaje ni te manda un QR para «verificar tu cuenta».</div>'},
  function(){return '<p class="kick">3 · Mentes activas</p><h2>Palabras desordenadas</h2><div class="mag-body"><p>Cada palabra tiene las letras revueltas. Todas tienen que ver con el correo.</p></div><div id="ana" style="display:flex;flex-direction:column;gap:1rem;max-width:28rem"></div><p class="msg" id="anaMsg" role="status"></p>'},
@@ -1111,7 +1111,7 @@ GAMES.rt=function(p){var R=['Escribe a mano una carta o postal a alguien.','Haz 
 
 /* ---------- carta del mes ---------- */
 function buildCarta(){$('#cdoc').innerHTML='<h2 tabindex="-1">Querido lector, querida lectora:</h2>'+
- '<div class="part"><p class="k">La carta</p><p>Noviembre llega con las primeras mantas y las castañas. Es buen mes para cosas que se hacen despacio. Esta carta es de muestra, pero la idea es real: cada mes, un sobre con unas cuantas cosas para compartir. Ábrelo con calma, léelo en voz alta si quieres, y sobre todo no lo leas solo.</p><p style="font-family:var(--f-display);font-style:italic;font-size:1.5rem">El equipo de GRANDLY</p></div>'+
+ '<div class="part"><p class="k">La carta</p><p>Enero estrena año con la casa todavía llena de Navidad. Es buen mes para proponerse cosas pequeñas y hacerlas despacio. Esta carta es de muestra, pero la idea es real: cada mes, un sobre con unas cuantas cosas para compartir. Ábrelo con calma, léelo en voz alta si quieres, y sobre todo no lo leas solo.</p><p style="font-family:var(--f-display);font-style:italic;font-size:1.5rem">El equipo de GRANDLY</p></div>'+
  '<div class="part"><p class="k">Una historia</p><p><strong>La postal de Mahón.</strong> Cuentan que una familia encontró, dentro de un libro heredado, una postal sin enviar. Decía solo: «Aquí hace buen tiempo. Ojalá estuvieras». Nadie sabía a quién iba dirigida. Hoy está enmarcada en el pasillo, y cada vez que alguien la mira, se acuerda de alguien. <em>(Relato de muestra, ficticio.)</em></p></div>'+
  '<div class="part"><p class="k">Una curiosidad</p><p>Los primeros sellos de España salieron en 1850. Antes de eso, el precio de enviar una carta dependía de cuánto iba a viajar.</p></div>'+
  '<div class="part"><p class="k">Una actividad</p><p>Escribid, cada uno en una hoja, tres líneas sobre «el mejor día de verano que recuerdo». Intercambiad las hojas y leedlas en voz alta, cada uno la del otro.</p></div>'+
