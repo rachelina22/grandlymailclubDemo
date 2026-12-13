@@ -1,0 +1,773 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>GRANDLY Club</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Jost:wght@400;500;600;700&family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+:root{--blue:#1D3FAE;--navy:#101F5C;--cream:#F8F1E2;--paper:#FFFDF7;--red:#E5392B;--yel:#F7C531;--pink:#F4B9C2;--sky:#BBD3F5;--ink:#1E2747;--grey:#4A5272;--line:#D9D2BF;
+ --fd:'Instrument Serif',Georgia,serif;--fu:'Jost','Poppins',system-ui,sans-serif;--fb:'Figtree','Poppins',system-ui,sans-serif;color-scheme:light}
+*{box-sizing:border-box}html{font-size:100%}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--fb);font-size:1.2rem;line-height:1.6}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--navy);z-index:60}
+h1,h2,h3,p,ul,ol{margin:0}ul,ol{padding:0}button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px;border-radius:4px}
+[tabindex="-1"]:focus{outline:none}
+.pad{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.disp{font-family:var(--fd);font-weight:400;line-height:1.05;color:var(--navy);text-wrap:balance}
+.h1{font-size:clamp(2.4rem,5vw,4rem)}.h2{font-size:clamp(1.7rem,3vw,2.3rem)}
+.eyebrow{font-family:var(--fu);font-weight:600;font-size:.85rem;letter-spacing:.2em;text-transform:uppercase;color:var(--blue)}
+.muted{color:var(--grey)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:3.4rem;padding:0 1.6rem;border-radius:999px;border:2px solid var(--navy);background:transparent;color:var(--navy);font-family:var(--fu);font-weight:600;font-size:1rem;letter-spacing:.07em;text-transform:uppercase;text-decoration:none;cursor:pointer;text-align:center}
+.btn:hover{background:var(--navy);color:var(--cream)}
+.btn-p{background:var(--blue);border-color:var(--blue);color:#fff}.btn-p:hover{background:var(--navy);border-color:var(--navy)}
+.btn-sm{min-height:3rem;padding:0 1.1rem;font-size:.9rem}
+.btn-d{border-color:#7A1A10;color:#7A1A10}.btn-d:hover{background:#7A1A10;color:#fff}
+.box{background:var(--paper);border:2px solid var(--navy);border-radius:6px;padding:1.5rem}
+.note{background:var(--yel);color:var(--navy);padding:.9rem 1.2rem;border-radius:6px;font-weight:600}
+.ok{background:#DCEFD9;color:#17421A;border:2px solid #17421A;padding:.9rem 1.2rem;border-radius:8px;font-weight:700}
+.bad{background:#FCE3DF;color:#7A1A10;border:2px solid #7A1A10;padding:.9rem 1.2rem;border-radius:8px;font-weight:700}
+.field{display:flex;flex-direction:column;gap:.4rem}.field label,.lbl{font-family:var(--fu);font-weight:600;letter-spacing:.05em}
+.inp{min-height:3.4rem;padding:.6rem 1rem;border:2px solid var(--navy);border-radius:8px;background:var(--paper);width:100%}
+textarea.inp{min-height:7rem;resize:vertical}
+.row{display:flex;gap:1rem;flex-wrap:wrap;align-items:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:1.3rem}.grid>*{min-width:0}
+.stripe{height:8px;background:repeating-linear-gradient(-45deg,#E5392B 0 14px,#FFFDF7 14px 28px,#1D3FAE 28px 42px,#FFFDF7 42px 56px)}
+/* acceso */
+.acc{min-height:100vh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
+@media(max-width:860px){.acc{grid-template-columns:1fr}}
+.acc-l{background:var(--blue);color:#fff;padding-block:3rem;display:flex;flex-direction:column;justify-content:space-between;gap:2rem}
+.acc-l .disp{color:#fff}
+.acc-r{padding-block:2.5rem;display:flex;flex-direction:column;gap:1.4rem;justify-content:center}
+.tabs{display:flex;gap:.5rem;flex-wrap:wrap}
+.tabs button{min-height:3.2rem;padding:0 1.2rem;border:2px solid var(--navy);background:var(--paper);border-radius:999px;font-family:var(--fu);font-weight:600;text-transform:uppercase;letter-spacing:.07em;cursor:pointer}
+.tabs button[aria-pressed="true"]{background:var(--navy);color:var(--cream)}
+.chk{display:flex;gap:.8rem;align-items:flex-start;min-height:3rem}.chk input{width:1.5rem;height:1.5rem;margin-top:.2rem;accent-color:var(--blue);flex:none}
+.logo{display:flex;align-items:center;gap:.7rem;font-family:var(--fu);font-weight:700;letter-spacing:.26em;font-size:1.35rem;color:inherit;text-decoration:none}
+/* app */
+.app{display:grid;grid-template-columns:290px minmax(0,1fr);min-height:100vh}
+.side{background:var(--navy);color:var(--cream);padding:1.4rem 1rem;display:flex;flex-direction:column;gap:1.2rem;position:sticky;top:0;height:100vh;overflow:auto}
+.side nav ul{list-style:none;display:flex;flex-direction:column;gap:.2rem}
+.side nav a{display:flex;align-items:center;justify-content:space-between;gap:.5rem;min-height:3rem;padding:.4rem .9rem;border-radius:8px;color:#DCE3F8;text-decoration:none;font-family:var(--fu);font-weight:500;font-size:1.02rem}
+.side nav a:hover{background:#1A2D78}.side nav a[aria-current="page"]{background:var(--cream);color:var(--navy);font-weight:700}
+.badge{background:var(--red);color:#fff;border-radius:99px;font-size:.8rem;padding:0 .5rem;font-weight:700}
+.side .who{border-top:1px solid #33468F;padding-top:1rem;display:flex;flex-direction:column;gap:.6rem;margin-top:auto}
+.side .who a,.side .who button{color:#fff}
+.top{display:none;background:var(--navy);color:#fff;padding-block:.6rem;align-items:center;justify-content:space-between;gap:.6rem;position:sticky;top:env(safe-area-inset-top,0px);z-index:40}
+@media(max-width:900px){.app{grid-template-columns:1fr}.top{display:flex}.side{position:fixed;inset:0 auto 0 0;width:min(320px,86vw);height:100%;z-index:80;transform:translateX(-105%);transition:transform .3s}.side.open{transform:none}}
+.main{padding-block:clamp(1.6rem,4vw,3rem) 4rem;display:flex;flex-direction:column;gap:2rem;max-width:1000px;width:100%}
+.big{display:flex;flex-direction:column;gap:.4rem;padding:1.5rem;background:var(--paper);border:2px solid var(--navy);border-radius:6px;text-decoration:none;color:var(--ink);min-height:8rem}
+.big:hover{background:var(--sky)}.big b{font-family:var(--fd);font-weight:400;font-size:1.8rem;color:var(--navy);line-height:1.1}
+.item{display:flex;justify-content:space-between;gap:1rem;align-items:center;padding:.9rem 0;border-top:1px solid var(--line);flex-wrap:wrap}
+.item>*{min-width:0}
+.tag{font-family:var(--fu);font-weight:700;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;background:var(--yel);color:var(--navy);padding:.15rem .6rem;border-radius:99px}
+.album{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:1.2rem}
+.album figure{margin:0;background:var(--paper);border:2px solid var(--navy);padding:.7rem .7rem 1rem;transform:rotate(-.6deg)}
+.album figure:nth-child(even){transform:rotate(.7deg)}
+.album img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:var(--sky)}
+.album .ph{aspect-ratio:4/3;background:repeating-linear-gradient(135deg,var(--cream) 0 14px,#EFE6D2 14px 28px);display:flex;align-items:center;justify-content:center;color:var(--grey);font-size:.9rem}
+.album figcaption{padding-top:.6rem}
+.checks{list-style:none;display:flex;flex-direction:column;gap:.4rem}.checks label{display:flex;gap:.9rem;align-items:center;min-height:3rem;cursor:pointer}.checks input{width:1.6rem;height:1.6rem;accent-color:var(--blue)}
+.prog{height:14px;background:var(--cream);border:2px solid var(--navy);border-radius:99px;overflow:hidden}.prog>div{height:100%;background:var(--blue);transition:width .4s}
+.q button.o{display:block;width:100%;text-align:left;min-height:3.2rem;padding:.5rem 1.1rem;border:2px solid var(--navy);background:var(--paper);border-radius:10px;cursor:pointer;margin-top:.6rem}
+.q button.o.r{background:#DCEFD9}.q button.o.w{background:#FCE3DF}
+details{border-top:1px solid var(--line);padding:.8rem 0}summary{cursor:pointer;font-weight:700;min-height:2.6rem;display:flex;align-items:center}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(1.2rem + env(safe-area-inset-bottom,0px));background:var(--navy);color:var(--cream);padding:.9rem 1.4rem;border-radius:10px;z-index:90;font-weight:600;max-width:90vw}
+.view:not([hidden]){animation:rise .4s ease both}@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* scroll */
+#sprog{position:fixed;left:0;top:0;height:5px;width:100%;background:var(--red);transform-origin:0 50%;transform:scaleX(0);z-index:95;pointer-events:none}
+.view{display:flex;flex-direction:column;gap:2rem}.view>.back{align-self:flex-start}
+.rvOn .rv{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s ease;transition-delay:var(--d,0s)}.rvOn .rv.in{opacity:1;transform:none}
+.mq{overflow:hidden;background:var(--yel);border-block:2px solid var(--navy);padding-block:.3rem;margin-inline:calc(50% - 50vw);width:100vw}
+.mq div{white-space:nowrap;font-family:var(--fd);font-style:italic;font-size:clamp(2rem,6vw,4rem);line-height:1.2;color:var(--navy)}
+.story{height:380vh;position:relative}
+.stick{position:sticky;top:var(--hh,0px);height:calc(100vh - var(--hh,0px));display:flex;align-items:center;overflow:hidden}
+.stick>div{width:100%;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:2rem;align-items:center}
+.st-list{list-style:none;margin-top:.8rem}.st-list li{display:none}.st-list li.active{display:block;animation:rise .5s ease both}
+.st-list b{font-family:var(--fd);font-weight:400;font-size:clamp(1.8rem,3.4vw,2.6rem);line-height:1.05;color:var(--navy);display:block}
+.st-bar{height:8px;background:var(--paper);border:2px solid var(--navy);border-radius:99px;overflow:hidden;margin-top:1.2rem;max-width:24rem}.st-bar i{display:block;height:100%;width:0;background:var(--blue)}
+.stage2{position:relative;width:100%;aspect-ratio:1.6/1;max-height:42vh;max-width:520px;margin:0 auto}
+.env2{position:absolute;top:18%;left:var(--ex,6%);width:62%;aspect-ratio:1.5/1;background:repeating-linear-gradient(-45deg,#E5392B 0 10px,#FFFDF7 10px 20px,#1D3FAE 20px 30px,#FFFDF7 30px 40px);padding:2.2%;box-shadow:0 18px 36px rgba(16,31,92,.25);transform:rotate(var(--er,0deg))}
+.env2>div:first-child{background:var(--paper);width:100%;height:100%;padding:12% 10%}
+.env2 i{display:block;height:3px;background:var(--line);margin-bottom:9%;width:60%}.env2 i:nth-child(2){width:48%}.env2 i:nth-child(3){width:54%}
+.st2{position:absolute;right:6%;top:8%;width:20%;background:#FFFDF7;padding:4px;border:3px dotted var(--cream);opacity:0;transform:scale(1.8) rotate(-8deg);transition:opacity .4s,transform .4s}
+.st2 div{background:var(--sky);display:flex;justify-content:center;align-items:flex-end;aspect-ratio:3/4}
+.pm2{position:absolute;right:20%;top:2%;width:28%;opacity:0;transform:scale(1.5);transition:opacity .4s,transform .4s}.st2.on,.pm2.on{opacity:.9;transform:none}
+.road{position:absolute;left:0;right:0;bottom:6%;border-top:3px dashed var(--navy);opacity:.5}
+.acc-l .deco{position:absolute;opacity:.18;pointer-events:none}
+@media (prefers-reduced-motion:reduce){.story{height:auto}.stick{position:static;height:auto;padding-block:2rem}.st-list li{display:block;margin-bottom:1rem}.st-bar{display:none}}
+.skip{position:absolute;left:-999px;top:0;background:var(--navy);color:#fff;padding:.8rem;z-index:100}.skip:focus{left:8px;top:8px}
+/* ===== pulido Área cliente (Emil + Impeccable) ===== */
+:root{--ease-out:cubic-bezier(.23,1,.32,1)}
+body{background:var(--cream);-webkit-font-smoothing:antialiased}
+.btn,.tabs button,.big,.q button.o,.side nav a{transition:transform .16s var(--ease-out),background-color .18s var(--ease-out),color .18s var(--ease-out),border-color .18s var(--ease-out),box-shadow .2s var(--ease-out)}
+.btn:hover{background:transparent;color:var(--navy)}
+.btn-p:hover{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn-d:hover{background:transparent;color:#7A1A10}
+@media (hover:hover) and (pointer:fine){
+ .btn:hover{background:var(--navy);color:var(--cream)}
+ .btn-p:hover{background:var(--navy);border-color:var(--navy);color:#fff}
+ .btn-d:hover{background:#7A1A10;color:#fff}
+ .big:hover{background:var(--paper);transform:translateY(-3px);box-shadow:0 14px 28px -16px rgba(16,31,92,.45)}
+ .side nav a:hover{background:rgba(255,255,255,.08)}
+ .tabs button:hover{background:var(--sky)}
+}
+.btn:active,.tabs button:active,.big:active,.q button.o:active{transform:scale(.97)}
+.big:active{transform:scale(.985)}
+/* tarjetas: papel con sello en lugar de cajas duras */
+.box,.big{border:1.5px solid var(--navy);border-radius:14px;box-shadow:0 1px 0 rgba(16,31,92,.08)}
+.big{position:relative;padding:1.5rem 1.5rem 1.4rem;justify-content:flex-start;gap:.5rem}
+.big::after{content:"→";position:absolute;right:1.2rem;bottom:1rem;font-family:var(--fu);color:var(--blue);font-size:1.3rem;transition:transform .2s var(--ease-out)}
+@media (hover:hover) and (pointer:fine){.big:hover::after{transform:translateX(4px)}}
+button.big::after{content:"Leer →";font-size:.82rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase}
+.big b{font-size:1.75rem}
+.big .tag{margin-bottom:.4rem}
+.note{border-radius:12px}
+.item{border-top:1px dashed var(--line)}
+details{border-top:1px dashed var(--line)}
+.album figure{border-radius:6px;box-shadow:0 10px 22px -14px rgba(16,31,92,.5);border-width:1.5px}
+/* tipografía de página */
+.view header .h1{font-size:clamp(2.6rem,5.4vw,4.4rem);letter-spacing:-.01em;margin-bottom:.4rem}
+.view header .eyebrow{display:flex;align-items:center;gap:.8rem}
+.view header .eyebrow::after{content:"";height:2px;width:3.5rem;background:repeating-linear-gradient(-45deg,var(--red) 0 6px,var(--paper) 6px 12px,var(--blue) 12px 18px,var(--paper) 18px 24px)}
+.main{max-width:1060px}
+.view{gap:2.2rem}
+.back{min-height:2.6rem;font-size:.82rem}
+/* sidebar */
+.side{background:linear-gradient(180deg,var(--navy),#0B1745);padding:1.6rem 1rem 1.2rem;gap:1.4rem}
+.side .logo{padding:.2rem .6rem 1rem;border-bottom:1px solid rgba(255,255,255,.14);margin-bottom:.2rem}
+.side nav a{border-radius:10px;font-size:1rem;position:relative}
+.side nav a[aria-current="page"]{background:var(--cream);color:var(--navy);box-shadow:0 6px 14px -8px rgba(0,0,0,.6)}
+.side nav a[aria-current="page"]::before{content:"";position:absolute;left:-1rem;top:22%;bottom:22%;width:4px;border-radius:0 4px 4px 0;background:var(--yel)}
+.side .who{font-size:.95rem}
+.side .who a{font-size:.95rem}
+/* panel: carta del viaje en 4 pasos estáticos (sin scroll secuestrado) */
+.story{height:auto}
+.stick{position:static;height:auto;display:block;overflow:visible}
+.stick>div{display:block}
+.stage2,.st-bar{display:none}
+.st-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:1rem;margin-top:1.2rem;counter-reset:s}
+.st-list li,.st-list li.active{display:block;animation:none;background:var(--paper);border:1.5px solid var(--navy);border-radius:14px;padding:1.1rem 1.2rem;font-size:1.02rem;color:var(--grey);line-height:1.45}
+.st-list b{font-size:1.45rem;margin-bottom:.35rem}
+.story .disp.h2{font-size:clamp(1.9rem,3.4vw,2.6rem)}
+/* retos / progreso */
+.prog{border-width:1.5px;height:12px}.prog>div{transition:width .4s var(--ease-out)}
+.checks input{transition:transform .14s var(--ease-out)}.checks input:active{transform:scale(.9)}
+.q button.o{border-width:1.5px;border-radius:12px}
+/* campos */
+.inp{border-width:1.5px;border-radius:10px;transition:border-color .18s var(--ease-out),box-shadow .18s var(--ease-out)}
+.inp:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 4px rgba(29,63,174,.18)}
+.inp[aria-invalid="true"]{border-color:#7A1A10;box-shadow:0 0 0 4px rgba(229,57,43,.14)}
+.bad,.ok{border-width:1.5px;border-radius:12px;font-weight:600}
+.bad[hidden],.ok[hidden]{display:none}
+.bad:not([hidden]){animation:fadeup .22s var(--ease-out) both}
+/* vista */
+.view:not([hidden]){animation:rise .28s var(--ease-out) both}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes fadeup{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.view .grid>*{animation:rise .32s var(--ease-out) both}
+.view .grid>*:nth-child(2){animation-delay:40ms}.view .grid>*:nth-child(3){animation-delay:80ms}.view .grid>*:nth-child(4){animation-delay:110ms}.view .grid>*:nth-child(n+5){animation-delay:140ms}
+.toast{border-radius:12px;box-shadow:0 14px 30px -12px rgba(16,31,92,.6);animation:fadeup .22s var(--ease-out) both}
+.side{transition:transform .26s var(--ease-out)}
+/* acceso: carta con sello */
+.acc-l{background:var(--blue);position:relative;overflow:hidden}
+.acc-l::before{content:"";position:absolute;right:-12%;bottom:-8%;width:68%;aspect-ratio:.8;border-radius:999px 999px 0 0;background:rgba(187,211,245,.16);pointer-events:none}
+.acc-l::after{content:"";position:absolute;right:2%;bottom:-8%;width:46%;aspect-ratio:.8;border-radius:999px 999px 0 0;border:2px solid rgba(255,255,255,.28);border-bottom:0;pointer-events:none}
+.acc-l>*{position:relative;z-index:1}
+.acc-l .h1{font-size:clamp(2.8rem,5.4vw,4.6rem);letter-spacing:-.01em}
+.acc-r{align-items:center}
+.acc-r>*{width:100%;max-width:34rem}
+.acc-r>.stripe{display:none}
+#accf>form{position:relative;background:var(--paper);border:1.5px solid transparent;border-radius:6px;padding:2.2rem 2rem 2rem;
+ background:linear-gradient(var(--paper),var(--paper)) padding-box,repeating-linear-gradient(-45deg,#E5392B 0 14px,#FFFDF7 14px 28px,#1D3FAE 28px 42px,#FFFDF7 42px 56px) border-box;
+ border:8px solid transparent;box-shadow:0 24px 40px -28px rgba(16,31,92,.55)}
+#accf>form .disp.h2{font-size:clamp(2rem,3.4vw,2.6rem)}
+#accf>form .field label{font-size:.85rem;text-transform:uppercase;letter-spacing:.12em;color:var(--navy)}
+#accf .box{border-style:dashed;border-radius:10px;background:var(--cream);font-size:1rem}
+#accf .box p+p{margin-top:.15rem}
+.tabs{background:rgba(16,31,92,.06);border-radius:999px;padding:.3rem;display:inline-flex;gap:.2rem}
+.tabs button{border:0;background:transparent;min-height:2.8rem}
+.tabs button[aria-pressed="true"]{background:var(--navy);color:var(--cream)}
+/* móvil */
+.top{border-bottom:1px solid rgba(255,255,255,.12)}
+@media(max-width:900px){.view header .h1{font-size:clamp(2.3rem,9vw,3rem)}.main{padding-block:1.4rem 3rem}.side{box-shadow:24px 0 60px rgba(0,0,0,.35)}.side nav a[aria-current="page"]::before{left:-.8rem}}
+@media(max-width:560px){#accf>form{padding:1.6rem 1.2rem 1.4rem;border-width:6px}.acc-l{padding-block:2rem}}
+/* contraste alto y movimiento reducido */
+body.hc .big,body.hc .box,body.hc .st-list li{border-width:3px}
+@media (prefers-reduced-motion:reduce){.view:not([hidden]),.view .grid>*,.bad:not([hidden]),.toast{animation:none!important}.big:hover{transform:none}}
+.mq{display:none}
+.big{padding-right:3.4rem}
+.tabs{flex-wrap:nowrap;width:100%;max-width:22rem}.tabs button{flex:1;padding:0 .8rem;font-size:.9rem}
+@media(max-width:900px){.side{box-shadow:none}.side.open{box-shadow:24px 0 60px rgba(0,0,0,.35)}}
+
+/* inicio: espacio privado editorial */
+.welcome .h1{font-size:clamp(2.8rem,6vw,5rem)}
+.member{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1rem;margin-top:1.1rem;font-size:1.05rem}
+.member a{color:var(--blue);font-weight:600;margin-left:auto;text-underline-offset:3px}
+.seal{display:inline-grid;place-items:center;width:2.6rem;height:2.6rem;border-radius:50%;background:var(--paper);border:1.5px solid var(--navy)}
+.state{font-family:var(--fu);font-weight:700;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;background:#DCEFD9;color:#17421A;padding:.15rem .6rem;border-radius:99px}
+.feature{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:2rem;align-items:center;background:var(--navy);color:var(--cream);border-radius:18px;padding:clamp(1.6rem,4vw,3rem);position:relative;overflow:hidden}
+.feature .eyebrow{color:var(--yel)}.feature .disp{color:var(--cream);font-size:clamp(2.2rem,4.4vw,3.4rem);margin:.5rem 0 .8rem}.feature .muted{color:#C9D3F3;margin-bottom:1.4rem;max-width:30em}
+.feature .btn-p{background:var(--yel);border-color:var(--yel);color:var(--navy)}
+.env{position:relative;aspect-ratio:1.5/1;background:repeating-linear-gradient(-45deg,#E5392B 0 10px,#FFFDF7 10px 20px,#1D3FAE 20px 30px,#FFFDF7 30px 40px);padding:3%;transform:rotate(-3deg);box-shadow:0 24px 40px -20px rgba(0,0,0,.6);transition:transform .35s var(--ease-out)}
+.env-in{background:var(--paper);height:100%;padding:12% 10%}.env-in i{display:block;height:3px;background:var(--line);margin-bottom:8%;width:62%}.env-in i:nth-child(2){width:48%}.env-in i:nth-child(3){width:55%}
+.env-st{position:absolute;right:8%;top:10%;width:16%;background:var(--paper);padding:4px;border:3px dotted var(--cream)}
+@media (hover:hover) and (pointer:fine){.feature:hover .env{transform:rotate(-1deg) translateY(-4px)}}
+.quick-list{list-style:none;margin-top:.4rem;border-top:1.5px solid var(--navy)}
+.quick-list a{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;flex-wrap:wrap;padding:1.05rem .2rem;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink);transition:padding .2s var(--ease-out),background-color .2s var(--ease-out)}
+.quick-list b{font-family:var(--fd);font-weight:400;font-size:1.6rem;color:var(--navy)}.quick-list span{color:var(--grey)}
+@media (hover:hover) and (pointer:fine){.quick-list a:hover{padding-left:1rem;background:rgba(187,211,245,.35)}}
+.quick-list a:active{transform:scale(.99)}
+.twocol{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:2.4rem}
+.news{list-style:none;display:flex;flex-direction:column;margin-top:.6rem}.news li{display:flex;flex-direction:column;gap:.25rem;align-items:flex-start;padding:1rem 0;border-top:1px dashed var(--line)}.news b{font-size:1.15rem;color:var(--navy)}
+.pull{margin:.6rem 0 0;padding:1.4rem 0 0 1.4rem;border-left:4px solid var(--red)}.pull .disp{font-size:clamp(1.9rem,3.2vw,2.5rem)}.pull footer{margin-top:.8rem}.pull a{color:var(--blue);font-weight:600}
+.important{border-top:1.5px solid var(--navy);padding-top:1rem;color:var(--grey);font-size:1rem}.important b{color:var(--navy)}
+/* membresía */
+.card-m{background:var(--navy);color:var(--cream);border-radius:18px;padding:1.6rem 1.8rem 1.8rem;max-width:30rem;aspect-ratio:1.6/1;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 24px 40px -24px rgba(16,31,92,.7);position:relative;overflow:hidden}
+.card-m::after{content:"";position:absolute;inset:auto 0 0 0;height:8px;background:repeating-linear-gradient(-45deg,#E5392B 0 14px,#FFFDF7 14px 28px,#1D3FAE 28px 42px,#FFFDF7 42px 56px)}
+.card-m .cm-top{display:flex;align-items:center;gap:.8rem}.card-m .eyebrow{color:var(--yel)}.card-m .state{margin-left:auto}
+.card-m .disp{color:var(--cream);font-size:clamp(2rem,4vw,2.8rem)}.cm-plan{font-family:var(--fu);letter-spacing:.14em;text-transform:uppercase;font-size:.85rem;color:#C9D3F3;margin-bottom:.4rem}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:0 2rem;margin:0}.facts div{padding:1rem 0;border-top:1px solid var(--line)}
+.facts dt{font-family:var(--fu);font-weight:600;font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;color:var(--blue)}.facts dd{margin:.25rem 0 0;font-family:var(--fd);font-size:1.7rem;color:var(--navy);line-height:1.15}.facts dd .muted{font-family:var(--fb);font-size:.95rem}
+.incl{list-style:none;margin-top:.6rem}.incl li{padding:.7rem 0 .7rem 1.8rem;border-top:1px dashed var(--line);position:relative}.incl li::before{content:"";position:absolute;left:.2rem;top:1.15rem;width:.7rem;height:.7rem;border-radius:50%;background:var(--yel);border:1.5px solid var(--navy)}
+@media(max-width:760px){.feature{grid-template-columns:1fr}.env{max-width:16rem}.member a{margin-left:0}}
+@media (prefers-reduced-motion:reduce){.env,.quick-list a{transition:none!important}}
+
+.empty{color:var(--grey);margin-top:.6rem;padding:1rem 0;border-top:1px dashed var(--line);font-size:1.05rem}
+.bens{list-style:none;display:flex;flex-direction:column}
+.ben{display:grid;grid-template-columns:3.2rem minmax(0,1fr);gap:1rem;padding:1.8rem 0;border-top:1.5px solid var(--navy)}
+.ben .num{font-family:var(--fd);font-size:2.6rem;line-height:1;color:var(--red)}
+.ben .bh{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem 1rem}.ben .bh .disp{font-size:clamp(1.8rem,3.4vw,2.5rem)}
+.ben .lead{margin:.5rem 0 1rem;max-width:36em}
+.ben dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:1rem 1.6rem;margin:0}
+.ben dt{font-family:var(--fu);font-weight:600;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--blue)}.ben dd{margin:.2rem 0 0;color:var(--ink);font-size:1.02rem}
+.ben.off{opacity:.62}.tag-off{background:var(--line)}
+.empty-state{border:1.5px dashed var(--navy);border-radius:14px;padding:clamp(1.5rem,4vw,2.6rem);display:flex;flex-direction:column;gap:.6rem;max-width:42rem}
+.ficha{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:0 1.5rem;margin-top:.6rem;opacity:.55}.ficha div{padding:.9rem 0;border-top:1px dashed var(--navy)}.ficha dt{font-family:var(--fu);font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--blue)}.ficha dd{margin:.2rem 0 0;font-family:var(--fd);font-size:1.4rem;color:var(--navy)}
+@media(max-width:560px){.ben{grid-template-columns:1fr;gap:.3rem}}
+
+/* ===== color y vida (como la web pública) ===== */
+.view{--acc:var(--sky);--ink2:var(--navy)}
+.view[data-acc=blue]{--acc:var(--blue);--ink2:#fff}.view[data-acc=yel]{--acc:var(--yel);--ink2:var(--navy)}.view[data-acc=pink]{--acc:var(--pink);--ink2:var(--navy)}.view[data-acc=navy]{--acc:var(--navy);--ink2:var(--cream)}
+.view>header:first-of-type,.view>header.welcome{position:relative;background:var(--acc);color:var(--ink2);border-radius:20px;padding:clamp(1.4rem,3.5vw,2.4rem);overflow:hidden;isolation:isolate}
+.view>header::before{content:"";position:absolute;right:-3%;top:18%;width:min(34%,15rem);aspect-ratio:.8;border-radius:999px 999px 0 0;background:rgba(255,255,255,.35);z-index:-1}
+.view>header::after{content:"";position:absolute;right:3%;top:28%;width:min(24%,10.5rem);aspect-ratio:.8;border-radius:999px 999px 0 0;border:2.5px solid rgba(16,31,92,.45);border-bottom:0;z-index:-1}
+.view[data-acc=blue]>header::after,.view[data-acc=navy]>header::after{border-color:rgba(255,255,255,.5)}
+.view>header .h1,.view>header .eyebrow,.view>header .muted,.view>header .member,.view>header .member b{color:var(--ink2)}
+.view>header .eyebrow::after{display:none}
+.view>header .member a{color:var(--ink2)}
+.view>header p.muted{opacity:.9}
+.welcome .seal{background:var(--paper)}
+/* tarjetas de color */
+.grid>.big:nth-child(4n+1){background:var(--sky)}.grid>.big:nth-child(4n+2){background:var(--pink)}.grid>.big:nth-child(4n+3){background:var(--yel)}.grid>.big:nth-child(4n+4){background:#CFE3C6}
+.big .tag{background:var(--paper)}
+@media (hover:hover) and (pointer:fine){.grid>.big:hover{background:var(--paper)}.big:hover{transform:translateY(-4px) rotate(-.6deg)}.grid>.big:nth-child(even):hover{transform:translateY(-4px) rotate(.6deg)}}
+.box{border-top:6px solid var(--acc);border-top-color:var(--acc)}
+.view[data-acc=navy] .box{border-top-color:var(--red)}
+.item .tag,.tag{background:var(--yel)}
+.ben .num{color:var(--blue)}.ben:nth-child(2) .num{color:var(--red)}.ben:nth-child(3) .num{color:#C9930A}.ben:nth-child(4) .num{color:#D9798C}
+.card-m{background:var(--blue)}
+/* sidebar con puntos de color */
+.side nav a::before{content:"";width:.55rem;height:.55rem;border-radius:50%;background:var(--dot,var(--sky));flex:none;margin-right:.7rem;transition:transform .2s var(--ease-out)}
+.side nav li{display:block}.side nav a{justify-content:flex-start}.side nav a .badge{margin-left:auto}
+.side nav a[data-c=espacio]{--dot:var(--sky)}.side nav a[data-c=revista]{--dot:#6F8FE8}.side nav a[data-c=beneficios]{--dot:var(--yel)}.side nav a[data-c=actividades]{--dot:var(--pink)}.side nav a[data-c=buzon]{--dot:var(--sky)}.side nav a[data-c=generaciones]{--dot:var(--pink)}.side nav a[data-c=juegos]{--dot:var(--yel)}.side nav a[data-c=familia]{--dot:var(--sky)}.side nav a[data-c=album]{--dot:var(--pink)}.side nav a[data-c=suscripciones]{--dot:var(--red)}.side nav a[data-c=perfil]{--dot:var(--sky)}.side nav a[data-c=ayuda]{--dot:var(--yel)}
+.side nav a[aria-current="page"]::before{display:none}
+.side nav a[aria-current="page"]{padding-left:.9rem}
+@media (hover:hover) and (pointer:fine){.side nav a:hover::before{transform:scale(1.6)}}
+/* inicio: sobre interactivo */
+.feature{background:var(--blue)}
+.feature .eyebrow{color:var(--yel)}
+button.env{all:unset;box-sizing:border-box;cursor:pointer;position:relative;display:block;aspect-ratio:1.5/1;width:100%;max-width:26rem;justify-self:center;background:repeating-linear-gradient(-45deg,#E5392B 0 10px,#FFFDF7 10px 20px,#1D3FAE 20px 30px,#FFFDF7 30px 40px);padding:3%;transform:rotate(-3deg);box-shadow:0 24px 40px -20px rgba(0,0,0,.6);transition:transform .3s var(--ease-out)}
+button.env:focus-visible{outline:3px solid var(--yel);outline-offset:6px}
+button.env::before{content:"";position:absolute;inset:3%;background:var(--paper)}
+button.env .flap{position:absolute;left:3%;right:3%;top:3%;height:52%;background:var(--sky);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .35s var(--ease-out);z-index:3}
+button.env .lt{position:absolute;left:9%;right:9%;top:30%;bottom:8%;background:#fff;padding:.8rem .9rem;font-size:.85rem;line-height:1.35;color:var(--ink)!important;transition:transform .4s var(--ease-out);z-index:2;display:flex;flex-direction:column;gap:.3rem;overflow:hidden;box-shadow:0 2px 6px rgba(0,0,0,.12)}
+button.env .lt span{color:var(--ink)}button.env .lt b{font-family:var(--fd);font-weight:400;font-size:1.15rem;color:var(--navy)}
+button.env.open{transform:rotate(-1deg)}button.env.open .flap{transform:rotateX(180deg)}button.env.open .lt{transform:translateY(-8%)}
+button.env .env-st{z-index:4}
+@media (hover:hover) and (pointer:fine){button.env:hover{transform:rotate(-1.5deg) translateY(-4px)}}
+button.env:active{transform:rotate(-3deg) scale(.98)}
+/* accesos rápidos en color */
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:1rem;margin-top:.6rem}
+.tile{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;gap:.2rem;min-height:12rem;padding:1.3rem;border-radius:18px;text-decoration:none;color:var(--navy);transition:transform .18s var(--ease-out),box-shadow .2s var(--ease-out)}
+.tile b{font-family:var(--fd);font-weight:400;font-size:1.7rem;line-height:1.1;position:relative}.tile>span:last-child{position:relative;font-weight:500}
+.t1{background:var(--sky)}.t2{background:var(--yel)}.t3{background:var(--pink)}.t4{background:var(--blue);color:#fff}.t4 b{color:#fff}
+.tile .arch{position:absolute;right:1rem;top:1rem;width:5.2rem;aspect-ratio:.8;border-radius:999px 999px 0 0;background:rgba(255,255,255,.5);transition:transform .3s var(--ease-out)}
+.tile .arch::after{content:"";position:absolute;inset:.5rem .5rem 0;border-radius:999px 999px 0 0;border:2px solid var(--navy);border-bottom:0}
+.t4 .arch{background:rgba(255,255,255,.18)}.t4 .arch::after{border-color:#fff}
+.ring{position:absolute;right:1rem;top:1rem;width:4.6rem;height:4.6rem;border-radius:50%;background:conic-gradient(var(--navy) calc(var(--p)*1%),rgba(255,255,255,.55) 0);display:grid;place-items:center}
+.ring i{font-style:normal;font-weight:700;font-family:var(--fu);width:3.4rem;height:3.4rem;border-radius:50%;background:var(--yel);display:grid;place-items:center;font-size:.95rem}
+@media (hover:hover) and (pointer:fine){.tile:hover{transform:translateY(-5px) rotate(-.8deg);box-shadow:0 18px 30px -18px rgba(16,31,92,.6)}.tile:hover .arch{transform:translateY(-4px) scale(1.06)}}
+.tile:active{transform:scale(.97)}
+.news li:nth-child(1) .tag{background:var(--sky)}.news li:nth-child(2) .tag{background:var(--pink)}
+.pull{border-left-color:var(--yel)}
+.important{background:var(--pink);border:0;border-radius:14px;padding:1rem 1.3rem;color:var(--navy)}
+.facts div{border-top-color:var(--navy)}
+.empty-state{background:var(--paper);border-color:var(--pink)}
+.state{background:var(--yel);color:var(--navy)}
+.view .grid>.big:nth-child(n){animation-name:pop}
+@keyframes pop{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:none}}
+.chk input:checked+span,.checks input:checked~span{text-decoration:line-through;text-decoration-color:var(--red)}
+@media (prefers-reduced-motion:reduce){button.env,button.env *,.tile,.tile .arch{transition:none!important}}
+body.hc .tile,body.hc .view>header{background:var(--paper)!important;color:var(--navy)!important;border:3px solid var(--navy)}
+.grid>.box{border-top-width:1.5px}.grid>.box:nth-child(5n+1){background:var(--sky)}.grid>.box:nth-child(5n+2){background:var(--pink)}.grid>.box:nth-child(5n+3){background:var(--yel)}.grid>.box:nth-child(5n+4){background:#CFE3C6}.grid>.box:nth-child(5n+5){background:#E3D4F2}
+@media (hover:hover) and (pointer:fine){.grid>.box{transition:transform .18s var(--ease-out)}.grid>.box:hover{transform:translateY(-4px)}}
+
+/* juegos */
+.sr{position:absolute;left:-999px}
+.gstate{align-self:flex-start;font-family:var(--fu);font-weight:700;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;background:rgba(255,255,255,.65);color:var(--navy);padding:.15rem .6rem;border-radius:99px;margin-top:.4rem;position:relative}
+.game{border-top-width:6px}
+.enig{font-size:clamp(1.8rem,3.6vw,2.6rem)}
+.hints{list-style:none;display:flex;flex-direction:column;gap:.4rem;counter-reset:h}.hints li{counter-increment:h;background:var(--yel);padding:.5rem .9rem;border-radius:10px;font-weight:600;animation:rise .25s var(--ease-out) both}.hints li::before{content:"Pista " counter(h) ": ";font-family:var(--fu);text-transform:uppercase;font-size:.78rem;letter-spacing:.12em}
+.okm{color:#17421A}
+.shake{animation:shake .3s var(--ease-out)}@keyframes shake{20%{transform:translateX(-6px)}50%{transform:translateX(5px)}80%{transform:translateX(-3px)}}
+.dif{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:1rem;margin:1rem 0}
+.dif figure{margin:0}.dif svg{width:100%;height:auto;display:block;border-radius:12px;border:2px solid var(--navy)}.dif figcaption{font-size:.9rem;color:var(--grey);margin-top:.3rem}
+.dif .hit svg{cursor:crosshair}
+.ring2{animation:ringin .3s var(--ease-out) both}.ring2.pulse{stroke:#F7C531;animation:pulse 1.6s ease-in-out}
+@keyframes ringin{from{opacity:0;transform:scale(1.4);transform-origin:center;transform-box:fill-box}to{opacity:1;transform:none;transform-box:fill-box;transform-origin:center}}
+@keyframes pulse{0%,100%{opacity:0}30%,70%{opacity:1}}
+.sd-wrap{display:grid;grid-template-columns:minmax(0,34rem) auto;gap:1.2rem;align-items:start;margin-top:1rem}
+.sd{display:grid;grid-template-columns:repeat(9,1fr);border:3px solid var(--navy);border-radius:8px;overflow:hidden;background:var(--paper);aspect-ratio:1}
+.sc{all:unset;box-sizing:border-box;display:grid;place-items:center;cursor:pointer;font-family:var(--fu);font-weight:600;font-size:clamp(1rem,3.4vw,1.7rem);color:var(--blue);border:1px solid var(--line);transition:background-color .12s var(--ease-out)}
+.sc.fix{color:var(--navy);font-weight:700;background:rgba(16,31,92,.05)}.sc.rb{border-right:3px solid var(--navy)}.sc.bb{border-bottom:3px solid var(--navy)}
+.sc.rel{background:rgba(187,211,245,.55)}.sc.same{background:rgba(247,197,49,.6)}.sc.sel{background:var(--yel)}.sc.bad{color:#B3261E;background:rgba(229,57,43,.18)}
+.sc:focus-visible{outline:3px solid var(--red);outline-offset:-3px}
+.pad9{display:grid;grid-template-columns:repeat(3,3.6rem);gap:.4rem}.pad9 button{min-height:3.6rem;border:1.5px solid var(--navy);background:var(--paper);border-radius:12px;font-family:var(--fu);font-weight:700;font-size:1.4rem;cursor:pointer;transition:transform .16s var(--ease-out),background-color .15s}
+.pad9 button:active{transform:scale(.94)}@media (hover:hover) and (pointer:fine){.pad9 button:hover{background:var(--sky)}}
+@media(max-width:720px){.sd-wrap{grid-template-columns:1fr}.pad9{grid-template-columns:repeat(5,1fr);max-width:34rem}.pad9 button{min-height:3.2rem}}
+.cw-wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:1.4rem;align-items:start}
+.cw{display:grid;grid-template-columns:repeat(var(--cols),1fr);gap:2px;aspect-ratio:1;max-width:40rem}
+.cwb{background:transparent}
+.cwc{all:unset;box-sizing:border-box;position:relative;display:grid;place-items:center;background:var(--paper);border:1.5px solid var(--navy);cursor:pointer;font-family:var(--fu);font-weight:700;font-size:clamp(.8rem,2.6vw,1.4rem);color:var(--navy);text-transform:uppercase}
+.cwc i{position:absolute;left:2px;top:0;font-style:normal;font-size:.55em;font-weight:600;color:var(--blue)}
+.cwc.rel{background:var(--sky)}.cwc.sel{background:var(--yel)}.cwc.bad{color:#B3261E;background:#FCE3DF}
+.cwc:focus-visible{outline:3px solid var(--red);outline-offset:-3px}
+.clues ol{list-style:none;display:flex;flex-direction:column;gap:.3rem;margin-top:.4rem;font-size:1rem}.clues li{padding:.35rem .5rem;border-radius:8px;cursor:pointer;transition:background-color .15s}.clues li.on{background:var(--yel)}.clues li:hover{background:var(--sky)}
+@media(max-width:820px){.cw-wrap{grid-template-columns:1fr}}
+.pairs{display:grid;grid-template-columns:repeat(4,1fr);gap:.7rem;margin:1rem 0;max-width:34rem}
+.pc{all:unset;cursor:pointer;aspect-ratio:1;perspective:600px;display:block}.pc:focus-visible{outline:3px solid var(--red);outline-offset:3px;border-radius:12px}
+.pf{position:relative;display:block;width:100%;height:100%;transform-style:preserve-3d;transition:transform .35s var(--ease-out)}
+.pc.up .pf,.pc.done .pf{transform:rotateY(180deg)}
+.pf .back,.pf .front{position:absolute;inset:0;border-radius:12px;backface-visibility:hidden;display:grid;place-items:center;border:1.5px solid var(--navy)}
+.pf .back{background:repeating-linear-gradient(-45deg,#E5392B 0 8px,#FFFDF7 8px 16px,#1D3FAE 16px 24px,#FFFDF7 24px 32px)}
+.pf .front{background:var(--paper);transform:rotateY(180deg)}.pf .front svg{width:70%;height:70%}
+.pc.done .front{background:#DCEFD9}
+.pc:active .pf{scale:.96}
+.winfx{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;gap:1rem;background:rgba(16,31,92,.55);z-index:120;color:#fff;font-family:var(--fd);font-size:2.4rem;text-align:center;animation:fadeup .25s var(--ease-out) both;transition:opacity .35s}
+.winfx.out{opacity:0}.seal-big{width:6rem;height:6rem;border-radius:50%;background:var(--yel);display:grid;place-items:center;animation:stampin .5s var(--ease-out) both}
+@keyframes stampin{from{transform:scale(1.6) rotate(-14deg);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.pf,.hints li,.ring2,.winfx,.seal-big,.shake{animation:none!important;transition:none!important}}
+.tile .arch{width:3.4rem}.tile .arch::after{inset:.4rem .4rem 0}.tile{min-height:13rem}.tile>span:not(.arch):not(.ring):not(.gstate){padding-right:.2rem}
+
+/* entre generaciones */
+.gen-today{background:var(--c,var(--yel));border-radius:20px;padding:clamp(1.4rem,3.5vw,2.4rem);display:flex;flex-direction:column;gap:.7rem;align-items:flex-start;position:relative;overflow:hidden}
+.gen-today::after{content:"";position:absolute;right:-2rem;bottom:-3rem;width:12rem;aspect-ratio:.8;border-radius:999px 999px 0 0;background:rgba(255,255,255,.4)}
+.gen-today .gq{font-family:var(--fd);font-size:clamp(1.6rem,3vw,2.3rem);line-height:1.15;color:var(--navy);max-width:24em;position:relative}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.6rem}
+.chip{border:1.5px solid var(--navy);background:var(--paper);border-radius:999px;min-height:2.8rem;padding:0 1.1rem;font-family:var(--fu);font-weight:600;cursor:pointer;transition:transform .16s var(--ease-out),background-color .15s,color .15s}
+.chip[aria-pressed="true"]{background:var(--navy);color:var(--cream)}.chip:active{transform:scale(.96)}
+.gexp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:.8rem;margin-top:.6rem}
+.exp{all:unset;box-sizing:border-box;cursor:pointer;background:var(--c);border:2px solid transparent;border-radius:16px;padding:1rem 1.1rem;display:flex;flex-direction:column;gap:.3rem;min-height:9rem;transition:transform .18s var(--ease-out),border-color .15s,box-shadow .2s}
+.exp .n{font-family:var(--fd);font-size:1.6rem;color:var(--navy)}.exp b{font-family:var(--fd);font-weight:400;font-size:1.45rem;line-height:1.1;color:var(--navy)}.exp span:last-child{font-size:.95rem;color:var(--navy)}
+.exp[aria-checked="true"]{border-color:var(--navy);box-shadow:0 10px 22px -14px rgba(16,31,92,.6);transform:translateY(-3px)}
+.exp:focus-visible{outline:3px solid var(--red);outline-offset:3px}.exp:active{transform:scale(.97)}
+@media (hover:hover) and (pointer:fine){.exp:hover{transform:translateY(-3px)}}
+.gdet{margin-top:1rem;background:var(--paper);border:1.5px solid var(--navy);border-left:8px solid var(--c);border-radius:14px;padding:1.3rem 1.5rem;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:1.4rem}
+.gd-top h3{font-size:2rem;margin-bottom:.6rem}.gmeta{list-style:none;display:flex;flex-direction:column;gap:.4rem;font-size:1rem}.gmeta b{display:block;font-family:var(--fu);font-size:.75rem;letter-spacing:.16em;text-transform:uppercase;color:var(--blue)}
+.gsteps{counter-reset:s;list-style:none;display:flex;flex-direction:column;gap:.6rem}.gsteps li{counter-increment:s;display:flex;gap:.8rem;align-items:flex-start}.gsteps li::before{content:counter(s);flex:none;width:1.9rem;height:1.9rem;border-radius:50%;background:var(--c);display:grid;place-items:center;font-family:var(--fu);font-weight:700;font-size:.9rem;color:var(--navy);border:1.5px solid var(--navy)}
+@media(max-width:760px){.gdet{grid-template-columns:1fr}}
+.gtable{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:1.4rem;margin-top:.6rem;align-items:start}
+@media(max-width:820px){.gtable{grid-template-columns:1fr}}
+.gcard-wrap{perspective:900px}
+.gcard{min-height:16rem;background:var(--c,var(--paper));border:2px solid var(--navy);border-radius:20px;padding:clamp(1.4rem,3vw,2.2rem);display:flex;flex-direction:column;justify-content:center;gap:.8rem;position:relative;background-image:linear-gradient(var(--c,var(--paper)),var(--c,var(--paper)))}
+.gcard::before{content:"";position:absolute;inset:.6rem;border:2px dashed rgba(16,31,92,.35);border-radius:14px;pointer-events:none}
+.gcard .q{font-family:var(--fd);font-size:clamp(1.8rem,3.6vw,2.6rem);line-height:1.12;color:var(--navy)}
+.gcard.flipin{animation:flipin .45s var(--ease-out) both}
+@keyframes flipin{from{opacity:0;transform:rotateY(-80deg) translateY(10px)}to{opacity:1;transform:none}}
+.gctl{display:flex;flex-direction:column;gap:1rem}.turn{font-size:1.15rem}
+.timer{display:flex;align-items:center;gap:1rem}.timer .ring{width:4.6rem;height:4.6rem}.timer .ring i{background:var(--paper);font-size:.9rem}
+.gprog{display:flex;flex-direction:column;margin-top:.4rem}.gp-row{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.7rem .2rem;border-bottom:1px dashed var(--line)}.gp-row>span:first-child{font-family:var(--fd);font-size:1.4rem;color:var(--navy);padding-left:.8rem;border-left:6px solid var(--c)}.stars{color:#C9930A;letter-spacing:.1em;font-size:1.2rem}
+.gtot{margin-top:1rem}
+@media (prefers-reduced-motion:reduce){.gcard.flipin,.exp{animation:none!important;transition:none!important}}
+/* sobre: bolsillo delantero */
+button.env{margin-top:3.6rem}
+button.env::after{content:"";position:absolute;inset:3%;background:#F1E8D0;clip-path:polygon(0 0,50% 50%,100% 0,100% 100%,0 100%);z-index:3;pointer-events:none}
+button.env .flap{z-index:4;height:48%;top:3%;background:#CFE0F8}
+button.env .lt{top:5%;bottom:auto;height:72%;opacity:0;transition:transform .45s var(--ease-out),opacity .15s linear .0s}
+button.env.open .lt{opacity:1;transform:translateY(-46%);transition:transform .45s var(--ease-out) .12s,opacity .1s linear .1s}
+button.env.open .flap{z-index:1}
+button.env .env-st{z-index:5}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="lg" viewBox="0 0 44 40"><path d="M2 40V18a9 9 0 0 1 18 0v22z" fill="#1D3FAE"/><path d="M13 40V12a10 10 0 0 1 20 0v28z" fill="#E5392B"/><path d="M26 40V20a8 8 0 0 1 16 0v20z" fill="#F7C531"/></symbol><symbol id="pm" viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="#101F5C" stroke-width="3"/><circle cx="60" cy="60" r="34" fill="none" stroke="#101F5C" stroke-width="2"/><path id="pmp" d="M60 60m-43 0a43 43 0 1 1 86 0a43 43 0 1 1-86 0" fill="none"/><text font-family="Jost,sans-serif" font-size="11" font-weight="700" letter-spacing="3" fill="#101F5C"><textPath href="#pmp">GRANDLY · CORREO · ESPAÑA ·</textPath></text><text x="60" y="64" text-anchor="middle" font-family="Jost,sans-serif" font-size="12" font-weight="700" fill="#101F5C">CLUB</text></symbol></defs></svg>
+<a class="skip" href="#view">Saltar al contenido</a>
+<div id="root"></div>
+<div class="toast" id="toast" role="status" hidden></div>
+<script>
+/* GRANDLY CLUB · área cliente (prototipo). Independiente de la web pública; comparte marca y, en producción, backend/BBDD.
+   AVISO: en esta demo las cuentas viven en el navegador (localStorage). NO es seguridad real: la autenticación real
+   (hash de contraseña con argon2/bcrypt en servidor, sesiones con cookie HttpOnly, permisos por usuario en la BBDD)
+   se conecta al sustituir el objeto API de abajo. */
+(function(){
+var PUBLIC_URL='index.html';
+var $=function(s,r){return(r||document).querySelector(s)};
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){return null}}
+function ss(k,v){try{if(v===undefined)return sessionStorage.getItem(k);if(v===null)sessionStorage.removeItem(k);else sessionStorage.setItem(k,v)}catch(e){return null}}
+function J(s,d){try{var v=JSON.parse(s);return v==null?d:v}catch(e){return d}}
+function toast(t){var e=$('#toast');e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(function(){e.hidden=true},3000)}
+function uid(){return Math.random().toString(36).slice(2,10)}
+
+/* ---------- API simulada (punto de sustitución por el backend real) ---------- */
+function sha(t){if(window.crypto&&crypto.subtle&&window.TextEncoder){return crypto.subtle.digest('SHA-256',new TextEncoder().encode(t)).then(function(b){return Array.prototype.map.call(new Uint8Array(b),function(x){return('0'+x.toString(16)).slice(-2)}).join('')})}
+ var h=0;for(var i=0;i<t.length;i++)h=(h*31+t.charCodeAt(i))|0;return Promise.resolve('x'+h)}
+var INV={'GRANDLY-DEMO-3M':'digital','GRANDLY-DEMO-6M':'fisica','GRANDLY-DEMO-12M':'completa'};
+var PLANS={completa:{n:'Modalidad completa',inc:['Revista física cada mes','Revista digital','Carta del mes','Juegos, retos y álbum familiar']},digital:{n:'Revista digital',inc:['Revista digital','Carta del mes','Juegos, retos y álbum familiar']},fisica:{n:'Revista física',inc:['Revista física cada mes','Carta del mes','Juegos, retos y álbum familiar']}};
+var API={
+ users:function(){return J(ls('gc_users'),[])},
+ saveUsers:function(u){ls('gc_users',JSON.stringify(u))},
+ data:function(id){return J(ls('gc_d_'+id),null)||{read:{},family:[],album:[],retos:{},consent:{priv:true,news:false},sent:[]}},
+ saveData:function(id,d){ls('gc_d_'+id,JSON.stringify(d))},
+ login:function(email,pw){var u=API.users().filter(function(x){return x.email===email.toLowerCase()})[0];
+  return sha((u?u.salt:'x')+pw).then(function(h){return(u&&u.hash===h)?u:null})},
+ register:function(name,email,pw,code){var us=API.users(),pl=INV[code.trim().toUpperCase()];
+  if(!pl)return Promise.resolve({err:'El código de invitación no es válido.'});
+  if(pl!=='digital')return Promise.resolve({err:'Esa modalidad está en construcción y todavía no se puede activar. Prueba con un código de revista digital.'});
+  if(us.some(function(x){return x.email===email.toLowerCase()}))return Promise.resolve({err:'Ya existe una cuenta con ese correo.'});
+  var salt=uid();return sha(salt+pw).then(function(h){var u={id:uid(),name:name,email:email.toLowerCase(),salt:salt,hash:h,plan:pl,since:new Date().toISOString()};us.push(u);API.saveUsers(us);return{u:u}})},
+ reset:function(email,pw){var us=API.users(),u=us.filter(function(x){return x.email===email.toLowerCase()})[0];if(!u)return Promise.resolve(false);
+  var salt=uid();return sha(salt+pw).then(function(h){u.salt=salt;u.hash=h;API.saveUsers(us);return true})}
+};
+function seed(){if(API.users().length)return;var s=uid();
+ Promise.all([sha('s1demo1234'),sha('s2demo1234')]).then(function(h){var a={id:'u_marta',name:'Marta',email:'marta@demo.grandly',salt:'s1',hash:h[0],plan:'completa'},b={id:'u_joaquin',name:'Joaquín',email:'joaquin@demo.grandly',salt:'s2',hash:h[1],plan:'digital'};
+  API.saveUsers([a,b]);
+  var da=API.data(a.id);da.family=[{id:'f1',name:'Lucía',rel:'Nieta'},{id:'f2',name:'Andrés',rel:'Hijo'}];da.album=[{id:'a1',title:'La cocina de mi madre',text:'Olía siempre a pan tostado y a canela.',date:'2026-10-12',img:''}];API.saveData(a.id,da);
+  var db=API.data(b.id);db.family=[{id:'f3',name:'Pablo',rel:'Nieto'}];db.album=[{id:'a2',title:'El primer coche',text:'Un Seat que no arrancaba los lunes.',date:'2026-09-03',img:''}];API.saveData(b.id,db);route()})}
+seed();
+
+/* ---------- sesión ---------- */
+var me=null;
+function getSession(){var s=J(ss('gc_s'),null)||J(ls('gc_s'),null);if(!s)return null;if(s.exp&&s.exp<Date.now()){setSession(null);return null}
+ return API.users().filter(function(u){return u.id===s.id})[0]||null}
+function setSession(u,remember){ss('gc_s',null);ls('gc_s',null);if(!u)return;var s=JSON.stringify({id:u.id,exp:remember?Date.now()+7*864e5:0});if(remember)ls('gc_s',s);else ss('gc_s',s)}
+var fails=0,lockUntil=0;
+
+/* ---------- vista de acceso ---------- */
+function viewAccess(mode){mode=mode||'in';
+ var h='<div class="acc"><div class="acc-l pad"><a class="logo" href="'+PUBLIC_URL+'"><svg width="46" height="42" aria-hidden="true"><use href="#lg"/></svg>GRANDLY</a>'+
+ '<div><p class="eyebrow" style="color:var(--yel)">Club · área cliente</p><h1 class="disp h1" style="margin:.8rem 0 1rem">Tu espacio privado en GRANDLY.</h1><p style="max-width:28em">Tu revista, tu buzón, tu familia y tus recuerdos, en un sitio que solo abres tú.</p></div>'+
+ '<a href="'+PUBLIC_URL+'" style="color:#fff;font-weight:600">← Volver a la web pública de GRANDLY</a></div>'+
+ '<div class="acc-r pad"><div class="stripe" aria-hidden="true"></div><div class="tabs" role="group" aria-label="Acceso"><button data-m="in" aria-pressed="'+(mode==='in')+'">Iniciar sesión</button><button data-m="up" aria-pressed="'+(mode==='up')+'">Crear cuenta</button></div><div id="accf"></div></div></div>';
+ $('#root').innerHTML=h;
+ document.querySelectorAll('.tabs button').forEach(function(b){b.onclick=function(){viewAccess(b.dataset.m)}});
+ var f=$('#accf');
+ if(mode==='in')f.innerHTML='<form id="fin" novalidate style="display:flex;flex-direction:column;gap:1.1rem"><h2 class="disp h2">Bienvenido de nuevo</h2><div class="field"><label for="e">Correo electrónico</label><input class="inp" id="e" type="email" autocomplete="username"></div><div class="field"><label for="p">Contraseña</label><input class="inp" id="p" type="password" autocomplete="current-password"></div><label class="chk"><input type="checkbox" id="rem"><span>Recordar mi sesión en este aparato (7 días)</span></label><p class="bad" id="er" role="alert" hidden></p><button class="btn btn-p" type="submit">Entrar</button><button class="btn btn-sm" type="button" id="fg" style="align-self:flex-start">He olvidado mi contraseña</button>'+
+  '<div class="box"><p class="lbl">Cuentas de demostración (ficticias)</p><p>marta@demo.grandly · demo1234 (modalidad completa)</p><p>joaquin@demo.grandly · demo1234 (revista digital)</p></div></form>';
+ else f.innerHTML='<form id="fup" novalidate style="display:flex;flex-direction:column;gap:1.1rem"><h2 class="disp h2">Crear cuenta</h2><p class="muted">El registro necesita un código de invitación o de suscripción. En la demo vale <b>GRANDLY-DEMO-3M</b> (revista digital). Las modalidades física y completa están en construcción.</p><div class="field"><label for="n">Nombre</label><input class="inp" id="n" autocomplete="given-name"></div><div class="field"><label for="e">Correo electrónico</label><input class="inp" id="e" type="email" autocomplete="email"></div><div class="field"><label for="p">Contraseña (mínimo 8 caracteres)</label><input class="inp" id="p" type="password" autocomplete="new-password"></div><div class="field"><label for="p2">Repite la contraseña</label><input class="inp" id="p2" type="password" autocomplete="new-password"></div><div class="field"><label for="c">Código de invitación</label><input class="inp" id="c" autocomplete="off"></div><label class="chk"><input type="checkbox" id="acc"><span>Acepto las condiciones y la política de privacidad (textos pendientes de redactar).</span></label><p class="note">Demo: no uses datos ni contraseñas reales.</p><p class="bad" id="er" role="alert" hidden></p><button class="btn btn-p" type="submit">Crear mi cuenta</button></form>';
+ function err(t){var e=$('#er');e.textContent=t;e.hidden=false}
+ var fi=$('#fin');if(fi){fi.onsubmit=function(ev){ev.preventDefault();var em=$('#e').value.trim(),pw=$('#p').value;
+  if(Date.now()<lockUntil)return err('Demasiados intentos. Espera unos segundos.');
+  if(!em||!pw)return err('Escribe tu correo y tu contraseña.');
+  API.login(em,pw).then(function(u){if(!u){fails++;if(fails>=5){lockUntil=Date.now()+30000;fails=0}return err('Correo o contraseña incorrectos.')}fails=0;setSession(u,$('#rem').checked);go('espacio')})};
+  $('#fg').onclick=function(){viewReset()}}
+ var fu=$('#fup');if(fu){fu.onsubmit=function(ev){ev.preventDefault();var n=$('#n').value.trim(),em=$('#e').value.trim(),p=$('#p').value;
+  if(!n)return err('Falta tu nombre.');if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em))return err('El correo no parece válido.');
+  if(p.length<8)return err('La contraseña necesita al menos 8 caracteres.');if(p!==$('#p2').value)return err('Las contraseñas no coinciden.');
+  if(!$('#acc').checked)return err('Para crear la cuenta hay que aceptar las condiciones.');
+  API.register(n,em,p,$('#c').value).then(function(r){if(r.err)return err(r.err);setSession(r.u,false);go('espacio')})}}}
+function viewReset(){var f=$('#accf');f.innerHTML='<form id="fr" novalidate style="display:flex;flex-direction:column;gap:1.1rem"><h2 class="disp h2">Recuperar el acceso</h2><p class="muted">En la versión real recibirías un enlace por correo. En esta demo no se envía nada: puedes poner una contraseña nueva aquí mismo.</p><div class="field"><label for="e">Correo de tu cuenta</label><input class="inp" id="e" type="email"></div><div class="field"><label for="p">Contraseña nueva (mínimo 8)</label><input class="inp" id="p" type="password" autocomplete="new-password"></div><p class="bad" id="er" role="alert" hidden></p><div class="row"><button class="btn btn-p" type="submit">Cambiar contraseña</button><button class="btn" type="button" id="bk">Volver</button></div></form>';
+ $('#bk').onclick=function(){viewAccess('in')};$('#fr').onsubmit=function(ev){ev.preventDefault();var e=$('#er');
+  if($('#p').value.length<8){e.textContent='Mínimo 8 caracteres.';e.hidden=false;return}
+  API.reset($('#e').value.trim(),$('#p').value).then(function(ok){if(!ok){e.textContent='No encontramos esa cuenta.';e.hidden=false}else{toast('Contraseña cambiada. Ya puedes entrar.');viewAccess('in')}})}}
+
+/* ---------- datos de contenido ---------- */
+var NAV=[['espacio','Mi espacio'],['revista','Mi revista'],['beneficios','Beneficios del club'],['actividades','Actividades'],['buzon','Mi buzón GRANDLY'],['generaciones','Entre generaciones'],['juegos','Juegos y retos'],['familia','Mi familia'],['album','Mi álbum de recuerdos'],['suscripciones','Mi membresía'],['perfil','Mi perfil'],['ayuda','Ayuda y contacto']];
+var MAG=[['Historias GRANDLY','La carta de los jueves (relato de muestra)','Remedios escribía cada jueves a su hermana, que vivía a cuatrocientos kilómetros. Empezaba siempre igual: «Aquí todo bien, y ahora te cuento». Cuando su nieta le preguntó por qué no usaba el móvil, señaló el buzón de la calle: «Esto tarda tres días, y en tres días me da tiempo a echarte de menos».'],
+['El mundo hoy','Explicado con calma: el código QR','Es un cuadrado de puntos que guarda una dirección de internet. Apunta con la cámara y espera el aviso con la dirección. No te fíes si está pegado sobre otro o llega en un mensaje que no esperabas: un banco nunca te pide claves por mensaje.'],
+['Mentes activas','Reto: la palabra escondida','Con las letras de la palabra CORREOS, ¿cuántas palabras de tres letras o más puedes formar? Apúntalas en una hoja y compáralas con las de un nieto.'],
+['Descubre','Tres curiosidades de la carta','El Penny Black, primer sello adhesivo del mundo, es británico y de 1840. En España los primeros sellos salieron en 1850. El matasellos inutiliza el sello y deja constancia del lugar y la fecha.'],
+['La cocina de casa','Natillas de la abuela','Calienta 1 litro de leche con corteza de limón. Aparta un poco de leche fría y disuelve en ella 1 cucharada de maicena. Bate 4 yemas con 100 g de azúcar, júntalo todo con la leche caliente y remueve a fuego suave hasta que espese. Canela por encima.'],
+['Entre generaciones','Este mes: historias que nos unen','Elegid una pregunta y contestad por turnos sin interrumpir: ¿Cómo era la calle donde creciste? ¿Qué hacías los sábados a los quince años? ¿Qué carta o regalo conservas todavía?'],
+['Tu espacio','Cartas de los lectores','Espacio para vuestras cartas. En la edición real publicaremos las que nos enviéis (con vuestro permiso).'],
+['El reto del mes','Una carta de verdad','Escribe diez líneas a mano a alguien que quieras, cuéntale cómo huele tu casa por la mañana, ponle sello y échala al buzón.']];
+var LET=[{id:'bienvenida',t:'Carta de bienvenida',f:'El equipo de GRANDLY',x:function(u){return 'Querido/a '+u.name+': bienvenido/a al club, y qué buen momento para empezar. Aquí encontrarás cada mes tu revista, una carta y cosas para compartir con los tuyos. Tómatelo con calma: no hay prisa y no hay obligaciones.'}},
+ {id:'ene',t:'Carta de enero',f:'El equipo de GRANDLY',x:function(u){return 'Enero estrena año, '+u.name+'. Este mes te proponemos algo pequeño: elige un propósito sencillo, de los que se cumplen con calma, y cuéntaselo a alguien de la familia.'}}];
+var GEN=[['Enséñame tu mundo','Cada uno enseña al otro algo que le apasiona.',['Enséñame la canción que más has escuchado este mes.','Enséñame cómo se juega a algo que te guste.','Enséñame tu plato favorito.']],
+ ['Al revés también se aprende','Los nietos enseñan a los abuelos y los abuelos a los nietos.',['Abuelos: enseñad a coser un botón.','Nietos: enseñad a mandar un mensaje de voz.','Abuelos: enseñad un juego de cartas.']],
+ ['Historias que nos unen','Preguntas para recuperar recuerdos.',['¿Cómo era la calle donde creciste?','¿Cuál fue tu primer trabajo?','¿Qué comida de tu infancia no has vuelto a encontrar?']],
+ ['Dos generaciones, un reto','Desafíos para resolver en equipo.',['Escribid una historia de seis frases, una cada uno.','Encontrad cinco cosas rojas, cuatro amarillas y tres azules.','Montad un menú con lo que haya en la nevera.']],
+ ['Pregúntale a tu abuelo','Preguntas para conocerse mejor.',['¿Qué querías ser de mayor?','¿Cuál es el mejor consejo que te han dado?','¿De qué te sientes más orgulloso?']]];
+var RETOS=['Escribe a mano una carta o postal.','Haz un pasatiempo de GRANDLY.','Pregunta a alguien joven algo que no sepas.','Camina veinte minutos y cuéntaselo a alguien.','Cuenta un recuerdo de cuando tenías quince años.'];
+var QZ=[['¿Qué planeta está más cerca del Sol?',['Venus','Mercurio','Marte'],1],['¿Cuántos días tiene un año bisiesto?',['365','366','364'],1],['¿Quién escribió «Don Quijote»?',['Cervantes','Lope de Vega','Galdós'],0]];
+
+/* ---------- vistas privadas ---------- */
+var V={};
+function head(eyebrow,t,lead){return '<header><p class="eyebrow">'+eyebrow+'</p><h1 class="disp h1" tabindex="-1" style="margin:.5rem 0 .8rem">'+t+'</h1>'+(lead?'<p class="muted" style="max-width:36em">'+lead+'</p>':'')+'</header>'}
+function persist(d){API.saveData(me.id,d)}
+V.espacio=function(el,d){var unread=LET.filter(function(l){return !d.read[l.id]}).length,pl=PLANS[me.plan],done=RETOS.filter(function(x,i){return d.retos&&d.retos[i]}).length;
+ var hr=new Date().getHours(),sal=hr<7?'Buenas noches':hr<14?'Buenos días':hr<21?'Buenas tardes':'Buenas noches';
+ el.innerHTML='<header class="welcome"><p class="eyebrow">Enero · tu espacio privado</p><h1 class="disp h1" tabindex="-1">'+sal+', '+esc(me.name)+'.</h1>'+
+ '<p class="member"><span class="seal" aria-hidden="true"><svg width="22" height="20"><use href="#lg"/></svg></span><span><b>Socio/a de GRANDLY Club</b> · '+pl.n+' · <span class="state">Activa</span></span><a href="#suscripciones">Ver mi membresía →</a></p></header>'+
+ '<section class="feature" aria-labelledby="ft"><div><p class="eyebrow">'+(unread?unread+(unread>1?' cartas sin leer':' carta sin leer'):'Estás al día')+'</p><h2 class="disp h2" id="ft">Tu carta de enero</h2><p>Pulsa el sobre y échale un vistazo.</p><p class="row" style="margin-top:1.2rem"><a class="btn btn-p" href="#buzon">Abrir mi buzón</a></p></div>'+
+ '<button class="env" id="envb" type="button" aria-expanded="false" aria-label="Abrir el sobre de la carta de enero"><span class="lt"><b>De GRANDLY para ti</b><span>'+esc(LET[1].x(me).slice(0,115))+'…</span></span><span class="flap"></span><svg class="env-st" viewBox="0 0 44 40" aria-hidden="true"><use href="#lg"/></svg></button></section>'+
+ '<section aria-labelledby="qa"><h2 class="eyebrow" id="qa">Accesos rápidos</h2><div class="tiles">'+
+ '<a class="tile t1" href="#revista"><span class="arch"></span><b>La revista del mes</b><span>Ocho secciones para leer a tu ritmo</span></a>'+
+ '<a class="tile t2" href="#juegos"><span class="ring" style="--p:'+Math.round(done/RETOS.length*100)+'"><i>'+done+'/'+RETOS.length+'</i></span><b>Retos de la semana</b><span>'+(done===RETOS.length?'¡Los has hecho todos!':'Te quedan '+(RETOS.length-done))+'</span></a>'+
+ '<a class="tile t3" href="#familia"><span class="arch"></span><b>Mi familia</b><span>'+d.family.length+(d.family.length===1?' persona':' personas')+'</span></a>'+
+ '<a class="tile t4" href="#album"><span class="arch"></span><b>Mi álbum de recuerdos</b><span>'+d.album.length+(d.album.length===1?' recuerdo guardado':' recuerdos guardados')+'</span></a></div></section>'+
+ '<div class="twocol"><section aria-labelledby="nv"><h2 class="eyebrow" id="nv">Novedades del club</h2><ul class="news"><li><span class="tag">Nuevo</span><b>La revista de enero ya está disponible</b><span class="muted">Tema del mes: propósitos con calma. Con relatos, un código QR explicado con calma y más.</span></li><li><span class="tag">Entre generaciones</span><b>Cinco experiencias para compartir</b><span class="muted">Elige una tarjeta y contéstala en voz alta con quien tengas cerca.</span></li></ul></section>'+
+ '<section aria-labelledby="dc"><h2 class="eyebrow" id="dc">Para hacer en familia</h2><blockquote class="pull"><p class="disp">¿Cómo era la calle donde creciste?</p><footer><a href="#generaciones">Ver más ideas →</a></footer></blockquote></section></div>'+
+ '<aside class="important" aria-label="Información importante"><b>Importante.</b> Esta es una demostración: las cuentas viven en este navegador y no hay pagos ni envíos reales todavía.</aside>';
+ var eb=$('#envb');eb.onclick=function(){var o=!eb.classList.contains('open');eb.classList.toggle('open',o);eb.setAttribute('aria-expanded',o)}}
+V.revista=function(el,d){var ok=me.plan!=='fisica';el.innerHTML=head('Edición de enero','Mi revista',ok?'Elige una sección.':'')+
+ (ok?'<div class="grid" id="ml">'+MAG.map(function(m,i){return '<button class="big" data-i="'+i+'" style="text-align:left;cursor:pointer;font:inherit"><span class="tag" style="align-self:flex-start">'+(i+1)+'</span><b>'+m[0]+'</b><span class="muted">'+m[1]+'</span></button>'}).join('')+'</div><article class="box" id="ma" hidden aria-live="polite"></article>'
+ :'<div class="box"><p>Tu modalidad es <b>Revista física</b>: la recibes en papel cada mes. La lectura digital no está incluida en ella.</p><p style="margin-top:1rem"><a class="btn btn-p btn-sm" href="#suscripciones">Ver mi suscripción</a></p></div>');
+ if(ok)$('#ml').onclick=function(e){var b=e.target.closest('button');if(!b)return;var m=MAG[+b.dataset.i],a=$('#ma');a.hidden=false;a.innerHTML='<p class="eyebrow">'+m[0]+'</p><h2 class="disp h2" tabindex="-1" style="margin:.4rem 0 .8rem">'+m[1]+'</h2><p style="max-width:36em">'+m[2]+'</p>';a.scrollIntoView({block:'start'});$('h2',a).focus({preventScroll:true})}}
+V.buzon=function(el,d){var fam=d.family;
+ el.innerHTML=head('Correspondencia','Mi buzón GRANDLY','Las cartas que te llegan y las que escribes.')+
+ '<div class="box"><p class="eyebrow">Recibidas</p><div id="inb"></div></div><div id="open" class="box" hidden></div>'+
+ '<form class="box" id="fw" style="display:flex;flex-direction:column;gap:1rem"><p class="eyebrow">Escribir una carta</p><div class="field"><label for="to">Para</label><select class="inp" id="to">'+(fam.length?fam.map(function(f){return '<option>'+esc(f.name)+' ('+esc(f.rel)+')</option>'}).join(''):'<option value="">Añade primero a alguien en «Mi familia»</option>')+'</select></div><div class="field"><label for="tx">Tu carta</label><textarea class="inp" id="tx" maxlength="1000"></textarea></div><p class="note">Se guarda solo en tu buzón. Todavía no se entrega a nadie.</p><button class="btn btn-p" type="submit" style="align-self:flex-start">Guardar en enviadas</button></form>'+
+ '<div class="box"><p class="eyebrow">Enviadas</p><div id="snt"></div></div>';
+ function draw(){$('#inb').innerHTML=LET.map(function(l){return '<div class="item"><div><b>'+l.t+'</b><br><span class="muted">'+l.f+'</span></div><div class="row">'+(d.read[l.id]?'':'<span class="tag">Nueva</span>')+'<button class="btn btn-sm" data-id="'+l.id+'">Abrir</button></div></div>'}).join('');
+  $('#snt').innerHTML=d.sent.length?d.sent.slice().reverse().map(function(s){return '<div class="item"><div><b>Para '+esc(s.to)+'</b><br><span class="muted">'+esc(s.date)+'</span><p>'+esc(s.text)+'</p></div></div>'}).join(''):'<p class="muted">Aún no has escrito ninguna.</p>'}
+ draw();
+ $('#inb').onclick=function(e){var b=e.target.closest('button');if(!b)return;var l=LET.filter(function(x){return x.id===b.dataset.id})[0];d.read[l.id]=true;persist(d);var o=$('#open');o.hidden=false;o.innerHTML='<h2 class="disp h2" tabindex="-1">'+l.t+'</h2><p style="margin-top:.8rem;max-width:36em"></p>';$('p',o).textContent=l.x(me);o.scrollIntoView({block:'start'});$('h2',o).focus({preventScroll:true});draw();nav()};
+ $('#fw').onsubmit=function(e){e.preventDefault();var t=$('#tx').value.trim(),to=$('#to').value;if(!to||!t){toast('Elige a alguien y escribe tu carta');return}d.sent.push({to:to,text:t,date:new Date().toLocaleDateString('es-ES')});persist(d);$('#tx').value='';draw();toast('Carta guardada en enviadas')}}
+var GX=[['20 min','2 o más personas','Algo que os apasione: una canción, un libro, una receta.',['Sacad una tarjeta y leedla en voz alta.','Uno enseña, el otro escucha sin interrumpir.','Cambiad de turno y preguntad lo que no entendáis.']],
+['15 min','Abuelos y nietos','Un móvil, una baraja o lo que queráis enseñar.',['Sacad una tarjeta: dice quién enseña a quién.','Enseñadlo paso a paso, con paciencia.','El que aprende lo repite para comprobarlo.']],
+['30 min','2 o más personas','Ganas de recordar. Opcional: una foto antigua.',['Sacad una pregunta y contestad por turnos.','Quien escucha puede hacer una sola pregunta.','Guardad el recuerdo en el álbum.']],
+['25 min','Equipos de 2','Papel y boli, o el móvil para las fotos.',['Sacad un reto para el equipo.','Resolvedlo juntos: uno propone y otro revisa.','Contad cómo lo habéis hecho.']],
+['20 min','2 o más personas','Una taza de algo caliente y tiempo.',['Sacad una pregunta para conocer al otro.','Contestad con calma, sin prisa.','Quien pregunta apunta algo que no sabía.']]];
+var GCOL=['#BBD3F5','#F4B9C2','#F7C531','#CFE3C6','#E3D4F2'];
+V.generaciones=function(el,d){var S=gst(d,'gen');S.done=S.done||{};S.last=S.last||{};
+ var sel=new Date().getDate()%GEN.length,deck=[],dp=0,turn=0,players=[],tmr=null,left=60,dur=60,cardQ='',started=false;
+ var people=[me.name].concat(d.family.map(function(f){return f.name}));players=[0];
+ var total=function(){return Object.keys(S.done).reduce(function(a,k){return a+S.done[k]},0)};
+ el.innerHTML=head('Para compartir','Entre generaciones','Elegid una experiencia, sacad una tarjeta y conversad. Todo lo que hagáis queda anotado.')+
+ '<section class="gen-today" id="gt"></section>'+
+ '<section aria-labelledby="g1"><h2 class="eyebrow" id="g1">1 · ¿Quién juega?</h2><div class="chips" id="gp" role="group" aria-label="Participantes"></div><form class="row" id="ga" style="margin-top:.8rem" novalidate><label class="sr" for="gn">Añadir a otra persona</label><input class="inp" id="gn" maxlength="30" placeholder="Otra persona" style="max-width:16rem"><button class="btn btn-sm">Añadir</button></form></section>'+
+ '<section aria-labelledby="g2"><h2 class="eyebrow" id="g2">2 · Elige una experiencia</h2><div class="gexp" id="gx" role="radiogroup" aria-label="Experiencia"></div><div class="gdet" id="gd" aria-live="polite"></div></section>'+
+ '<section aria-labelledby="g3"><h2 class="eyebrow" id="g3">3 · Sacad una tarjeta</h2><div class="gtable"><div class="gcard-wrap"><div class="gcard" id="gc" aria-live="polite"><p class="muted">Pulsa «Sacar tarjeta» para empezar.</p></div></div><div class="gctl"><p class="turn" id="gturn"></p><div class="row"><button class="btn btn-p" id="gdraw">Sacar tarjeta</button><button class="btn btn-sm" id="gdone" disabled>Hecha ✓</button></div><div class="timer"><span class="ring" id="gring" style="--p:0;position:static"><i id="gt2">1:00</i></span><div class="row"><button class="btn btn-sm" id="gts">Empezar</button><button class="btn btn-sm" id="gtd" aria-label="Cambiar la duración">1 min</button></div></div><div class="field" id="gsv" hidden><label for="gnote">Lo que se contó (opcional)</label><textarea class="inp" id="gnote" maxlength="300" style="min-height:5rem"></textarea><button class="btn btn-sm" id="gsave" style="align-self:flex-start">Guardar en mi álbum</button></div></div></div></section>'+
+ '<section aria-labelledby="g4"><h2 class="eyebrow" id="g4">Vuestro progreso</h2><div class="gprog" id="gp2"></div></section>';
+ function drawPeople(){$('#gp').innerHTML=people.map(function(n,i){return '<button class="chip" data-i="'+i+'" aria-pressed="'+(players.indexOf(i)>-1)+'">'+esc(n)+(i===0?' (tú)':'')+'</button>'}).join('')}
+ function drawExp(){$('#gx').innerHTML=GEN.map(function(g,i){return '<button class="exp" role="radio" aria-checked="'+(i===sel)+'" data-i="'+i+'" style="--c:'+GCOL[i]+'"><span class="n">'+(i+1)+'</span><b>'+g[0]+'</b><span>'+g[1]+'</span></button>'}).join('');var g=GEN[sel],x=GX[sel];
+  $('#gd').style.setProperty('--c',GCOL[sel]);$('#gd').innerHTML='<div class="gd-top"><h3 class="disp">'+g[0]+'</h3><ul class="gmeta"><li><b>Duración</b>'+x[0]+'</li><li><b>Quiénes</b>'+x[1]+'</li><li><b>Qué necesitáis</b>'+x[2]+'</li></ul></div><ol class="gsteps">'+x[3].map(function(t){return '<li>'+t+'</li>'}).join('')+'</ol>'}
+ function drawProg(){$('#gp2').innerHTML=GEN.map(function(g,i){var n=S.done[i]||0;return '<div class="gp-row" style="--c:'+GCOL[i]+'"><span>'+g[0]+'</span><span class="stars" aria-label="'+n+' veces">'+(n?'★'.repeat(Math.min(n,5))+(n>5?' +'+(n-5):''):'<i class="muted">Sin hacer</i>')+'</span></div>'}).join('')+'<p class="gtot">Experiencias completadas en total: <b>'+total()+'</b></p>'}
+ function today(){var q=GEN[sel][2][new Date().getDate()%3];$('#gt').style.setProperty('--c',GCOL[sel]);$('#gt').innerHTML='<p class="eyebrow">Hoy os toca</p><h2 class="disp h2">'+GEN[sel][0]+'</h2><p class="gq">«'+q+'»</p><p class="muted">Pulsa «Sacar tarjeta» más abajo para ver más.</p><a class="btn btn-sm" href="#g3" id="gjump">Ir a las tarjetas</a>';$('#gjump').onclick=function(e){e.preventDefault();$('#g3').scrollIntoView({behavior:rmq.matches?'auto':'smooth'})}}
+ function shuffleDeck(){deck=shuf(GEN[sel][2].map(function(_,i){return i}));dp=0}
+ function whoTurn(){var p=players.length?players:[0];return people[p[turn%p.length]]}
+ function drawTurn(){$('#gturn').innerHTML=started?'Turno de <b>'+esc(whoTurn())+'</b>':'Participan: <b>'+esc(players.map(function(i){return people[i]}).join(', ')||people[0])+'</b>'}
+ function draw1(){if(!players.length)players=[0];if(!deck.length||dp>=deck.length)shuffleDeck();var q=GEN[sel][2][deck[dp++]];cardQ=q;if(started)turn++;started=true;var c=$('#gc');c.classList.remove('flipin');void c.offsetWidth;c.style.setProperty('--c',GCOL[sel]);c.innerHTML='<p class="eyebrow">'+GEN[sel][0]+'</p><p class="q">'+q+'</p>';c.classList.add('flipin');$('#gdone').disabled=false;$('#gsv').hidden=false;$('#gnote').value='';drawTurn();left=dur;setTimer(false)}
+ function setTimer(run){clearInterval(tmr);tmr=null;$('#gts').textContent='Empezar';upT();if(run){$('#gts').textContent='Parar';tmr=setInterval(function(){if(!document.body.contains($('#gt2'))){clearInterval(tmr);return}left--;upT();if(left<=0){clearInterval(tmr);tmr=null;$('#gts').textContent='Empezar';toast('¡Se acabó el tiempo!');left=dur;upT()}},1000)}}
+ function upT(){$('#gt2').textContent=Math.floor(left/60)+':'+('0'+left%60).slice(-2);$('#gring').style.setProperty('--p',Math.round((dur-left)/dur*100))}
+ $('#gp').onclick=function(e){var b=e.target.closest('.chip');if(!b)return;var i=+b.dataset.i,k=players.indexOf(i);if(k>-1){if(players.length>1)players.splice(k,1)}else players.push(i);started=false;turn=0;drawPeople();drawTurn()};
+ $('#ga').onsubmit=function(e){e.preventDefault();var n=$('#gn').value.trim();if(!n)return;people.push(n);players.push(people.length-1);$('#gn').value='';drawPeople();drawTurn()};
+ $('#gx').onclick=function(e){var b=e.target.closest('.exp');if(!b)return;sel=+b.dataset.i;deck=[];started=false;drawExp();today();$('#gc').innerHTML='<p class="muted">Pulsa «Sacar tarjeta» para empezar.</p>';$('#gdone').disabled=true;$('#gsv').hidden=true;drawTurn()};
+ $('#gdraw').onclick=draw1;
+ $('#gdone').onclick=function(){S.done[sel]=(S.done[sel]||0)+1;persist(d);drawProg();$('#gdone').disabled=true;toast('¡Anotado! Una experiencia más');win('¡Bien hecho!')};
+ $('#gts').onclick=function(){if(tmr){setTimer(false)}else{left=left>0?left:dur;setTimer(true)}};
+ $('#gtd').onclick=function(){dur=dur===60?120:dur===120?180:60;left=dur;$('#gtd').textContent=dur/60+' min';setTimer(false)};
+ $('#gsave').onclick=function(){var note=$('#gnote').value.trim();d.album.push({id:uid(),title:'Entre generaciones · '+GEN[sel][0],text:'«'+cardQ+'»'+(note?' — '+note:''),date:new Date().toISOString().slice(0,10),img:''});persist(d);toast('Guardado en tu álbum');$('#gsv').hidden=true};
+ drawPeople();drawExp();today();drawProg();drawTurn();upT()}
+V.juegos=function(el,d){var done=0;el.innerHTML=head('A tu ritmo','Juegos y retos','Tus retos de la semana y una partida rápida.')+'<div class="box"><p class="eyebrow">Retos de la semana</p><ul class="checks" id="rt">'+RETOS.map(function(r,i){return '<li><label><input type="checkbox" data-i="'+i+'"'+(d.retos[i]?' checked':'')+'> '+r+'</label></li>'}).join('')+'</ul><div class="prog" style="margin-top:1rem"><div id="pb"></div></div><p id="rm" role="status" style="margin-top:.8rem;font-weight:700"></p></div><div class="box q" id="qz"></div><p><a class="btn btn-sm" href="'+PUBLIC_URL+'#juegos">Más juegos en la web pública</a></p>';
+ function up(){var n=RETOS.filter(function(r,i){return d.retos[i]}).length;$('#pb').style.width=(n/RETOS.length*100)+'%';$('#rm').textContent=n===RETOS.length?'¡Semana completada! Cinco de cinco.':(n?n+' de 5. ¡Buen ritmo!':'')}
+ $('#rt').onchange=function(e){d.retos[e.target.dataset.i]=e.target.checked;persist(d);up()};up();
+ var qi=0,qs=0;function q(){var z=$('#qz');if(qi>=QZ.length){z.innerHTML='<p class="eyebrow">Partida rápida</p><p class="ok" role="status">¡Terminado! '+qs+' de '+QZ.length+'. Lo mejor es jugar.</p><p style="margin-top:1rem"><button class="btn btn-sm" id="qa">Otra vez</button></p>';$('#qa').onclick=function(){qi=0;qs=0;q()};return}
+  var Q=QZ[qi];z.innerHTML='<p class="eyebrow">Partida rápida · '+(qi+1)+' de '+QZ.length+'</p><h2 class="disp h2" style="margin:.4rem 0">'+Q[0]+'</h2>'+Q[1].map(function(o,k){return '<button class="o" data-k="'+k+'">'+o+'</button>'}).join('')+'<p id="qm" role="status" style="margin-top:.8rem;font-weight:700"></p><div id="qn"></div>';
+  z.querySelectorAll('.o').forEach(function(b){b.onclick=function(){var k=+b.dataset.k,bs=z.querySelectorAll('.o');bs.forEach(function(x){x.disabled=true});bs[Q[2]].classList.add('r');if(k===Q[2]){qs++;$('#qm').textContent='¡Correcto!'}else{b.classList.add('w');$('#qm').textContent='Casi. Era «'+Q[1][Q[2]]+'».'}$('#qn').innerHTML='<button class="btn btn-p btn-sm" id="qx" style="margin-top:.8rem">Siguiente</button>';$('#qx').onclick=function(){qi++;q()}}})}
+ q()}
+V.familia=function(el,d){el.innerHTML=head('Los tuyos','Mi familia','Las personas con las que compartes el club. Solo tú ves esta lista.')+'<div class="box"><div id="fl"></div></div><form class="box" id="ff" style="display:flex;flex-direction:column;gap:1rem"><p class="eyebrow">Añadir a alguien</p><div class="field"><label for="fn">Nombre</label><input class="inp" id="fn" maxlength="40"></div><div class="field"><label for="fr">Relación</label><select class="inp" id="fr"><option>Hijo/a</option><option>Nieto/a</option><option>Pareja</option><option>Hermano/a</option><option>Amigo/a</option></select></div><p class="note">Demo: usa nombres ficticios. No se guarda en ningún servidor.</p><button class="btn btn-p" style="align-self:flex-start">Añadir</button></form>';
+ var armed=null;function draw(){$('#fl').innerHTML=d.family.length?d.family.map(function(f){return '<div class="item"><div><b>'+esc(f.name)+'</b> <span class="muted">· '+esc(f.rel)+'</span></div><button class="btn btn-sm btn-d" data-id="'+f.id+'">'+(armed===f.id?'¿Seguro? Pulsa de nuevo':'Quitar')+'</button></div>'}).join(''):'<p class="muted">Todavía no has añadido a nadie.</p>'}
+ draw();$('#fl').onclick=function(e){var b=e.target.closest('button');if(!b)return;if(armed===b.dataset.id){d.family=d.family.filter(function(f){return f.id!==armed});persist(d);armed=null}else armed=b.dataset.id;draw()};
+ $('#ff').onsubmit=function(e){e.preventDefault();var n=$('#fn').value.trim();if(!n){toast('Escribe un nombre');return}d.family.push({id:uid(),name:n,rel:$('#fr').value});persist(d);$('#fn').value='';draw()}}
+V.album=function(el,d){el.innerHTML=head('Memoria','Mi álbum de recuerdos','Guarda recuerdos con una foto. Solo los ves tú.')+'<div class="album" id="al"></div><form class="box" id="fa" style="display:flex;flex-direction:column;gap:1rem"><p class="eyebrow">Nuevo recuerdo</p><div class="field"><label for="at">Título</label><input class="inp" id="at" maxlength="60"></div><div class="field"><label for="ax">Cuéntalo</label><textarea class="inp" id="ax" maxlength="400"></textarea></div><div class="field"><label for="ai">Foto (opcional)</label><input class="inp" id="ai" type="file" accept="image/*"></div><p class="note">Demo: la foto se guarda solo en este navegador. En la versión real irá a un almacenamiento privado y cifrado. No subas fotos reales.</p><button class="btn btn-p" style="align-self:flex-start">Guardar recuerdo</button></form>';
+ var armed=null;function draw(){$('#al').innerHTML=d.album.length?d.album.slice().reverse().map(function(a){return '<figure>'+(a.img?'<img alt="Foto del recuerdo: '+esc(a.title)+'" src="'+a.img+'">':'<div class="ph">Sin foto</div>')+'<figcaption><b>'+esc(a.title)+'</b><br><span class="muted">'+esc(a.date)+'</span><p>'+esc(a.text)+'</p><button class="btn btn-sm btn-d" data-id="'+a.id+'">'+(armed===a.id?'¿Seguro? Pulsa de nuevo':'Quitar')+'</button></figcaption></figure>'}).join(''):'<p class="muted">Tu álbum está vacío. Escribe tu primer recuerdo abajo.</p>'}
+ draw();$('#al').onclick=function(e){var b=e.target.closest('button');if(!b)return;if(armed===b.dataset.id){d.album=d.album.filter(function(a){return a.id!==armed});persist(d);armed=null}else armed=b.dataset.id;draw()};
+ $('#fa').onsubmit=function(e){e.preventDefault();var t=$('#at').value.trim();if(!t){toast('Ponle un título');return}
+  function save(img){d.album.push({id:uid(),title:t,text:$('#ax').value.trim(),date:new Date().toISOString().slice(0,10),img:img||''});try{persist(d);$('#at').value='';$('#ax').value='';$('#ai').value='';draw();toast('Recuerdo guardado')}catch(x){d.album.pop();toast('No cabe: prueba con una foto más pequeña')}}
+  var f=$('#ai').files[0];if(!f)return save('');var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var c=document.createElement('canvas'),s=Math.min(1,480/im.width);c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);save(c.toDataURL('image/jpeg',.7))};im.onerror=function(){toast('No se pudo leer la foto');save('')};im.src=r.result};r.readAsDataURL(f)}}
+V.suscripciones=function(el){var p=PLANS[me.plan],alta=me.since?new Date(me.since).toLocaleDateString('es-ES',{day:'numeric',month:'long',year:'numeric'}):null,paper=me.plan!=='digital';
+ el.innerHTML=head('Tu pertenencia al club','Mi membresía','Tu modalidad, su estado y lo que incluye.')+
+ '<section class="card-m" aria-label="Tarjeta de socio"><div class="cm-top"><span class="seal"><svg width="26" height="24" aria-hidden="true"><use href="#lg"/></svg></span><span class="eyebrow">GRANDLY Club</span><span class="state">Activa</span></div><h2 class="disp">'+esc(me.name)+'</h2><p class="cm-plan">'+p.n+'</p></section>'+
+ '<dl class="facts"><div><dt>Tipo de membresía</dt><dd>'+p.n+'</dd></div><div><dt>Estado</dt><dd>Activa <span class="muted">(demo)</span></dd></div><div><dt>Fecha de alta</dt><dd>'+(alta||'Sin fecha registrada <span class="muted">(cuenta de demostración)</span>')+'</dd></div><div><dt>Precio</dt><dd>Por definir</dd></div></dl>'+
+ '<section><h2 class="eyebrow">Qué incluye</h2><ul class="incl">'+p.inc.map(function(i){return '<li>'+i+'</li>'}).join('')+'</ul>'+(paper?'<p class="note" style="margin-top:1rem">El envío de la revista en papel está en construcción: todavía no se realizan envíos reales.</p>':'')+'</section>'+
+ '<section class="box"><p class="eyebrow">Cambiar de modalidad o regalar</p><p style="margin-top:.4rem">Disponible próximamente. En esta fase no hay pagos ni precios definitivos.</p></section>'}
+var BEN=[
+ ['Revista digital','Tu revista mensual para leer en pantalla, con ocho secciones.','Las ocho secciones de la edición del mes.','Entra en «Mi revista» y elige una sección.','Solo en las modalidades Digital y Completa.',['digital','completa']],
+ ['Revista física','La revista en papel, en tu buzón.','Un ejemplar cada mes.','Se recibe en el domicilio indicado.','En construcción: todavía no se realizan envíos reales.',['fisica','completa']],
+ ['Carta del mes','Una carta escrita para los socios, cada mes.','Una historia, una curiosidad y un reto.','Ábrela en «Mi buzón GRANDLY».','Sin condiciones. Incluida en todas las modalidades.',['digital','fisica','completa']],
+ ['Juegos, retos y álbum familiar','Pasatiempos y retos para hacer solo o en familia, y un álbum donde guardar recuerdos.','Retos semanales, una partida rápida, tu familia y tu álbum.','Entra en «Juegos y retos», «Mi familia» o «Mi álbum de recuerdos».','Tus datos son privados: solo los ves tú.',['digital','fisica','completa']]];
+V.beneficios=function(el){el.innerHTML=head('Ser parte del club','Beneficios del club','Lo que incluye tu modalidad, y cómo llegar a ello.')+
+ '<ol class="bens">'+BEN.map(function(b,i){var on=b[5].indexOf(me.plan)>-1;return '<li class="ben'+(on?'':' off')+'"><span class="num" aria-hidden="true">'+(i+1)+'</span><div><div class="bh"><h2 class="disp">'+b[0]+'</h2><span class="tag'+(on?'':' tag-off')+'">'+(on?'En tu membresía':'No incluido en tu modalidad')+'</span></div><p class="lead">'+b[1]+'</p><dl><div><dt>Qué incluye</dt><dd>'+b[2]+'</dd></div><div><dt>Cómo acceder</dt><dd>'+b[3]+'</dd></div><div><dt>Condiciones</dt><dd>'+b[4]+'</dd></div></dl></div></li>'}).join('')+'</ol>'+
+ '<p class="empty">Cuando GRANDLY defina nuevas ventajas, aparecerán aquí con esta misma ficha.</p>'};
+V.actividades=function(el){el.innerHTML=head('Para vivir el club','Actividades y experiencias','Encuentros, talleres y propuestas del club.')+
+ '<section class="empty-state"><h2 class="disp h2">Aún no hay actividades programadas.</h2><p class="muted">Cuando el club anuncie una, la verás aquí con su descripción, fecha, lugar y cómo participar. Esta demo no permite inscribirse a nada.</p></section>'+
+ '<section aria-label="Cómo será cada ficha"><h2 class="eyebrow">Así se verá cada actividad</h2><div class="ficha" aria-hidden="true"><div><dt>Actividad</dt><dd>Nombre y descripción</dd></div><div><dt>Fecha</dt><dd>Por anunciar</dd></div><div><dt>Lugar</dt><dd>Por anunciar</dd></div><div><dt>Inscripción</dt><dd>No abierta</dd></div></div></section>'+
+ '<p>¿Tienes una idea o quieres saber más? <a href="mailto:grandly@outlook.es?subject=Actividades%20GRANDLY%20Club" style="color:var(--blue);font-weight:600">Escríbenos a grandly@outlook.es</a>.</p>'};
+V.perfil=function(el,d){el.innerHTML=head('Tus datos','Mi perfil')+'<form class="box" id="pf" style="display:flex;flex-direction:column;gap:1rem"><div class="field"><label for="pn">Nombre</label><input class="inp" id="pn" maxlength="40" value="'+esc(me.name)+'"></div><div class="field"><label for="ps">Apellidos (opcional)</label><input class="inp" id="ps" maxlength="60" value="'+esc(me.surname||'')+'"></div><div class="field"><label for="pt">Teléfono de contacto (opcional)</label><input class="inp" id="pt" type="tel" maxlength="20" value="'+esc(me.phone||'')+'"></div><div class="field"><label for="pe">Correo (no se puede cambiar en la demo)</label><input class="inp" id="pe" readonly value="'+esc(me.email)+'"></div><fieldset style="border:0;padding:0;margin:0"><legend class="lbl">Privacidad y consentimiento</legend><label class="chk"><input type="checkbox" id="c1"'+(d.consent.priv?' checked':'')+'><span>Acepto la política de privacidad.</span></label><label class="chk"><input type="checkbox" id="c2"'+(d.consent.news?' checked':'')+'><span>Quiero recibir novedades del club (opcional).</span></label></fieldset><button class="btn btn-p" style="align-self:flex-start">Guardar cambios</button></form>'+
+ '<form class="box" id="pw" style="display:flex;flex-direction:column;gap:1rem"><p class="eyebrow">Cuenta · cambiar contraseña</p><div class="field"><label for="pw0">Contraseña actual</label><input class="inp" id="pw0" type="password" autocomplete="current-password"></div><div class="field"><label for="pw1">Contraseña nueva (mínimo 8)</label><input class="inp" id="pw1" type="password" autocomplete="new-password"></div><p class="bad" id="pwe" role="alert" hidden></p><button class="btn btn-sm" style="align-self:flex-start">Cambiar contraseña</button></form>'+
+ '<div class="box"><p class="eyebrow">Tamaño de letra</p><div class="row" style="margin-top:.6rem"><button class="btn btn-sm" data-s="-1">A−</button><button class="btn btn-sm" data-s="0">A</button><button class="btn btn-sm" data-s="1">A+</button></div></div><div class="row"><button class="btn" id="lo">Cerrar sesión</button><button class="btn btn-d" id="del">Borrar mis datos de la demo</button></div>';
+ $('#pf').onsubmit=function(e){e.preventDefault();var n=$('#pn').value.trim();if(!n){toast('El nombre no puede estar vacío');return}var us=API.users();var sn=$('#ps').value.trim(),ph=$('#pt').value.trim();us.forEach(function(u){if(u.id===me.id){u.name=n;u.surname=sn;u.phone=ph}});API.saveUsers(us);me.name=n;me.surname=sn;me.phone=ph;d.consent={priv:$('#c1').checked,news:$('#c2').checked};persist(d);nav();toast('Cambios guardados')};
+$('#pw').onsubmit=function(e){e.preventDefault();var er=$('#pwe'),a=$('#pw0').value,b=$('#pw1').value;function bad(t){er.textContent=t;er.hidden=false}if(!a)return bad('Escribe tu contraseña actual.');if(b.length<8)return bad('La nueva necesita al menos 8 caracteres.');API.login(me.email,a).then(function(u){if(!u||u.id!==me.id)return bad('La contraseña actual no es correcta.');API.reset(me.email,b).then(function(){er.hidden=true;$('#pw').reset();toast('Contraseña cambiada')})})};
+  el.querySelectorAll('[data-s]').forEach(function(b){b.onclick=function(){fs(+b.dataset.s)}});
+ $('#lo').onclick=logout;var arm=false;$('#del').onclick=function(){if(!arm){arm=true;this.textContent='¿Seguro? Pulsa de nuevo';return}API.saveData(me.id,{read:{},family:[],album:[],retos:{},consent:{priv:true,news:false},sent:[]});toast('Datos borrados');route()}}
+V.ayuda=function(el){el.innerHTML=head('Estamos aquí','Ayuda y contacto')+'<div class="box"><details><summary>¿Cómo cambio el tamaño de la letra?</summary><p>En «Mi perfil» o con los botones A− / A+ de la parte superior.</p></details><details><summary>¿Quién ve mis fotos y mi familia?</summary><p>Solo tú. Cada cuenta tiene su espacio separado.</p></details><details><summary>He olvidado mi contraseña</summary><p>En la pantalla de acceso pulsa «He olvidado mi contraseña».</p></details><details><summary>¿Qué incluye mi membresía y cómo la cambio?</summary><p>Lo ves en «Mi membresía» y «Beneficios del club». El cambio de modalidad aún no está disponible.</p></details><details><summary>¿Cómo se paga?</summary><p>En esta fase no hay pagos ni precios definitivos.</p></details><details><summary>¿Cómo cierro la sesión?</summary><p>Con el botón «Cerrar sesión» del menú. Volverás a la pantalla de acceso.</p></details></div><div class="box"><p class="eyebrow">Escríbenos</p><p style="margin:.4rem 0 1rem"><b>grandly@outlook.es</b></p><div class="row"><a class="btn btn-p btn-sm" href="mailto:grandly@outlook.es?subject=Ayuda%20GRANDLY%20Club">Abrir mi correo</a><button class="btn btn-sm" id="cp">Copiar correo</button></div><p class="muted" style="margin-top:.8rem;font-size:1rem">Si el botón no abre tu correo, copia la dirección.</p></div>';
+ $('#cp').onclick=function(){try{navigator.clipboard.writeText('grandly@outlook.es').then(function(){toast('Correo copiado')},function(){toast('Cópialo a mano')})}catch(e){toast('Cópialo a mano')}}}
+
+/* ---------- shell ---------- */
+var FS=[100,112,125,150],fsi=Math.max(0,Math.min(3,+(ls('gc_fs')||0)));function fs(d){fsi=d===0?0:Math.max(0,Math.min(3,fsi+d));ls('gc_fs',String(fsi));document.documentElement.style.fontSize=FS[fsi]+'%'}fs(fsi&&0);document.documentElement.style.fontSize=FS[fsi]+'%';
+function go(r){if(location.hash==='#'+r)route();else location.hash=r}
+function logout(){setSession(null);me=null;go('acceso')}
+var cur='';
+function nav(){if(!me)return;var d=API.data(me.id),un=LET.filter(function(l){return !d.read[l.id]}).length;var n=$('#navl');if(n)n.innerHTML=NAV.map(function(x){return '<li><a data-c="'+x[0]+'" href="#'+x[0]+'"'+(x[0]===(GAMES.indexOf(cur)>-1?'juegos':cur)?' aria-current="page"':'')+'>'+x[1]+(x[0]==='buzon'&&un?'<span class="badge">'+un+'</span>':'')+'</a></li>'}).join('');var w=$('#whoN');if(w)w.textContent=me.name}
+function shell(){$('#root').innerHTML='<div class="app"><div class="top pad"><a class="logo" href="#espacio" style="font-size:1.1rem"><svg width="36" height="32" aria-hidden="true"><use href="#lg"/></svg>CLUB</a><div class="row" style="gap:.4rem"><button class="btn btn-sm" style="color:#fff;border-color:#fff" data-s="-1" aria-label="Reducir letra">A−</button><button class="btn btn-sm" style="color:#fff;border-color:#fff" data-s="1" aria-label="Aumentar letra">A+</button><button class="btn btn-sm" id="mb" style="color:#fff;border-color:#fff" aria-expanded="false" aria-controls="side">Menú</button></div></div>'+
+ '<aside class="side" id="side"><a class="logo" href="#espacio"><svg width="44" height="40" aria-hidden="true"><use href="#lg"/></svg>CLUB</a><nav aria-label="Área cliente"><ul id="navl"></ul></nav><div class="who"><span>Sesión de <b id="whoN"></b></span><div class="row" style="gap:.4rem"><button class="btn btn-sm" style="color:#fff;border-color:#fff" data-s="-1" aria-label="Reducir letra">A−</button><button class="btn btn-sm" style="color:#fff;border-color:#fff" data-s="1" aria-label="Aumentar letra">A+</button></div><a href="'+PUBLIC_URL+'" style="font-weight:600">← Volver a la web pública</a><button class="btn btn-sm" style="color:#fff;border-color:#fff" id="lo2">Cerrar sesión</button></div></aside>'+
+ '<main class="main pad"><div class="view" id="view"></div></main></div>';
+ $('#mb').onclick=function(){var s=$('#side'),o=!s.classList.contains('open');s.classList.toggle('open',o);this.setAttribute('aria-expanded',o)};$('#lo2').onclick=logout;
+ document.querySelectorAll('[data-s]').forEach(function(b){if(!b.closest('#view'))b.onclick=function(){fs(+b.dataset.s)}})}
+var rmq=matchMedia('(prefers-reduced-motion: reduce)'),tk=false,ob=null;
+function clamp(x){return Math.max(0,Math.min(1,x))}
+function frame(){tk=false;var y=window.scrollY,h=document.documentElement.scrollHeight-innerHeight;
+ var story=null;if(true)return;var tp=$('.top'),hh=(tp&&getComputedStyle(tp).display!=='none')?tp.offsetHeight:0;document.documentElement.style.setProperty('--hh',hh+'px');
+ var r=story.getBoundingClientRect(),p=clamp((hh-r.top)/Math.max(1,r.height-(innerHeight-hh))),i=Math.min(3,Math.floor(p*4)),env=$('#env2');
+ document.querySelectorAll('#stl li').forEach(function(l,k){l.classList.toggle('active',k===i)});$('#stb').style.width=(p*100)+'%';
+ env.style.setProperty('--ex',(4+p*30)+'%');env.style.setProperty('--er',(Math.sin(p*9)*3)+'deg');$('#st2').classList.toggle('on',i>=1);$('#pm2').classList.toggle('on',i>=2);
+ var mq=$('#mqi');if(mq)mq.style.transform='translateX('+(-y*.35).toFixed(0)+'px)'}
+function req(){if(!tk){tk=true;requestAnimationFrame(frame)}}
+window.addEventListener('scroll',req,{passive:true});window.addEventListener('resize',req);
+function fx(v){return;if(ob)ob.disconnect();if(rmq.matches||!('IntersectionObserver' in window)){document.body.classList.remove('rvOn');req();return}
+ var els=v.querySelectorAll('header,.box,.big,.album figure,.item');els.forEach(function(e,i){e.classList.add('rv');var k=Array.prototype.indexOf.call(e.parentNode.children,e);e.style.setProperty('--d',((k%4)*.08)+'s')});
+ ob=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');ob.unobserve(x.target)}})},{threshold:.12});els.forEach(function(e){ob.observe(e)});document.body.classList.add('rvOn');req()}
+var shown=false;
+function route(){me=getSession();var r=(location.hash||'#').slice(1);
+ if(!me){shown=false;if(r!=='acceso'){history.replaceState(null,'','#acceso')}viewAccess('in');window.scrollTo(0,0);return}
+ if(r==='membresia')r='suscripciones';if(r==='acceso'||!V[r]){r='espacio';history.replaceState(null,'','#espacio')}
+ if(!shown||!$('#view')){shell();shown=true}
+ cur=r;var ACC={espacio:'sky',revista:'blue',beneficios:'yel',actividades:'pink',buzon:'sky',generaciones:'pink',juegos:'yel',familia:'sky',album:'pink',suscripciones:'navy',perfil:'sky',ayuda:'yel',enigmas:'pink',diferencias:'sky',sudoku:'yel',crucigrama:'blue',parejas:'pink'};var d=API.data(me.id),v=$('#view');v.dataset.acc=ACC[r]||'sky';v.onclick=null;v.className='view';void v.offsetWidth;V[r](v,d);if(r!=='espacio'){var bk=document.createElement('a');bk.className='btn btn-sm back';var isg=GAMES.indexOf(r)>-1;bk.href=isg?'#juegos':'#espacio';bk.textContent=isg?'← Volver a Juegos':'← Volver a Mi espacio';v.insertBefore(bk,v.firstChild)}fx(v);nav();$('#side').classList.remove('open');$('#mb').setAttribute('aria-expanded',false);
+ document.title='GRANDLY Club · '+(NAV.filter(function(x){return x[0]===r})[0]||[0,GINFO[r]?GINFO[r][0]:'Club'])[1];window.scrollTo(0,0);var h=$('h1',v);if(h)h.focus({preventScroll:true})}
+/* ---------- JUEGOS (pasatiempos interactivos) ---------- */
+var GAMES=['enigmas','diferencias','sudoku','crucigrama','parejas'];
+var GINFO={enigmas:['Enigmas','Adivinanzas de toda la vida, con pistas.','t1'],diferencias:['Encuentra las diferencias','Dos dibujos casi iguales. ¿Las ves todas?','t2'],sudoku:['Sudoku','Un clásico con tres niveles y ayuda.','t3'],crucigrama:['Crucigrama','Palabras del mundo del correo.','t4'],parejas:['Parejas','Encuentra las cartas gemelas.','t1']};
+function gst(d,k){d.g=d.g||{};return d.g[k]||(d.g[k]={})}
+function gnorm(t){return String(t).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9ñ]/g,'')}
+function hubHtml(d){d.g=d.g||{};var st={enigmas:Object.keys(gst(d,'enigmas').ok||{}).length+' de 8',diferencias:(gst(d,'diferencias').wins||0)?'Completado '+gst(d,'diferencias').wins+'×':'Sin empezar',sudoku:(gst(d,'sudoku').wins||0)?'Resuelto '+gst(d,'sudoku').wins+'×':'Sin empezar',crucigrama:gst(d,'crucigrama').wins?'Resuelto':'Sin empezar',parejas:gst(d,'parejas').best?'Récord: '+gst(d,'parejas').best+' intentos':'Sin empezar'};
+ return '<section aria-labelledby="gh"><h2 class="eyebrow" id="gh">Pasatiempos</h2><div class="tiles">'+GAMES.map(function(k,i){return '<a class="tile '+GINFO[k][2]+'" href="#'+k+'"><span class="arch"></span><b>'+GINFO[k][0]+'</b><span>'+GINFO[k][1]+'</span><span class="gstate">'+st[k]+'</span></a>'}).join('')+'</div></section>'}
+var _jug=V.juegos;V.juegos=function(el,d){_jug(el,d);el.querySelector('header').insertAdjacentHTML('afterend',hubHtml(d))};
+function gshell(el,eyebrow,title,lead,body){el.innerHTML=head(eyebrow,title,lead)+body}
+function win(msg){var o=document.createElement('div');o.className='winfx';o.setAttribute('role','status');o.innerHTML='<div class="seal-big"><svg width="60" height="54" aria-hidden="true"><use href="#lg"/></svg></div><b>'+msg+'</b>';document.body.appendChild(o);setTimeout(function(){o.classList.add('out')},1800);setTimeout(function(){o.remove()},2200)}
+
+/* 1 · ENIGMAS */
+var ENI=[['Oro parece, plata no es. ¿Qué es?',['plátano','platano'],['Es una fruta.','Es amarilla y alargada.','Se pela antes de comerla.'],'Plátano'],
+['Blanca por dentro, verde por fuera; si quieres que te lo diga, espera.',['pera'],['Es una fruta.','Crece en un peral.','Su nombre rima con «espera».'],'La pera'],
+['Tiene dientes y no come, tiene cabeza y no es hombre.',['ajo'],['Se usa en la cocina.','Va muy bien en el sofrito.','Se vende en cabezas con muchos dientes.'],'El ajo'],
+['Una señorita muy aseñorada, con muchas faldas y no tiene nada.',['cebolla'],['Está en tu cocina.','Cuando la cortas, lloras.','Tiene muchas capas.'],'La cebolla'],
+['Vuelo sin alas, silbo sin boca, azoto sin manos y no se me ve.',['viento','el viento','aire'],['Es un fenómeno del tiempo.','Mueve las hojas y las cometas.','Se nota, pero no se ve.'],'El viento'],
+['Cuanto más se seca, más se moja.',['toalla','la toalla'],['Está en el baño.','La usas al salir de la ducha.','Es de tela.'],'La toalla'],
+['Tengo agujas y no sé coser, tengo números y no sé leer.',['reloj','el reloj'],['Lo llevas en la muñeca o cuelga de la pared.','Marca las horas.','Tiene manecillas.'],'El reloj'],
+['Voy por el mundo con sellos y matasellos, y a todas las casas llego con un mensaje. ¿Quién soy?',['carta','la carta','cartero','el cartero'],['Es el centro del club.','Se escribe a mano.','Lleva un sello en la esquina.'],'La carta']];
+V.enigmas=function(el,d){var S=gst(d,'enigmas');S.ok=S.ok||{};var i=0,hints=0,fails=0;
+ gshell(el,'Para pensar','Enigmas','Ocho adivinanzas. Si te atascas, pide una pista.','<div class="box game" id="eg"></div>');
+ function nextIdx(){for(var k=0;k<ENI.length;k++){var j=(i+k)%ENI.length;if(!S.ok[j]){i=j;return true}}return false}
+ function draw(){var g=$('#eg');if(!nextIdx()){g.innerHTML='<p class="eyebrow">¡Enhorabuena!</p><h2 class="disp h2">Has resuelto los ocho enigmas.</h2><p style="margin-top:1rem"><button class="btn btn-sm" id="er">Empezar de nuevo</button></p>';$('#er').onclick=function(){S.ok={};persist(d);i=0;draw()};return}
+  var E=ENI[i];hints=0;fails=0;
+  g.innerHTML='<p class="eyebrow">Enigma '+(i+1)+' de '+ENI.length+' · resueltos '+Object.keys(S.ok).length+'</p><h2 class="disp h2 enig" style="margin:.5rem 0 1.2rem">'+E[0]+'</h2><ol class="hints" id="hl" aria-live="polite"></ol><form id="ef" class="row" style="margin-top:1rem" novalidate><label class="sr" for="ea">Tu respuesta</label><input class="inp" id="ea" autocomplete="off" placeholder="Tu respuesta" style="max-width:20rem"><button class="btn btn-p">Comprobar</button><button class="btn" type="button" id="eh">Pedir pista</button><button class="btn btn-sm" type="button" id="es">Saltar</button></form><p id="em" role="status" style="margin-top:.8rem;font-weight:700;min-height:1.6em"></p>';
+  $('#ea').focus();
+  $('#eh').onclick=function(){if(hints>=E[2].length){$('#em').textContent='Ya no quedan pistas. ¿Te lo digo? Pulsa «Saltar» para verla.';return}$('#hl').insertAdjacentHTML('beforeend','<li>'+E[2][hints]+'</li>');hints++;if(hints>=E[2].length)$('#eh').disabled=true};
+  $('#es').onclick=function(){$('#em').textContent='Era: '+E[3]+'.';i=(i+1)%ENI.length;setTimeout(draw,1400)};
+  $('#ef').onsubmit=function(ev){ev.preventDefault();var a=gnorm($('#ea').value);if(!a)return;var ok=E[1].some(function(x){return gnorm(x)===a});
+   if(ok){S.ok[i]=1;persist(d);$('#em').textContent='¡Correcto! '+E[3]+'.';$('#em').className='okm';win('¡Bien visto!');setTimeout(function(){i=(i+1)%ENI.length;draw()},1500)}
+   else{fails++;$('#em').textContent=fails>1?'Todavía no. Prueba con una pista.':'Casi, inténtalo otra vez.';var f=$('#ea');f.classList.remove('shake');void f.offsetWidth;f.classList.add('shake');f.select()}}}
+ draw()};
+
+/* 2 · DIFERENCIAS */
+function sceneSvg(m){var sun=m.sun?'#F4B9C2':'#F7C531';
+ return '<svg viewBox="0 0 400 300" role="img" aria-label="Dibujo de una casa con jardín"><rect width="400" height="300" fill="#BBD3F5"/><circle cx="330" cy="55" r="28" fill="'+sun+'"/><rect y="230" width="400" height="70" fill="#9CC88F"/>'+
+ '<rect x="70" y="130" width="130" height="105" fill="#FFFDF7" stroke="#101F5C" stroke-width="3"/><polygon points="60,132 135,70 210,132" fill="#E5392B" stroke="#101F5C" stroke-width="3"/>'+(m.chim?'':'<rect x="165" y="78" width="18" height="38" fill="#1D3FAE" stroke="#101F5C" stroke-width="3"/>')+
+ '<rect x="115" y="175" width="34" height="60" fill="'+(m.door?'#1D3FAE':'#F7C531')+'" stroke="#101F5C" stroke-width="3"/><circle cx="143" cy="207" r="3" fill="#101F5C"/><rect x="80" y="150" width="26" height="26" fill="#BBD3F5" stroke="#101F5C" stroke-width="3"/><rect x="160" y="150" width="26" height="26" fill="#BBD3F5" stroke="#101F5C" stroke-width="3"/>'+
+ '<rect x="262" y="170" width="12" height="70" fill="#8A5A3C"/><circle cx="268" cy="150" r="42" fill="#4E9A58" stroke="#101F5C" stroke-width="3"/>'+(m.apple?'<circle cx="285" cy="158" r="7" fill="#E5392B"/>':'')+
+ '<rect x="20" y="215" width="6" height="30" fill="#101F5C"/><rect x="10" y="195" width="26" height="20" rx="4" fill="#1D3FAE" stroke="#101F5C" stroke-width="2"/><rect x="'+(m.flag?'26':'30')+'" y="'+(m.flag?'205':'188')+'" width="'+(m.flag?'12':'6')+'" height="'+(m.flag?'5':'14')+'" fill="#E5392B"/>'+
+ '<ellipse cx="330" cy="255" rx="26" ry="16" fill="#E8A33D"/><circle cx="352" cy="244" r="12" fill="#E8A33D"/><polygon points="344,236 348,224 353,236" fill="#E8A33D"/>'+(m.tail?'':'<path d="M304 255 q-22 -6 -18 -28" stroke="#E8A33D" stroke-width="7" fill="none" stroke-linecap="round"/>')+'</svg>'}
+var DIF=[{x:174,y:96,mod:'chim',n:'La chimenea'},{x:330,y:55,mod:'sun',n:'El sol'},{x:285,y:158,mod:'apple',n:'La manzana'},{x:32,y:203,mod:'flag',n:'La bandera del buzón'},{x:295,y:240,mod:'tail',n:'La cola del gato'},{x:132,y:205,mod:'door',n:'La puerta'}];
+V.diferencias=function(el,d){var S=gst(d,'diferencias'),found={},errs=0;
+ var A={},B={};DIF.forEach(function(x){B[x.mod]=true});
+ gshell(el,'Ojo de lince','Encuentra las diferencias','Hay seis. Pulsa en la imagen de la derecha donde veas algo distinto.','<div class="box game"><div class="row" style="justify-content:space-between"><p class="eyebrow" id="dc">Encontradas: 0 de 6</p><div class="row"><button class="btn btn-sm" id="dh">Pista</button><button class="btn btn-sm" id="dn">Reiniciar</button></div></div><div class="dif"><figure id="da">'+sceneSvg(A)+'<figcaption>Original</figcaption></figure><figure id="db" class="hit">'+sceneSvg(B)+'<figcaption>Con diferencias · pulsa aquí</figcaption></figure></div><p id="dm" role="status" style="font-weight:700;min-height:1.6em"></p></div>');
+ function ring(fig,x,y,cls){var s=fig.querySelector('svg');s.insertAdjacentHTML('beforeend','<circle class="ring2 '+(cls||'')+'" cx="'+x+'" cy="'+y+'" r="24" fill="none" stroke="#E5392B" stroke-width="4"/>')}
+ function upd(){var n=Object.keys(found).length;$('#dc').textContent='Encontradas: '+n+' de '+DIF.length;if(n===DIF.length){S.wins=(S.wins||0)+1;persist(d);$('#dm').textContent='¡Las has encontrado todas'+(errs?' con '+errs+(errs>1?' fallos':' fallo'):' sin fallar')+'!';win('¡Ojo de lince!')}}
+ function hit(ev){var f=$('#db'),s=f.querySelector('svg'),r=s.getBoundingClientRect(),x=(ev.clientX-r.left)/r.width*400,y=(ev.clientY-r.top)/r.height*300,k=-1;
+  DIF.forEach(function(p,i){if(!found[i]&&Math.hypot(p.x-x,p.y-y)<30)k=i});
+  if(k>-1){found[k]=1;ring($('#db'),DIF[k].x,DIF[k].y);ring($('#da'),DIF[k].x,DIF[k].y);$('#dm').textContent=DIF[k].n+': ¡bien visto!';upd()}
+  else if(Object.keys(found).length<DIF.length){errs++;f.classList.remove('shake');void f.offsetWidth;f.classList.add('shake');$('#dm').textContent='Ahí no hay diferencia.'}}
+ $('#db').onclick=hit;
+ $('#dh').onclick=function(){var k=-1;DIF.forEach(function(p,i){if(k<0&&!found[i])k=i});if(k<0)return;ring($('#db'),DIF[k].x,DIF[k].y,'pulse');setTimeout(function(){var c=$('#db .pulse');if(c)c.remove()},1600);$('#dm').textContent='Mira por la zona que brilla un momento.'};
+ $('#dn').onclick=function(){route()}};
+
+/* 3 · SUDOKU */
+function sdSolve(g,limit){var n=0;function rec(){var bi=-1,bc=null;for(var i=0;i<81;i++){if(g[i])continue;var c=cand(g,i);if(!c.length)return;if(!bc||c.length<bc.length){bc=c;bi=i;if(c.length===1)break}}
+  if(bi<0){n++;return}for(var k=0;k<bc.length&&n<limit;k++){g[bi]=bc[k];rec();if(n<limit)g[bi]=0}}
+ rec();return n}
+function cand(g,i){var r=Math.floor(i/9),c=i%9,u={};for(var k=0;k<9;k++){u[g[r*9+k]]=1;u[g[k*9+c]]=1}var br=r-r%3,bc=c-c%3;for(var a=0;a<3;a++)for(var b=0;b<3;b++)u[g[(br+a)*9+bc+b]]=1;var o=[];for(var v=1;v<=9;v++)if(!u[v])o.push(v);return o}
+function shuf(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function sdMake(givens){var base=[],g=[];var pat=function(r,c){return(3*(r%3)+Math.floor(r/3)+c)%9};var rg=shuf([0,1,2]),cg=shuf([0,1,2]),rows=[],cols=[];rg.forEach(function(a){shuf([0,1,2]).forEach(function(b){rows.push(a*3+b)})});cg.forEach(function(a){shuf([0,1,2]).forEach(function(b){cols.push(a*3+b)})});var nums=shuf([1,2,3,4,5,6,7,8,9]);
+ for(var r=0;r<9;r++)for(var c=0;c<9;c++)base.push(nums[pat(rows[r],cols[c])]);var sol=base.slice(),p=base.slice(),idx=shuf(Array.apply(null,Array(81)).map(function(_,i){return i})),left=81;
+ for(var k=0;k<idx.length&&left>givens;k++){var i=idx[k],v=p[i];p[i]=0;var t=p.slice();if(sdSolve(t,2)!==1)p[i]=v;else left--}
+ return{puz:p,sol:sol}}
+V.sudoku=function(el,d){var S=gst(d,'sudoku'),lv=S.lv||'facil',G,cur=-1,cells,t0=0,tm=null;var LV={facil:['Fácil',40],normal:['Normal',33],dificil:['Difícil',27]};
+ gshell(el,'Concentración','Sudoku','Rellena la cuadrícula: cada fila, columna y cuadro de 3×3 lleva del 1 al 9 sin repetir.','<div class="box game"><div class="row" style="justify-content:space-between"><div class="tabs" role="group" aria-label="Nivel" id="sl"></div><p class="eyebrow" id="st" aria-live="off">0:00</p></div><div class="sd-wrap"><div class="sd" id="sg" role="grid" aria-label="Sudoku"></div><div class="pad9" id="sp"></div></div><div class="row" style="margin-top:1rem"><button class="btn btn-sm" id="sc">Comprobar</button><button class="btn btn-sm" id="sh">Pista</button><button class="btn btn-sm" id="sn">Juego nuevo</button></div><p id="sm" role="status" style="margin-top:.8rem;font-weight:700;min-height:1.6em"></p></div>');
+ $('#sl').innerHTML=Object.keys(LV).map(function(k){return '<button data-l="'+k+'" aria-pressed="'+(k===lv)+'">'+LV[k][0]+'</button>'}).join('');
+ $('#sp').innerHTML=[1,2,3,4,5,6,7,8,9].map(function(n){return '<button data-n="'+n+'" aria-label="Poner '+n+'">'+n+'</button>'}).join('')+'<button data-n="0" class="er" aria-label="Borrar">⌫</button>';
+ function fresh(){$('#sm').textContent='Preparando…';setTimeout(function(){G=sdMake(LV[lv][1]);G.cur=G.puz.slice();G.fix=G.puz.map(function(x){return x>0});cur=-1;t0=Date.now();clearInterval(tm);tm=setInterval(function(){if(!document.body.contains($('#st'))){clearInterval(tm);return}var s=Math.floor((Date.now()-t0)/1000);$('#st').textContent=Math.floor(s/60)+':'+('0'+s%60).slice(-2)},1000);draw();$('#sm').textContent=''},20)}
+ function conflicts(){var bad={};for(var i=0;i<81;i++){var v=G.cur[i];if(!v)continue;var r=Math.floor(i/9),c=i%9;for(var j=0;j<81;j++){if(j===i||G.cur[j]!==v)continue;var r2=Math.floor(j/9),c2=j%9;if(r===r2||c===c2||(Math.floor(r/3)===Math.floor(r2/3)&&Math.floor(c/3)===Math.floor(c2/3))){bad[i]=1}}}return bad}
+ function draw(){var bad=conflicts(),h='';for(var i=0;i<81;i++){var r=Math.floor(i/9),c=i%9,v=G.cur[i],cls='sc'+(G.fix[i]?' fix':'')+(bad[i]?' bad':'')+((c%3===2&&c<8)?' rb':'')+((r%3===2&&r<8)?' bb':'');
+  if(cur>-1){var cr=Math.floor(cur/9),cc=cur%9;if(i===cur)cls+=' sel';else if(r===cr||c===cc||(Math.floor(r/3)===Math.floor(cr/3)&&Math.floor(c/3)===Math.floor(cc/3)))cls+=' rel';if(G.cur[cur]&&v===G.cur[cur]&&i!==cur)cls+=' same'}
+  h+='<button class="'+cls+'" data-i="'+i+'" role="gridcell" aria-label="Fila '+(r+1)+', columna '+(c+1)+(v?', '+v:', vacía')+'">'+(v||'')+'</button>'}
+  $('#sg').innerHTML=h}
+ function fin(){if(G.cur.every(function(x){return x>0})&&!Object.keys(conflicts()).length){clearInterval(tm);S.wins=(S.wins||0)+1;persist(d);$('#sm').textContent='¡Sudoku resuelto en '+$('#st').textContent+'!';win('¡Sudoku resuelto!');return true}}
+ function put(n){if(cur<0||G.fix[cur])return;G.cur[cur]=n;draw();fin()}
+ $('#sg').onclick=function(e){var b=e.target.closest('.sc');if(!b)return;cur=+b.dataset.i;draw();$('#sg [data-i="'+cur+'"]').focus()};
+ $('#sg').onkeydown=function(e){if(cur<0)return;var k=e.key,m={ArrowLeft:-1,ArrowRight:1,ArrowUp:-9,ArrowDown:9};if(m[k]!==undefined){e.preventDefault();var n=cur+m[k];if(n>=0&&n<81&&!((k==='ArrowLeft'&&cur%9===0)||(k==='ArrowRight'&&cur%9===8))){cur=n;draw();$('#sg [data-i="'+cur+'"]').focus()}}else if(/^[1-9]$/.test(k)){put(+k);$('#sg [data-i="'+cur+'"]').focus()}else if(k==='Backspace'||k==='Delete'||k==='0'){put(0);$('#sg [data-i="'+cur+'"]').focus()}};
+ $('#sp').onclick=function(e){var b=e.target.closest('button');if(b)put(+b.dataset.n)};
+ $('#sl').onclick=function(e){var b=e.target.closest('button');if(!b)return;lv=b.dataset.l;S.lv=lv;persist(d);document.querySelectorAll('#sl button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});fresh()};
+ $('#sn').onclick=fresh;
+ $('#sc').onclick=function(){var bad=conflicts(),empty=G.cur.filter(function(x){return!x}).length,wrong=0;for(var i=0;i<81;i++)if(G.cur[i]&&G.cur[i]!==G.sol[i])wrong++;$('#sm').textContent=wrong?(wrong+(wrong>1?' números no son correctos.':' número no es correcto.')):empty?'Todo lo que hay es correcto. Faltan '+empty+' casillas.':'';draw()};
+ $('#sh').onclick=function(){var t=cur>-1&&!G.fix[cur]&&G.cur[cur]!==G.sol[cur]?cur:-1;if(t<0){for(var i=0;i<81;i++)if(G.cur[i]!==G.sol[i]){t=i;break}}if(t<0)return;cur=t;G.cur[t]=G.sol[t];G.fix[t]=true;draw();if(!fin())$('#sm').textContent='Pista: la casilla marcada ya está rellena.'};
+ fresh()};
+
+/* 4 · CRUCIGRAMA */
+var CW={"rows": ["B.S.CLUB.....", "U.O.A.......A", "Z.B.RELATO..B", "O.R.T..L....U", "NIETA.MENSAJE", ".......G....L", "..RECUERDO..O", "..E.A..I...T.", "..V.L.FAMILIA", "..I.M......N.", "POSTAL...RETO", "..T........A.", ".CARTERO....."], "ent": [{"a": "RECUERDO", "q": "Lo que guardas en el álbum", "r": 6, "c": 2, "d": "h"}, {"a": "REVISTA", "q": "Llega cada mes a tu casa", "r": 6, "c": 2, "d": "v"}, {"a": "ALEGRIA", "q": "Lo contrario de pena", "r": 2, "c": 7, "d": "v"}, {"a": "CARTERO", "q": "Reparte las cartas por las calles", "r": 12, "c": 1, "d": "h"}, {"a": "MENSAJE", "q": "Lo que se envía a alguien", "r": 4, "c": 6, "d": "h"}, {"a": "FAMILIA", "q": "Los tuyos", "r": 8, "c": 6, "d": "h"}, {"a": "POSTAL", "q": "Tarjeta con foto que mandas de vacaciones", "r": 10, "c": 0, "d": "h"}, {"a": "RELATO", "q": "Historia corta", "r": 2, "c": 4, "d": "h"}, {"a": "ABUELO", "q": "El protagonista del club", "r": 1, "c": 12, "d": "v"}, {"a": "TINTA", "q": "Con ella se escribe", "r": 7, "c": 11, "d": "v"}, {"a": "CARTA", "q": "Lo que escribes a mano y metes en un sobre", "r": 0, "c": 4, "d": "v"}, {"a": "NIETA", "q": "Hija de tu hijo", "r": 4, "c": 0, "d": "h"}, {"a": "BUZON", "q": "Donde el cartero deja tu correo", "r": 0, "c": 0, "d": "v"}, {"a": "SOBRE", "q": "Guarda la carta", "r": 0, "c": 2, "d": "v"}, {"a": "CALMA", "q": "Sin prisa", "r": 6, "c": 4, "d": "v"}, {"a": "RETO", "q": "Desafío semanal", "r": 10, "c": 9, "d": "h"}, {"a": "CLUB", "q": "GRANDLY lo es", "r": 0, "c": 4, "d": "h"}]};
+V.crucigrama=function(el,d){var S=gst(d,'crucigrama'),R=CW.rows.length,C=CW.rows[0].length,sol={},num={},ent=CW.ent.slice().sort(function(a,b){return a.r-b.r||a.c-b.c}),cur=null,dir='h',val={};
+ var n=0;ent.forEach(function(e){var k=e.r+','+e.c;if(!num[k])num[k]=++n;e.n=num[k];for(var i=0;i<e.a.length;i++){var p=(e.r+(e.d==='v'?i:0))+','+(e.c+(e.d==='h'?i:0));sol[p]=e.a[i]}});
+ gshell(el,'Palabras cruzadas','Crucigrama','Pulsa una casilla y escribe. Pulsa otra vez para cambiar entre horizontal y vertical.','<div class="box game"><div class="cw-wrap"><div class="cw" id="cg" style="--cols:'+C+'" role="grid" aria-label="Crucigrama"></div><div class="clues" id="cl"></div></div><div class="row" style="margin-top:1rem"><button class="btn btn-sm" id="cch">Comprobar</button><button class="btn btn-sm" id="cle">Revelar letra</button><button class="btn btn-sm" id="clw">Revelar palabra</button><button class="btn btn-sm" id="clr">Borrar todo</button></div><p id="cm" role="status" style="margin-top:.8rem;font-weight:700;min-height:1.6em"></p></div>');
+ var hv=ent.filter(function(e){return e.d==='h'}),vv=ent.filter(function(e){return e.d==='v'});
+ $('#cl').innerHTML='<h2 class="eyebrow">Horizontales</h2><ol>'+hv.map(function(e){return '<li data-k="'+e.r+','+e.c+',h"><b>'+e.n+'.</b> '+e.q+' <span class="muted">('+e.a.length+')</span></li>'}).join('')+'</ol><h2 class="eyebrow" style="margin-top:1rem">Verticales</h2><ol>'+vv.map(function(e){return '<li data-k="'+e.r+','+e.c+',v"><b>'+e.n+'.</b> '+e.q+' <span class="muted">('+e.a.length+')</span></li>'}).join('')+'</ol>';
+ function entAt(p,dr){var r=+p.split(',')[0],c=+p.split(',')[1];return ent.filter(function(e){return e.d===dr&&((dr==='h'&&e.r===r&&c>=e.c&&c<e.c+e.a.length)||(dr==='v'&&e.c===c&&r>=e.r&&r<e.r+e.a.length))})[0]}
+ function cur2(){return cur?entAt(cur,dir)||entAt(cur,dir==='h'?'v':'h'):null}
+ function draw(chk){var h='';for(var r=0;r<R;r++)for(var c=0;c<C;c++){var p=r+','+c;if(!sol[p]){h+='<span class="cwb"></span>';continue}var e=cur2(),on=e&&entAt(p,e.d)===e,cls='cwc'+(p===cur?' sel':on?' rel':'')+(chk&&val[p]&&val[p]!==sol[p]?' bad':'');
+  h+='<button class="'+cls+'" data-p="'+p+'" role="gridcell" aria-label="Fila '+(r+1)+', columna '+(c+1)+'">'+(num[p]?'<i>'+num[p]+'</i>':'')+'<span>'+(val[p]||'')+'</span></button>'}
+  $('#cg').innerHTML=h;var e=cur2();document.querySelectorAll('#cl li').forEach(function(li){li.classList.toggle('on',!!e&&li.dataset.k===e.r+','+e.c+','+e.d)})}
+ function focus(){var b=$('#cg [data-p="'+cur+'"]');if(b)b.focus()}
+ function step(dl){var e=cur2();if(!e)return;var r=+cur.split(',')[0],c=+cur.split(',')[1],nr=r+(e.d==='v'?dl:0),nc=c+(e.d==='h'?dl:0),p=nr+','+nc;if(sol[p]){cur=p;draw();focus()}}
+ function check(){if(Object.keys(sol).every(function(p){return val[p]===sol[p]})){S.wins=(S.wins||0)+1;persist(d);$('#cm').textContent='¡Crucigrama resuelto!';win('¡Crucigrama completo!')}}
+ $('#cg').onclick=function(e){var b=e.target.closest('.cwc');if(!b)return;var p=b.dataset.p;if(p===cur){var o=dir==='h'?'v':'h';if(entAt(p,o))dir=o}else{cur=p;if(!entAt(p,dir))dir=dir==='h'?'v':'h'}draw();focus()};
+ $('#cg').onkeydown=function(e){if(!cur)return;var k=e.key;if(/^[a-zA-ZñÑ]$/.test(k)){val[cur]=k.toUpperCase();$('#cm').textContent='';step(1);draw();focus();check()}else if(k==='Backspace'){e.preventDefault();if(val[cur]){val[cur]='';draw();focus()}else{step(-1);if(val[cur]){val[cur]='';}draw();focus()}}else if(k==='ArrowRight'||k==='ArrowDown'){e.preventDefault();var ent2=null;var r=+cur.split(',')[0],c=+cur.split(',')[1],p=k==='ArrowRight'?r+','+(c+1):(r+1)+','+c;if(sol[p]){cur=p;draw();focus()}}else if(k==='ArrowLeft'||k==='ArrowUp'){e.preventDefault();var r2=+cur.split(',')[0],c2=+cur.split(',')[1],p2=k==='ArrowLeft'?r2+','+(c2-1):(r2-1)+','+c2;if(sol[p2]){cur=p2;draw();focus()}}else if(k===' '){e.preventDefault();dir=dir==='h'?'v':'h';draw();focus()}};
+ $('#cl').onclick=function(e){var li=e.target.closest('li');if(!li)return;var a=li.dataset.k.split(',');cur=a[0]+','+a[1];dir=a[2];draw();focus()};
+ $('#cch').onclick=function(){draw(true);var w=Object.keys(val).filter(function(p){return val[p]&&val[p]!==sol[p]}).length;$('#cm').textContent=w?w+(w>1?' letras no son correctas.':' letra no es correcta.'):'Todo lo escrito es correcto.'};
+ $('#cle').onclick=function(){if(!cur){$('#cm').textContent='Pulsa primero una casilla.';return}val[cur]=sol[cur];draw();focus();check()};
+ $('#clw').onclick=function(){var e=cur2();if(!e){$('#cm').textContent='Pulsa primero una casilla.';return}for(var i=0;i<e.a.length;i++){val[(e.r+(e.d==='v'?i:0))+','+(e.c+(e.d==='h'?i:0))]=e.a[i]}draw();focus();check()};
+ $('#clr').onclick=function(){val={};$('#cm').textContent='';draw()};
+ draw()};
+
+/* 5 · PAREJAS */
+V.parejas=function(el,d){var S=gst(d,'parejas'),SYM=[['sello','#E5392B'],['sobre','#1D3FAE'],['sol','#F7C531'],['flor','#F4B9C2'],['luna','#BBD3F5'],['arco','#101F5C']];
+ function sym(i){var c=SYM[i][1],b='<svg viewBox="0 0 60 60" aria-hidden="true">';return b+[ '<rect x="12" y="12" width="36" height="36" fill="'+c+'" stroke="#101F5C" stroke-width="3" stroke-dasharray="4 3"/><rect x="22" y="20" width="16" height="20" fill="#FFFDF7"/>','<rect x="8" y="16" width="44" height="30" fill="'+c+'"/><polyline points="8,16 30,34 52,16" fill="none" stroke="#FFFDF7" stroke-width="3"/>','<circle cx="30" cy="30" r="12" fill="'+c+'"/><g stroke="'+c+'" stroke-width="3"><line x1="30" y1="6" x2="30" y2="12"/><line x1="30" y1="48" x2="30" y2="54"/><line x1="6" y1="30" x2="12" y2="30"/><line x1="48" y1="30" x2="54" y2="30"/></g>','<g fill="'+c+'" stroke="#101F5C" stroke-width="2"><circle cx="30" cy="16" r="9"/><circle cx="44" cy="30" r="9"/><circle cx="30" cy="44" r="9"/><circle cx="16" cy="30" r="9"/></g><circle cx="30" cy="30" r="6" fill="#F7C531"/>','<path d="M38 10a20 20 0 1 0 12 30A16 16 0 0 1 38 10z" fill="'+c+'" stroke="#101F5C" stroke-width="2"/>','<path d="M12 50V28a18 18 0 0 1 36 0v22z" fill="'+c+'"/><path d="M22 50V30a8 8 0 0 1 16 0v20z" fill="#FFFDF7"/>'][i]+'</svg>'}
+ gshell(el,'Memoria','Parejas','Da la vuelta a las cartas y encuentra las doce que son gemelas.','<div class="box game"><div class="row" style="justify-content:space-between"><p class="eyebrow" id="pm">Intentos: 0</p><button class="btn btn-sm" id="pn">Barajar de nuevo</button></div><div class="pairs" id="pg"></div><p id="pt" role="status" style="font-weight:700;min-height:1.6em"></p></div>');
+ var deck,open,lock,tries,found;
+ function start(){deck=shuf(SYM.concat(SYM).map(function(x,i){return i%6}));open=[];lock=false;tries=0;found=0;$('#pm').textContent='Intentos: 0'+(S.best?' · Récord: '+S.best:'');$('#pt').textContent='';$('#pg').innerHTML=deck.map(function(v,i){return '<button class="pc" data-i="'+i+'" aria-label="Carta '+(i+1)+', boca abajo"><span class="pf"><span class="back"></span><span class="front">'+sym(v)+'</span></span></button>'}).join('')}
+ $('#pg').onclick=function(e){var b=e.target.closest('.pc');if(!b||lock||b.classList.contains('up')||b.classList.contains('done'))return;b.classList.add('up');b.setAttribute('aria-label','Carta '+SYM[deck[+b.dataset.i]][0]);open.push(b);
+  if(open.length===2){tries++;$('#pm').textContent='Intentos: '+tries+(S.best?' · Récord: '+S.best:'');var a=open[0],c=open[1];if(deck[+a.dataset.i]===deck[+c.dataset.i]){a.classList.add('done');c.classList.add('done');open=[];found++;if(found===6){if(!S.best||tries<S.best){S.best=tries;persist(d)}$('#pt').textContent='¡Todas las parejas en '+tries+' intentos!';win('¡Parejas completas!')}}
+   else{lock=true;setTimeout(function(){a.classList.remove('up');c.classList.remove('up');a.setAttribute('aria-label','Carta boca abajo');c.setAttribute('aria-label','Carta boca abajo');open=[];lock=false},800)}}};
+ $('#pn').onclick=start;start()};
+
+window.addEventListener('hashchange',route);route();
+})();
+</script>
+</body></html>
